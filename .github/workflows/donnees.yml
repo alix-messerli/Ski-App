@@ -1,0 +1,47 @@
+name: Mise à jour des données
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # météo toutes les 6 heures
+  workflow_dispatch: {}        # bouton « Run workflow » pour lancer à la main
+  push:
+    paths:
+      - "data/prix.json"
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: donnees
+  cancel-in-progress: false
+
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Liste des stations (OpenSkiMap) – une fois par jour ou si les prix changent
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%H)" -lt 6 ] || [ ! -s data/stations.json ]; then
+            python scripts/build_stations.py
+          fi
+
+      - name: Météo (MétéoSuisse via Open-Meteo)
+        run: python scripts/build_meteo.py
+
+      - name: Enregistrer les données
+        run: |
+          git config user.name "ski-app-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "Aucun changement"
+          else
+            git commit -m "Données mises à jour $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git push
+          fi

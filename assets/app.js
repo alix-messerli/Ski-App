@@ -1,0 +1,190 @@
+// Ski App – logique commune à toutes les pages.
+
+export const MODELS = [
+  ["meteoswiss_icon_seamless", "MétéoSuisse (ICON-CH)"],
+  ["ecmwf_ifs025", "ECMWF (européen)"],
+  ["icon_seamless", "DWD (allemand)"],
+  ["meteofrance_seamless", "Météo-France"],
+  ["gfs_seamless", "NOAA (américain)"],
+];
+
+export const DEPARTS = {
+  "Genève": [46.2044, 6.1432], "Lausanne": [46.5197, 6.6323], "Yverdon-les-Bains": [46.7785, 6.6412],
+  "Neuchâtel": [46.9900, 6.9293], "Fribourg": [46.8065, 7.1620], "Bulle": [46.6193, 7.0571],
+  "Sion": [46.2331, 7.3606], "Martigny": [46.1027, 7.0720], "Montreux": [46.4312, 6.9107],
+  "Berne": [46.9480, 7.4474], "Bienne": [47.1368, 7.2468], "Bâle": [47.5596, 7.5886],
+  "Lucerne": [47.0502, 8.3093], "Zurich": [47.3769, 8.5417], "Coire": [46.8508, 9.5320], "Lugano": [46.0037, 8.9511],
+};
+
+const CHF_PAR_KM = 0.13; // ~7 l/100 km × CHF 1.85
+const WSCORE = { Soleil: 10, Nuageux: 7, Neige: 6, Brouillard: 4, Pluie: 2, Orage: 1 };
+
+// ---------- Préférences (gardées dans l'URL et le navigateur) ----------
+const DEFAULTS = { jour: "", depart: "Yverdon-les-Bains", niveau: "moyen", personnes: 3, budget: "" };
+
+export function loadPrefs() {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem("skiapp-prefs") || "{}"); } catch (e) { saved = {}; }
+  const url = Object.fromEntries(new URLSearchParams(location.search));
+  const p = { ...DEFAULTS, ...saved, ...url };
+  p.personnes = Math.min(9, Math.max(1, parseInt(p.personnes, 10) || 3));
+  if (p.depart !== "Ma position" && !DEPARTS[p.depart]) p.depart = DEFAULTS.depart;
+  return p;
+}
+export function savePrefs(p) {
+  try { localStorage.setItem("skiapp-prefs", JSON.stringify({ depart: p.depart, niveau: p.niveau, personnes: p.personnes, budget: p.budget, pos: p.pos })); } catch (e) { /* stockage indisponible */ }
+}
+
+// ---------- Données ----------
+async function getJSON(path) {
+  try {
+    const r = await fetch(path, { cache: "no-cache" });
+    if (!r.ok) throw new Error(r.status);
+    return await r.json();
+  } catch (e) {
+    console.log("[SkiApp] impossible de charger", path, e);
+    return null;
+  }
+}
+
+export async function loadData() {
+  const [stations, prix, meteo] = await Promise.all([
+    getJSON("data/stations.json"), getJSON("data/prix.json"), getJSON("data/meteo.json"),
+  ]);
+  const prixById = Object.fromEntries((prix?.stations || []).map((p) => [p.id, p]));
+  const list = (stations?.stations || []).map((s) => ({ ...s, prix: s.prix_id ? prixById[s.prix_id] : null }));
+  return { stations: list, meteo, prixReleve: prix?.releve, stationsSource: stations?.source };
+}
+
+// ---------- Outils ----------
+export const chf = (x) => (x == null || isNaN(x) ? "—" : `CHF ${Math.round(x)}.–`);
+export const fmt1 = (x) => x.toFixed(1).replace(".", ",");
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+export function categorie(code) {
+  if (code == null) return null;
+  if (code <= 1) return "Soleil";
+  if (code <= 3) return "Nuageux";
+  if (code <= 48) return "Brouillard";
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "Neige";
+  if (code >= 95) return "Orage";
+  return "Pluie";
+}
+
+function distKm(a, b) {
+  const R = 6371, rad = Math.PI / 180;
+  const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+export function departCoords(p) {
+  if (p.depart === "Ma position" && p.pos) return p.pos.split(",").map(Number);
+  return DEPARTS[p.depart] || DEPARTS[DEFAULTS.depart];
+}
+
+// Jours disponibles : ceux de la météo, sinon les 7 prochains jours.
+export function jours(meteo) {
+  const any = meteo && Object.values(meteo.stations || {})[0];
+  let dates = any ? any.jours.map((j) => j.date) : [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  dates = dates.filter((d) => d >= iso(today));
+  if (!dates.length) for (let i = 0; i < 7; i++) { const d = new Date(today); d.setDate(d.getDate() + i); dates.push(iso(d)); }
+  return dates;
+}
+export function jourParDefaut(dates) {
+  return dates.find((d) => new Date(d + "T12:00").getDay() === 6) || dates[0];
+}
+export function nomJour(date, long = true) {
+  const d = new Date(date + "T12:00");
+  return d.toLocaleDateString("fr-CH", long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric" });
+}
+
+// ---------- Calcul pour une station ----------
+export function analyse(s, meteo, p, date) {
+  const dep = departCoords(p);
+  const vol = distKm(dep, [s.lat, s.lon]);
+  const route = vol * 1.35;
+  const minutes = Math.round((route / 65) * 60 + 10);
+  const essence = route * 2 * CHF_PAR_KM;
+  const prix = s.prix?.prix ?? null;
+  const parPers = prix != null ? prix + essence / p.personnes : null;
+
+  // Météo du jour choisi
+  const jm = meteo?.stations?.[s.id]?.jours?.find((j) => j.date === date) || null;
+  let sources = [], ref = null, accord = null, dispo = 0, ms = null;
+  if (jm) {
+    sources = MODELS.map(([k, nom]) => ({ nom, ...(jm.modeles[k] || {}), cat: categorie(jm.modeles[k]?.code) }));
+    ms = sources[0];
+    const valides = sources.filter((x) => x.cat);
+    dispo = valides.length;
+    ref = ms.cat;
+    if (!ref && valides.length) {
+      const n = {}; valides.forEach((x) => (n[x.cat] = (n[x.cat] || 0) + 1));
+      ref = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
+    }
+    accord = valides.filter((x) => x.cat === ref).length;
+    sources.forEach((x) => (x.accord = x.cat === ref));
+  }
+  const neige = jm?.neige_sol_cm ?? null;
+
+  // Niveau du groupe (répartition des pistes OpenSkiMap)
+  let niveau = { ok: null, label: "Niveau des pistes inconnu" };
+  const ps = s.pistes;
+  if (ps && ps.total_km > 0) {
+    const fac = ps.facile_km / ps.total_km, dif = ps.difficile_km / ps.total_km;
+    const ok = p.niveau === "debutant" ? fac >= 0.3 : p.niveau === "moyen" ? dif <= 0.35 : true;
+    niveau = { ok, label: ok ? "Adapté à ton groupe" : p.niveau === "debutant" ? "Peu de pistes faciles" : "Domaine exigeant", fac, dif };
+  }
+
+  // Score sur 10
+  let score = null;
+  if (ref) {
+    const w = WSCORE[ref] ?? 5;
+    const a = dispo ? (accord / dispo) * 10 : 5;
+    const n = neige == null ? 5 : Math.min(neige / 100, 1) * 10;
+    const tTrajet = Math.max(0, 10 - Math.max(0, minutes - 45) / 15);
+    const tCout = parPers == null ? 5 : Math.max(0, 10 - Math.max(0, parPers - 40) / 8);
+    score = 0.45 * w + 0.2 * a + 0.2 * n + 0.15 * ((tTrajet + tCout) / 2);
+    if (niveau.ok === false) score -= 1;
+    score = Math.max(0, Math.min(10, score));
+  }
+  const fiab = !ref ? null : accord / dispo >= 0.8 ? "élevée" : accord / dispo >= 0.6 ? "moyenne" : "faible";
+  const budgetMax = parseFloat(p.budget);
+  const horsBudget = !isNaN(budgetMax) && parPers != null && parPers > budgetMax;
+
+  return { s, route, minutes, essence, prix, parPers, sources, ms, ref, accord, dispo, fiab, neige, niveau, score, horsBudget, jm };
+}
+
+export function dureeTxt(min) {
+  const h = Math.floor(min / 60), m = min % 60;
+  return h ? `${h} h ${String(m).padStart(2, "0")}` : `${m} min`;
+}
+
+export function prixTxt(prix) {
+  if (!prix || prix.prix == null) return "Prix non disponible";
+  return prix.type === "des" ? `dès ${chf(prix.prix)}` : chf(prix.prix);
+}
+
+export function lienBillets(s) {
+  if (s.prix?.billetterie) return { url: s.prix.billetterie, label: `Acheter sur ${new URL(s.prix.billetterie).hostname.replace(/^www\./, "")}` };
+  const q = encodeURIComponent(`${s.nom_affiche || s.nom} forfait ski billetterie officielle`);
+  return { url: `https://duckduckgo.com/?q=${q}`, label: "Chercher la billetterie officielle" };
+}
+
+// ---------- En-tête commun ----------
+export function header(actif) {
+  const l = (href, txt, key) => `<a href="${href}"${actif === key ? ' aria-current="page"' : ""}>${txt}</a>`;
+  return `<header class="top"><div class="wrap">
+    <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski App</a>
+    <nav class="nav" aria-label="Navigation">${l("index.html", "Classement", "home")}${l("comparer.html", "Comparer", "cmp")}${l("index.html#carte", "Carte", "map")}${l("sources.html", "Sources des données", "src")}</nav>
+  </div></header>`;
+}
+
+export function footer(meteo) {
+  const maj = meteo?.mise_a_jour ? new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" }) : "pas encore disponible";
+  return `<footer class="wrap">Projet scolaire CPNV – TECH ES. Météo : Source MétéoSuisse et autres modèles via Open-Meteo (mise à jour ${maj}).
+  Stations et pistes : OpenSkiMap, © contributeurs OpenStreetMap (ODbL). Prix : tarifs officiels relevés à la main, voir <a href="sources.html">Sources</a>.
+  Les durées de trajet sont des estimations.</footer>`;
+}

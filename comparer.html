@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski App – comparer 2 stations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main class="wrap" style="padding:26px 20px 40px">
+  <div class="head">
+    <div><h1>Comparer 2 stations</h1><span class="muted" id="contexte"></span></div>
+    <span class="small muted">La meilleure valeur de chaque ligne est surlignée en vert</span>
+  </div>
+  <div class="card scroll" style="padding:0">
+    <table class="cmp" style="min-width:640px">
+      <thead><tr>
+        <th style="width:26%">Critère</th>
+        <th><label class="field">Station A<select id="a"></select></label></th>
+        <th><label class="field">Station B<select id="b"></select></label></th>
+      </tr></thead>
+      <tbody id="corps"></tbody>
+    </table>
+  </div>
+  <div class="card dark" style="margin-top:20px" id="verdict"></div>
+</main>
+<div id="footer"></div>
+
+<script type="module">
+import * as A from "./assets/app.js";
+
+const { stations, meteo } = await A.loadData();
+const p = A.loadPrefs();
+const dates = A.jours(meteo);
+if (!dates.includes(p.jour)) p.jour = A.jourParDefaut(dates);
+document.getElementById("header").innerHTML = A.header("cmp");
+document.getElementById("footer").innerHTML = A.footer(meteo);
+
+const tri = [...stations].sort((x, y) => x.nom_affiche.localeCompare(y.nom_affiche, "fr"));
+const opts = tri.map((s) => `<option value="${A.esc(s.id)}">${A.esc(s.nom_affiche)}</option>`).join("");
+const q = new URLSearchParams(location.search);
+const $a = document.getElementById("a"), $b = document.getElementById("b");
+$a.innerHTML = opts; $b.innerHTML = opts;
+const pref = (id, def) => (stations.some((s) => s.id === id) ? id : def);
+$a.value = pref(q.get("a"), stations.find((s) => s.prix_id === "villars-gryon-diablerets")?.id || tri[0].id);
+$b.value = pref(q.get("b"), stations.find((s) => s.prix_id === "leysin-les-mosses")?.id || tri[1].id);
+
+function render() {
+  const sa = stations.find((s) => s.id === $a.value), sb = stations.find((s) => s.id === $b.value);
+  history.replaceState(null, "", `?a=${encodeURIComponent(sa.id)}&b=${encodeURIComponent(sb.id)}`);
+  const ra = A.analyse(sa, meteo, p, p.jour), rb = A.analyse(sb, meteo, p, p.jour);
+  document.getElementById("contexte").textContent = `${A.nomJour(p.jour)} · départ ${p.depart} · ${p.personnes} personne(s)`;
+
+  // [libellé, valeur A, valeur B, texte A, texte B, plus grand = mieux ?]
+  const fac = (r) => (r.s.pistes ? r.s.pistes.facile_km / r.s.pistes.total_km : null);
+  const rows = [
+    ["Score Ski App", ra.score, rb.score, ra.score != null ? A.fmt1(ra.score) + " / 10" : "—", rb.score != null ? A.fmt1(rb.score) + " / 10" : "—", true],
+    ["Météo (MétéoSuisse)", null, null, ra.ref ? `${ra.ref}${ra.ms?.tmax != null ? " · " + Math.round(ra.ms.tmin) + " / " + Math.round(ra.ms.tmax) + " °C" : ""}` : "—", rb.ref ? `${rb.ref}${rb.ms?.tmax != null ? " · " + Math.round(rb.ms.tmin) + " / " + Math.round(rb.ms.tmax) + " °C" : ""}` : "—"],
+    ["Accord des sources météo", ra.dispo ? ra.accord / ra.dispo : null, rb.dispo ? rb.accord / rb.dispo : null, ra.dispo ? `${ra.accord} sur ${ra.dispo}` : "—", rb.dispo ? `${rb.accord} sur ${rb.dispo}` : "—", true],
+    ["Neige au sol (modèle)", ra.neige, rb.neige, ra.neige != null ? ra.neige + " cm" : "—", rb.neige != null ? rb.neige + " cm" : "—", true],
+    ["Pistes", sa.pistes?.total_km, sb.pistes?.total_km, sa.pistes ? Math.round(sa.pistes.total_km) + " km" : "—", sb.pistes ? Math.round(sb.pistes.total_km) + " km" : "—", true],
+    ["Pistes faciles (bleues)", fac(ra), fac(rb), fac(ra) != null ? Math.round(fac(ra) * 100) + " %" : "—", fac(rb) != null ? Math.round(fac(rb) * 100) + " %" : "—", true],
+    ["Forfait journée adulte", sa.prix?.prix, sb.prix?.prix, A.prixTxt(sa.prix), A.prixTxt(sb.prix), false],
+    [`Trajet depuis ${p.depart}`, ra.minutes, rb.minutes, `${Math.round(ra.route)} km · ${A.dureeTxt(ra.minutes)}`, `${Math.round(rb.route)} km · ${A.dureeTxt(rb.minutes)}`, false],
+    ["Total par personne", ra.parPers, rb.parPers, A.chf(ra.parPers), A.chf(rb.parPers), false],
+  ];
+  const cell = (txt, win) => (win ? `<span class="best">${A.esc(txt)}</span>` : `<strong>${A.esc(txt)}</strong>`);
+  const corps = rows.map(([l, va, vb, ta, tb, plus]) => {
+    let wa = false, wb = false;
+    if (va != null && vb != null && va !== vb && plus !== undefined) { wa = plus ? va > vb : va < vb; wb = !wa; }
+    return `<tr><td class="muted">${A.esc(l)}</td><td>${cell(ta, wa)}</td><td>${cell(tb, wb)}</td></tr>`;
+  }).join("");
+  const ba = A.lienBillets(sa), bb = A.lienBillets(sb);
+  document.getElementById("corps").innerHTML = corps + `<tr><td class="muted">Billets</td>
+    <td><a class="btn btn-buy" target="_blank" rel="noopener" href="${A.esc(ba.url)}">${A.esc(ba.label)}</a></td>
+    <td><a class="btn btn-buy" target="_blank" rel="noopener" href="${A.esc(bb.url)}">${A.esc(bb.label)}</a></td></tr>
+    <tr><td class="muted">Fiche détaillée</td><td><a href="station.html?id=${encodeURIComponent(sa.id)}">Voir ${A.esc(sa.nom_affiche)}</a></td><td><a href="station.html?id=${encodeURIComponent(sb.id)}">Voir ${A.esc(sb.nom_affiche)}</a></td></tr>`;
+
+  // Verdict simple
+  const parts = [];
+  if (ra.score != null && rb.score != null && ra.score !== rb.score) parts.push(`${(ra.score > rb.score ? sa : sb).nom_affiche} a le meilleur score (météo, neige et trajet)`);
+  if (ra.parPers != null && rb.parPers != null && Math.round(ra.parPers) !== Math.round(rb.parPers)) {
+    const moins = ra.parPers < rb.parPers ? sa : sb;
+    parts.push(`${moins.nom_affiche} est moins chère de ${A.chf(Math.abs(ra.parPers - rb.parPers))} par personne`);
+  }
+  document.getElementById("verdict").innerHTML = `<strong>Verdict</strong><p style="margin:6px 0 0">${parts.length ? A.esc(parts.join(" ; ")) + "." : "Les données ne permettent pas encore de départager ces deux stations."}</p>`;
+}
+$a.addEventListener("change", render); $b.addEventListener("change", render);
+render();
+</script>
+</body>
+</html>

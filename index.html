@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski App – où skier ce week-end en Suisse ?</title>
+<meta name="description" content="Classement des stations de ski suisses selon la météo MétéoSuisse, la neige, le trajet et le prix réel du forfait.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 id="titre">Où skier ce week-end ?</h1>
+    <form class="filters" id="filtres" onsubmit="return false">
+      <div class="field">Jour<div class="chips" id="jours" role="group" aria-label="Jour"></div></div>
+      <label class="field">Départ
+        <select id="depart"></select></label>
+      <div class="field">Niveau du groupe
+        <div class="chips" role="group" aria-label="Niveau du groupe">
+          <button type="button" class="chip" data-niveau="debutant">Débutant</button>
+          <button type="button" class="chip" data-niveau="moyen">Moyen</button>
+          <button type="button" class="chip" data-niveau="confirme">Confirmé</button>
+        </div></div>
+      <label class="field">Personnes<input id="personnes" type="number" min="1" max="9" inputmode="numeric"></label>
+      <label class="field">Budget max / pers. (CHF)<input id="budget" type="number" min="0" step="5" placeholder="aucun" style="width:130px"></label>
+      <label class="field">Trier par
+        <select id="tri"><option value="score">Score</option><option value="prix">Prix par personne</option><option value="trajet">Trajet</option></select></label>
+    </form>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <div class="main-col">
+    <div class="bar">
+      <h2 id="nb">Stations</h2>
+      <span class="small muted" id="maj"></span>
+      <a class="btn btn-line" href="comparer.html">Comparer 2 stations</a>
+    </div>
+    <div id="liste" aria-live="polite"><p class="empty">Chargement des stations…</p></div>
+    <button type="button" class="btn btn-line" id="plus" hidden style="align-self:center">Voir plus de stations</button>
+  </div>
+
+  <aside class="side-col">
+    <div class="card map-card" id="carte">
+      <div id="map" role="region" aria-label="Carte des stations"></div>
+      <p class="small muted">Les 10 premières sont numérotées. Clique sur un point pour ouvrir la fiche.</p>
+    </div>
+    <div class="card">
+      <h3>Comment le score est calculé</h3>
+      <div class="lines">
+        <span>Météo prévue</span><strong>45 %</strong>
+        <span>Accord entre les 5 sources météo</span><strong>20 %</strong>
+        <span>Neige au sol</span><strong>20 %</strong>
+        <span>Trajet et coût de la journée</span><strong>15 %</strong>
+      </div>
+      <p class="small muted" style="margin:10px 0 0">−1 point si les pistes ne conviennent pas au niveau choisi.</p>
+    </div>
+    <div class="card dark small">
+      <strong>Sources</strong><br>Météo : MétéoSuisse et 4 autres modèles (Open-Meteo). Stations et pistes : OpenSkiMap. Prix : tarifs officiels relevés à la main. <a href="sources.html">En savoir plus</a>
+    </div>
+  </aside>
+</div>
+<div id="footer"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+import * as A from "./assets/app.js";
+
+const { stations, meteo } = await A.loadData();
+const p = A.loadPrefs();
+const dates = A.jours(meteo);
+if (!dates.includes(p.jour)) p.jour = A.jourParDefaut(dates);
+let montrer = 15;
+
+document.getElementById("header").innerHTML = A.header("home");
+document.getElementById("footer").innerHTML = A.footer(meteo);
+
+// Filtres
+const $ = (id) => document.getElementById(id);
+$("jours").innerHTML = dates.slice(0, 7).map((d) => `<button type="button" class="chip" data-jour="${d}">${A.esc(A.nomJour(d, false))}</button>`).join("");
+$("depart").innerHTML = Object.keys(A.DEPARTS).map((v) => `<option>${v}</option>`).join("") + `<option>Ma position</option>`;
+$("depart").value = p.depart; $("personnes").value = p.personnes; $("budget").value = p.budget;
+
+function syncChips() {
+  document.querySelectorAll("[data-jour]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.jour === p.jour));
+  document.querySelectorAll("[data-niveau]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.niveau === p.niveau));
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.jour) { p.jour = b.dataset.jour; update(); }
+  if (b.dataset.niveau) { p.niveau = b.dataset.niveau; update(); }
+});
+$("depart").addEventListener("change", (e) => {
+  p.depart = e.target.value;
+  if (p.depart === "Ma position" && navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition((pos) => { p.pos = `${pos.coords.latitude.toFixed(3)},${pos.coords.longitude.toFixed(3)}`; update(); },
+      () => { p.depart = "Yverdon-les-Bains"; $("depart").value = p.depart; update(); });
+  } else update();
+});
+$("personnes").addEventListener("change", (e) => { p.personnes = Math.min(9, Math.max(1, +e.target.value || 1)); e.target.value = p.personnes; update(); });
+$("budget").addEventListener("change", (e) => { p.budget = e.target.value; update(); });
+$("tri").addEventListener("change", update);
+$("plus").addEventListener("click", () => { montrer += 15; update(); });
+
+// Carte
+let calque = null;
+if (window.L) {
+  const map = L.map("map", { scrollWheelZoom: false }).setView([46.6, 8.0], 7);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 13, attribution: "© OpenStreetMap" }).addTo(map);
+  calque = L.layerGroup().addTo(map);
+} else {
+  $("map").outerHTML = '<p class="empty">La carte n\'a pas pu se charger.</p>';
+}
+
+function lienStation(r) {
+  const q = new URLSearchParams({ id: r.s.id, jour: p.jour, depart: p.depart, personnes: p.personnes });
+  if (p.pos) q.set("pos", p.pos);
+  return `station.html?${q}`;
+}
+
+function carte(r, i) {
+  const f = r.niveau.ok === null ? "grey" : r.niveau.ok ? "" : "warn";
+  const meteoTxt = r.ref ? `<span><span class="k">Météo </span><strong>${r.ref}</strong></span><span><span class="k">Sources </span><strong>${r.accord} sur ${r.dispo}</strong></span>` : `<span class="k">Météo pas encore disponible</span>`;
+  return `<a class="st" href="${lienStation(r)}">
+    <span class="rank">${i + 1}</span>
+    <span class="st-body">
+      <span><span class="st-name">${A.esc(r.s.nom_affiche)}</span> <span class="small muted">${A.esc(r.s.canton)} · ${Math.round(r.route)} km · env. ${A.dureeTxt(r.minutes)}</span></span>
+      <span class="facts">${meteoTxt}<span><span class="k">Neige </span><strong>${r.neige != null ? r.neige + " cm" : "—"}</strong></span><span><span class="k">Pistes </span><strong>${r.s.pistes ? Math.round(r.s.pistes.total_km) + " km" : "—"}</strong></span></span>
+      <span class="facts"><span class="badge ${f}">${r.niveau.label}</span>${r.horsBudget ? '<span class="badge warn">Au-dessus du budget</span>' : ""}<span><span class="k">Forfait </span><strong>${A.prixTxt(r.s.prix)}</strong></span></span>
+    </span>
+    <span class="st-right">
+      <span class="score">${r.score != null ? A.fmt1(r.score) : "–"}</span><span class="tiny muted">score sur 10</span>
+      <span class="small" style="margin-top:6px">${r.parPers != null ? "≈ <strong>" + A.chf(r.parPers) + "</strong> / pers." : '<span class="muted">coût inconnu</span>'}</span>
+    </span></a>`;
+}
+
+function update() {
+  A.savePrefs(p); syncChips();
+  const q = new URLSearchParams({ jour: p.jour, depart: p.depart, niveau: p.niveau, personnes: p.personnes });
+  history.replaceState(null, "", "?" + q);
+  $("titre").textContent = `Où skier ${A.nomJour(p.jour)} ?`;
+  $("maj").textContent = meteo?.mise_a_jour ? `Météo mise à jour le ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" })}` : "Météo pas encore disponible : classement par prix et trajet";
+
+  let res = stations.map((s) => A.analyse(s, meteo, p, p.jour));
+  const tri = $("tri").value;
+  res.sort((a, b) => {
+    if (tri === "prix") return (a.parPers ?? 1e9) - (b.parPers ?? 1e9);
+    if (tri === "trajet") return a.minutes - b.minutes;
+    if (a.score == null && b.score == null) return (a.parPers ?? 1e9) - (b.parPers ?? 1e9);
+    return (b.score ?? -1) - (a.score ?? -1);
+  });
+  res.sort((a, b) => (a.horsBudget === b.horsBudget ? 0 : a.horsBudget ? 1 : -1));
+
+  $("nb").textContent = `${res.length} stations suisses`;
+  $("liste").innerHTML = res.slice(0, montrer).map(carte).join("") || '<p class="empty">Aucune station.</p>';
+  $("liste").style.display = "flex"; $("liste").style.flexDirection = "column"; $("liste").style.gap = "14px";
+  $("plus").hidden = montrer >= res.length;
+
+  if (!calque) return;
+  calque.clearLayers();
+  const dep = A.departCoords(p);
+  L.marker(dep, { icon: L.divIcon({ className: "", html: '<div class="pin home"></div>', iconSize: [28, 28] }), title: "Départ" }).addTo(calque);
+  res.forEach((r, i) => {
+    const top = i < 10;
+    const icon = L.divIcon({ className: "", html: `<div class="pin ${top ? "" : "small"}">${top ? i + 1 : ""}</div>`, iconSize: top ? [28, 28] : [12, 12] });
+    L.marker([r.s.lat, r.s.lon], { icon, title: r.s.nom_affiche, zIndexOffset: top ? 1000 - i : 0 })
+      .on("click", () => (location.href = lienStation(r))).addTo(calque);
+  });
+}
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,1047 @@
+{
+ "releve": "2026-12-03",
+ "devise": "CHF",
+ "type": "forfait journée adulte",
+ "stations": [
+  {
+   "id": "villars-gryon-diablerets",
+   "nom": "Villars-Gryon-Diablerets",
+   "canton": "VD",
+   "lat": 46.298,
+   "lon": 7.055,
+   "prix": 69,
+   "type": "dynamique",
+   "note": "Prix dynamique : jusqu'à 50 % moins cher en ligne à l'avance.",
+   "source": {
+    "nom": "Site officiel TVGD",
+    "url": "https://www.tvgd.ch/en-US/pricing-ski/"
+   },
+   "billetterie": "https://www.tvgd.ch/en-US/pricing-ski/",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "leysin-les-mosses",
+   "nom": "Leysin – Les Mosses – La Lécherette",
+   "canton": "VD",
+   "lat": 46.345,
+   "lon": 7.011,
+   "prix": 62,
+   "type": "des",
+   "note": "Prix dynamique, dès CHF 62.–. Achat en ligne pour 1 ou 2 jours.",
+   "source": {
+    "nom": "search.ch",
+    "url": "https://search.ch/meteo/snow/leysin-les-mosses-lecherette"
+   },
+   "billetterie": "https://www.alpesvaudoises.ch/en/pages/rate-tlml",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "glacier-3000",
+   "nom": "Glacier 3000",
+   "canton": "VD",
+   "lat": 46.326,
+   "lon": 7.193,
+   "prix": 89,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "chateau-doex",
+   "nom": "Château-d'Œx",
+   "canton": "VD",
+   "lat": 46.475,
+   "lon": 7.13,
+   "prix": 36,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "les-pleiades",
+   "nom": "Les Pléiades",
+   "canton": "VD",
+   "lat": 46.488,
+   "lon": 6.91,
+   "prix": 35,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "rochers-de-naye",
+   "nom": "Rochers-de-Naye – Caux",
+   "canton": "VD",
+   "lat": 46.432,
+   "lon": 6.976,
+   "prix": 35,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo",
+    "url": "https://www.skiinfo.fr/canton-de-vaud/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "vallee-de-joux",
+   "nom": "Vallée de Joux – Le Brassus",
+   "canton": "VD",
+   "lat": 46.583,
+   "lon": 6.212,
+   "prix": 27,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "sainte-croix-les-rasses",
+   "nom": "Sainte-Croix – Les Rasses",
+   "canton": "VD",
+   "lat": 46.83,
+   "lon": 6.54,
+   "prix": 35,
+   "type": "fixe",
+   "note": "Tarif haute saison.",
+   "source": {
+    "nom": "Snow-Online",
+    "url": "https://www.snow-online.com/ski-resort/sainte-croix_lift-ticket-prices.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "les-paccots",
+   "nom": "Les Paccots",
+   "canton": "FR",
+   "lat": 46.523,
+   "lon": 6.95,
+   "prix": 39,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "moleson",
+   "nom": "Moléson-sur-Gruyères",
+   "canton": "FR",
+   "lat": 46.548,
+   "lon": 7.018,
+   "prix": 35,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "charmey",
+   "nom": "Charmey – Vounetse",
+   "canton": "FR",
+   "lat": 46.619,
+   "lon": 7.168,
+   "prix": 41,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "la-berra",
+   "nom": "La Berra – La Roche",
+   "canton": "FR",
+   "lat": 46.68,
+   "lon": 7.18,
+   "prix": 39,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "jaun",
+   "nom": "Jaun",
+   "canton": "FR",
+   "lat": 46.61,
+   "lon": 7.28,
+   "prix": 41,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "bugnenets-savagnieres",
+   "nom": "Les Bugnenets – Savagnières",
+   "canton": "NE",
+   "lat": 47.113,
+   "lon": 6.998,
+   "prix": 42,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "la-robella",
+   "nom": "La Robella",
+   "canton": "NE",
+   "lat": 46.88,
+   "lon": 6.56,
+   "prix": 24,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "pres-dorvin",
+   "nom": "Les Prés-d'Orvin",
+   "canton": "BE",
+   "lat": 47.17,
+   "lon": 7.2,
+   "prix": 25,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "verbier-4-vallees",
+   "nom": "Verbier – 4 Vallées",
+   "canton": "VS",
+   "lat": 46.096,
+   "lon": 7.228,
+   "prix": 94,
+   "type": "caisse",
+   "note": "Forfait 4 Vallées, tarif caisse. Moins cher en ligne.",
+   "source": {
+    "nom": "Verbier 4 Vallées (tarif caisse 2026-2027)",
+    "url": "https://www.seeverbier.com/ski-passes/"
+   },
+   "billetterie": "https://verbier4vallees.ch/en/useful-information/prices-winter",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "bruson",
+   "nom": "Bruson",
+   "canton": "VS",
+   "lat": 46.068,
+   "lon": 7.215,
+   "prix": 63,
+   "type": "caisse",
+   "note": "",
+   "source": {
+    "nom": "Verbier 4 Vallées (tarif caisse 2026-2027)",
+    "url": "https://www.seeverbier.com/ski-passes/"
+   },
+   "billetterie": "https://verbier4vallees.ch/en/useful-information/prices-winter",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "la-tzoumaz",
+   "nom": "La Tzoumaz",
+   "canton": "VS",
+   "lat": 46.144,
+   "lon": 7.235,
+   "prix": 86,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": "https://verbier4vallees.ch/en/useful-information/prices-winter",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "nendaz",
+   "nom": "Nendaz",
+   "canton": "VS",
+   "lat": 46.187,
+   "lon": 7.293,
+   "prix": 79,
+   "type": "caisse",
+   "note": "Tarif caisse, billets en ligne moins chers.",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/valais/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "veysonnaz",
+   "nom": "Veysonnaz",
+   "canton": "VS",
+   "lat": 46.195,
+   "lon": 7.336,
+   "prix": 79,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/valais/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "thyon",
+   "nom": "Thyon 4 Vallées",
+   "canton": "VS",
+   "lat": 46.181,
+   "lon": 7.373,
+   "prix": 85,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/valais/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "champery",
+   "nom": "Champéry – Portes du Soleil",
+   "canton": "VS",
+   "lat": 46.177,
+   "lon": 6.87,
+   "prix": 74,
+   "type": "en_ligne",
+   "note": "Tarif en ligne, domaine Portes du Soleil Suisse + France.",
+   "source": {
+    "nom": "Site officiel Portes du Soleil Suisse",
+    "url": "https://www.skipass-pds-ch.ch/en/winter-fares/"
+   },
+   "billetterie": "https://www.skipass-pds-ch.ch/en/winter-fares/",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "les-crosets",
+   "nom": "Les Crosets – Portes du Soleil",
+   "canton": "VS",
+   "lat": 46.185,
+   "lon": 6.835,
+   "prix": 74,
+   "type": "en_ligne",
+   "note": "Tarif en ligne, domaine Portes du Soleil Suisse + France.",
+   "source": {
+    "nom": "Site officiel Portes du Soleil Suisse",
+    "url": "https://www.skipass-pds-ch.ch/en/winter-fares/"
+   },
+   "billetterie": "https://www.skipass-pds-ch.ch/en/winter-fares/",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "morgins",
+   "nom": "Morgins – Portes du Soleil",
+   "canton": "VS",
+   "lat": 46.238,
+   "lon": 6.86,
+   "prix": 74,
+   "type": "en_ligne",
+   "note": "Tarif en ligne, domaine Portes du Soleil Suisse + France.",
+   "source": {
+    "nom": "Site officiel Portes du Soleil Suisse",
+    "url": "https://www.skipass-pds-ch.ch/en/winter-fares/"
+   },
+   "billetterie": "https://www.skipass-pds-ch.ch/en/winter-fares/",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "torgon",
+   "nom": "Torgon",
+   "canton": "VS",
+   "lat": 46.32,
+   "lon": 6.88,
+   "prix": 67,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/valais/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "crans-montana",
+   "nom": "Crans-Montana",
+   "canton": "VS",
+   "lat": 46.311,
+   "lon": 7.481,
+   "prix": 94,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": "https://www.mycma.ch/en-US/winter-prices/",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "anzere",
+   "nom": "Anzère",
+   "canton": "VS",
+   "lat": 46.297,
+   "lon": 7.398,
+   "prix": 72,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "grimentz-zinal",
+   "nom": "Grimentz – Zinal",
+   "canton": "VS",
+   "lat": 46.178,
+   "lon": 7.576,
+   "prix": 75,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "st-luc-chandolin",
+   "nom": "St-Luc – Chandolin",
+   "canton": "VS",
+   "lat": 46.22,
+   "lon": 7.598,
+   "prix": 66,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/valais/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "vercorin",
+   "nom": "Vercorin",
+   "canton": "VS",
+   "lat": 46.256,
+   "lon": 7.533,
+   "prix": 61,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "search.ch",
+    "url": "https://search.ch/meteo/snow/vercorin.fr.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "nax",
+   "nom": "Nax – Mont-Noble",
+   "canton": "VS",
+   "lat": 46.228,
+   "lon": 7.428,
+   "prix": 55,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "evolene",
+   "nom": "Evolène",
+   "canton": "VS",
+   "lat": 46.112,
+   "lon": 7.495,
+   "prix": 42,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "arolla",
+   "nom": "Arolla",
+   "canton": "VS",
+   "lat": 46.025,
+   "lon": 7.483,
+   "prix": 40,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "ovronnaz",
+   "nom": "Ovronnaz",
+   "canton": "VS",
+   "lat": 46.199,
+   "lon": 7.168,
+   "prix": 58,
+   "type": "fixe",
+   "note": "Relevé ancien (2022), à vérifier.",
+   "source": {
+    "nom": "Skiinfo",
+    "url": "https://www.skiinfo.fr/valais/ovronnaz/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "les-marecottes",
+   "nom": "Les Marécottes – Salvan",
+   "canton": "VS",
+   "lat": 46.112,
+   "lon": 7.008,
+   "prix": 45,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "champex-lac",
+   "nom": "Champex-Lac",
+   "canton": "VS",
+   "lat": 46.03,
+   "lon": 7.115,
+   "prix": 43,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "la-fouly",
+   "nom": "La Fouly – Val Ferret",
+   "canton": "VS",
+   "lat": 45.935,
+   "lon": 7.096,
+   "prix": 43,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "leukerbad",
+   "nom": "Loèche-les-Bains",
+   "canton": "VS",
+   "lat": 46.379,
+   "lon": 7.627,
+   "prix": 65,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "belalp",
+   "nom": "Belalp – Blatten – Naters",
+   "canton": "VS",
+   "lat": 46.375,
+   "lon": 7.966,
+   "prix": 77,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "aletsch-arena",
+   "nom": "Aletsch Arena",
+   "canton": "VS",
+   "lat": 46.383,
+   "lon": 8.06,
+   "prix": 84,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "saas-fee",
+   "nom": "Saas-Fee",
+   "canton": "VS",
+   "lat": 46.108,
+   "lon": 7.928,
+   "prix": 83,
+   "type": "dynamique",
+   "note": "Prix selon la demande : plus tôt on réserve, moins c'est cher.",
+   "source": {
+    "nom": "Skiinfo",
+    "url": "https://www.skiinfo.fr/valais/saas-fee/forfaits-de-ski.html"
+   },
+   "billetterie": "https://www.saas-fee.ch/en/winter-in-the-saas-valley/ski-pass-prices/saas-grund",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "grachen",
+   "nom": "Grächen",
+   "canton": "VS",
+   "lat": 46.195,
+   "lon": 7.838,
+   "prix": 69,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "zermatt",
+   "nom": "Zermatt",
+   "canton": "VS",
+   "lat": 46.02,
+   "lon": 7.749,
+   "prix": 89,
+   "type": "des",
+   "note": "Prix dynamique, dès CHF 89.– (Zermatt seul), dès CHF 104.– avec Cervinia.",
+   "source": {
+    "nom": "Zermatt Bergbahnen, prix de départ 2026-2027",
+    "url": "https://www.matterhornparadise.ch/ZBAG/13-trade/01-downloads/03-prospekte-broschueren/starting-prices-ski-passes-winter-26-27.pdf"
+   },
+   "billetterie": "https://www.matterhornparadise.ch/en/information/tickets-prices/ski-passes",
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "grindelwald-wengen",
+   "nom": "Grindelwald – Wengen",
+   "canton": "BE",
+   "lat": 46.624,
+   "lon": 8.034,
+   "prix": 83,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "murren-schilthorn",
+   "nom": "Mürren – Schilthorn",
+   "canton": "BE",
+   "lat": 46.559,
+   "lon": 7.892,
+   "prix": 83,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "lenk",
+   "nom": "Lenk",
+   "canton": "BE",
+   "lat": 46.457,
+   "lon": 7.443,
+   "prix": 50,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "adelboden",
+   "nom": "Adelboden",
+   "canton": "BE",
+   "lat": 46.493,
+   "lon": 7.56,
+   "prix": null,
+   "type": "inconnu",
+   "note": "Prix journée non publié dans nos sources.",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "gstaad",
+   "nom": "Gstaad",
+   "canton": "BE",
+   "lat": 46.475,
+   "lon": 7.286,
+   "prix": null,
+   "type": "inconnu",
+   "note": "Prix journée non publié dans nos sources.",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "meiringen-hasliberg",
+   "nom": "Meiringen – Hasliberg",
+   "canton": "BE",
+   "lat": 46.743,
+   "lon": 8.2,
+   "prix": 65,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "kandersteg",
+   "nom": "Kandersteg",
+   "canton": "BE",
+   "lat": 46.495,
+   "lon": 7.675,
+   "prix": 44,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "engelberg",
+   "nom": "Engelberg – Titlis",
+   "canton": "OW",
+   "lat": 46.82,
+   "lon": 8.405,
+   "prix": 66,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "andermatt",
+   "nom": "Andermatt – Sedrun",
+   "canton": "UR",
+   "lat": 46.636,
+   "lon": 8.594,
+   "prix": 92,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "melchsee-frutt",
+   "nom": "Melchsee-Frutt",
+   "canton": "OW",
+   "lat": 46.775,
+   "lon": 8.27,
+   "prix": 69,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "sorenberg",
+   "nom": "Sörenberg",
+   "canton": "LU",
+   "lat": 46.822,
+   "lon": 8.036,
+   "prix": 64,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse-centrale/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "stoos",
+   "nom": "Stoos",
+   "canton": "SZ",
+   "lat": 46.977,
+   "lon": 8.663,
+   "prix": 58,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse-centrale/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "laax",
+   "nom": "Laax – Flims",
+   "canton": "GR",
+   "lat": 46.809,
+   "lon": 9.258,
+   "prix": 89,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "davos-klosters",
+   "nom": "Davos – Klosters",
+   "canton": "GR",
+   "lat": 46.802,
+   "lon": 9.836,
+   "prix": 91,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "arosa-lenzerheide",
+   "nom": "Arosa – Lenzerheide",
+   "canton": "GR",
+   "lat": 46.779,
+   "lon": 9.55,
+   "prix": 89,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "st-moritz",
+   "nom": "St-Moritz (Corviglia)",
+   "canton": "GR",
+   "lat": 46.498,
+   "lon": 9.838,
+   "prix": 75,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "disentis",
+   "nom": "Disentis 3000",
+   "canton": "GR",
+   "lat": 46.703,
+   "lon": 8.851,
+   "prix": 64,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "obersaxen",
+   "nom": "Obersaxen – Val Lumnezia",
+   "canton": "GR",
+   "lat": 46.75,
+   "lon": 9.1,
+   "prix": 67,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "scuol",
+   "nom": "Scuol – Motta Naluns",
+   "canton": "GR",
+   "lat": 46.797,
+   "lon": 10.299,
+   "prix": 69,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "MySwitzerland, bulletin d'enneigement",
+    "url": "https://snow.myswitzerland.com/snow_reports/family-friendly.updated"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "savognin",
+   "nom": "Savognin",
+   "canton": "GR",
+   "lat": 46.596,
+   "lon": 9.598,
+   "prix": 52,
+   "type": "des",
+   "note": "Prix dynamique, dès CHF 52.–.",
+   "source": {
+    "nom": "MySwitzerland, bulletin d'enneigement",
+    "url": "https://snow.myswitzerland.com/snow_reports/family-friendly.updated"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  },
+  {
+   "id": "flumserberg",
+   "nom": "Flumserberg",
+   "canton": "SG",
+   "lat": 47.093,
+   "lon": 9.284,
+   "prix": 72,
+   "type": "fixe",
+   "note": "",
+   "source": {
+    "nom": "Skiinfo (prix communiqués par les stations)",
+    "url": "https://www.skiinfo.fr/suisse/forfaits-de-ski.html"
+   },
+   "billetterie": null,
+   "releve": "2026-12-03"
+  }
+ ]
+}

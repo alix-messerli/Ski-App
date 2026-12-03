@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski App – sources des données</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main class="wrap" style="padding:26px 20px 40px;max-width:900px">
+  <h1>Sources des données</h1>
+  <p>Ski App est un projet scolaire (CPNV, TECH ES 2e année). Le site n'invente aucune donnée : chaque chiffre vient d'une des sources ci-dessous.</p>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Météo et neige</h2>
+    <p>Prévisions du modèle <strong>ICON-CH de MétéoSuisse</strong> (données ouvertes), comparées à 4 autres modèles : ECMWF, DWD, Météo-France et NOAA.
+      Elles sont récupérées toutes les 6 heures via l'API gratuite <a href="https://open-meteo.com/en/docs/meteoswiss-api" target="_blank" rel="noopener">Open-Meteo</a>.
+      La fiabilité indique combien de modèles annoncent le même ciel que MétéoSuisse. La neige au sol est une valeur calculée par le modèle, pas la mesure officielle de la station.</p>
+    <p class="small muted" id="maj"></p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Stations et pistes</h2>
+    <p>Liste des domaines skiables suisses et longueur des pistes par difficulté : <a href="https://openskimap.org" target="_blank" rel="noopener">OpenSkiMap</a>, construit sur les données © contributeurs OpenStreetMap (licence ODbL). Ces données sont collaboratives : certaines petites stations peuvent être incomplètes.</p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>Prix des forfaits</h2>
+    <p>Forfait journée adulte, relevé à la main sur le site de chaque station ou, à défaut, sur un site qui publie les prix communiqués par les stations. Beaucoup de stations ont des <strong>prix dynamiques</strong> : on affiche alors le prix « dès » ou le tarif caisse. Le prix exact se vérifie toujours sur la billetterie officielle.</p>
+    <div class="scroll"><table><thead><tr><th>Station</th><th>Prix</th><th>Source</th></tr></thead><tbody id="prix"></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>Trajet et budget</h2>
+    <p>Distance estimée à vol d'oiseau × 1,35, vitesse moyenne 65 km/h + 10 minutes. Essence : CHF 0.13 par km (7 l/100 km à CHF 1.85). Ces valeurs sont des estimations.</p>
+  </section>
+</main>
+<div id="footer"></div>
+<script type="module">
+import * as A from "./assets/app.js";
+const { meteo } = await A.loadData();
+document.getElementById("header").innerHTML = A.header("src");
+document.getElementById("footer").innerHTML = A.footer(meteo);
+document.getElementById("maj").textContent = meteo?.mise_a_jour ? `Dernière mise à jour : ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH")}` : "Météo pas encore disponible.";
+const prix = await fetch("data/prix.json").then((r) => r.json()).catch(() => null);
+document.getElementById("prix").innerHTML = (prix?.stations || []).map((s) =>
+  `<tr><td>${A.esc(s.nom)}</td><td>${A.esc(A.prixTxt(s))}</td><td><a href="${A.esc(s.source.url)}" target="_blank" rel="noopener">${A.esc(s.source.nom)}</a></td></tr>`).join("");
+</script>
+</body>
+</html>

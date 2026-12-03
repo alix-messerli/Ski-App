@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski App – fiche station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="header"></div>
+<main class="wrap" id="page"><p class="empty">Chargement…</p></main>
+<div id="footer"></div>
+
+<script type="module">
+import * as A from "./assets/app.js";
+
+const { stations, meteo } = await A.loadData();
+const p = A.loadPrefs();
+const dates = A.jours(meteo);
+if (!dates.includes(p.jour)) p.jour = A.jourParDefaut(dates);
+const id = new URLSearchParams(location.search).get("id");
+const s = stations.find((x) => x.id === id) || stations[0];
+document.getElementById("header").innerHTML = A.header("");
+document.getElementById("footer").innerHTML = A.footer(meteo);
+
+function render() {
+  const r = A.analyse(s, meteo, p, p.jour);
+  document.title = `Ski App – ${s.nom_affiche}`;
+  const billet = A.lienBillets(s);
+  const fiabBadge = r.fiab ? `<span class="badge ${r.fiab === "élevée" ? "" : "warn"}">Fiabilité ${r.fiab} · ${r.accord} sources sur ${r.dispo}</span>` : "";
+  const alt = r.jm ? meteo.stations[s.id].altitude : null;
+
+  const lignes = r.sources.map((x) => `<tr${x === r.ms ? ' style="font-weight:600"' : ""}>
+      <td>${x.nom}</td><td>${x.cat ? `<span class="${x.accord ? "" : "muted"}">${x.cat}</span>` : '<span class="muted">pas disponible</span>'}</td>
+      <td>${x.tmin != null ? Math.round(x.tmin) + " / " + Math.round(x.tmax) + " °C" : "—"}</td>
+      <td>${x.neige_fraiche != null ? Math.round(x.neige_fraiche) + " cm" : "—"}</td>
+      <td>${x.vent != null ? Math.round(x.vent) + " km/h" : "—"}</td></tr>`).join("");
+
+  const joursHtml = dates.slice(0, 7).map((d) => {
+    const a = A.analyse(s, meteo, p, d);
+    return `<button type="button" class="day ${d === p.jour ? "on" : ""}" data-jour="${d}" style="border:none;text-align:left;cursor:pointer">
+      <strong>${A.esc(A.nomJour(d, false))}</strong><br>${a.ref ? `${a.ref} · ${a.accord}/${a.dispo}` : "—"}</button>`;
+  }).join("");
+
+  const ps = s.pistes;
+  const pc = (x) => (ps ? Math.round((x / ps.total_km) * 100) : 0);
+  const pistesHtml = ps ? `
+      <div class="pbar" aria-hidden="true"><span style="width:${pc(ps.facile_km)}%;background:#1F5FAF"></span><span style="width:${pc(ps.moyen_km)}%;background:#D23B3B"></span><span style="width:${pc(ps.difficile_km)}%;background:#12233D"></span></div>
+      <div class="small muted">Faciles (bleues) ${pc(ps.facile_km)} % · Moyennes (rouges) ${pc(ps.moyen_km)} % · Difficiles (noires) ${pc(ps.difficile_km)} % · ${Math.round(ps.total_km)} km au total</div>`
+    : '<p class="small muted">Répartition des pistes non disponible pour cette station.</p>';
+
+  const pr = s.prix;
+  const prixHtml = pr && pr.prix != null ? `
+      <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span class="price">${A.prixTxt(pr)}</span><span class="muted">journée adulte</span></div>
+      ${pr.note ? `<p style="margin:8px 0">${A.esc(pr.note)}</p>` : ""}
+      <div class="note">Source : <a href="${A.esc(pr.source.url)}" rel="noopener" target="_blank">${A.esc(pr.source.nom)}</a><br>Tarif relevé le ${new Date(pr.releve).toLocaleDateString("fr-CH")}. Le prix réel peut varier : vérifie sur le site de la station.</div>`
+    : `<p>Nous n'avons pas encore le tarif de cette station.</p>`;
+
+  document.getElementById("page").innerHTML = `
+    <a class="back" href="index.html"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Retour au classement</a>
+    <div class="head">
+      <div><span class="kicker">${A.esc(s.canton)}</span><h1>${A.esc(s.nom_affiche)}</h1>
+        <span class="muted">${ps ? Math.round(ps.total_km) + " km de pistes · " : ""}${s.alt_min ? s.alt_min + "–" + s.alt_max + " m · " : ""}${A.esc(A.nomJour(p.jour))}</span></div>
+      <div class="head-actions">
+        <span class="badge ${r.niveau.ok === null ? "grey" : r.niveau.ok ? "" : "warn"}">${r.niveau.label}</span>
+        <a class="btn btn-buy" href="${A.esc(billet.url)}" target="_blank" rel="noopener">Acheter mon forfait <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <a class="btn btn-line" href="comparer.html?a=${encodeURIComponent(s.id)}">Comparer</a>
+        <div class="score-box"><span class="score-big">${r.score != null ? A.fmt1(r.score) : "–"}</span><span class="tiny">score sur 10</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card span-2">
+        <div class="bar"><h2>Météo comparée${alt ? ` · à ${alt} m` : ""}</h2>${fiabBadge}</div>
+        ${r.jm ? `<div class="scroll"><table><thead><tr><th>Source</th><th>Ciel</th><th>Temp. min / max</th><th>Neige fraîche</th><th>Vent max</th></tr></thead><tbody>${lignes}</tbody></table></div>`
+               : '<p class="muted">La météo de ce jour n\'est pas encore disponible.</p>'}
+        <div class="days" role="group" aria-label="Choisir le jour">${joursHtml}</div>
+        <p class="tiny muted" style="margin:10px 0 0">Source : MétéoSuisse (ICON-CH) et autres modèles via Open-Meteo. Les sources qui ne sont pas d'accord avec MétéoSuisse sont en gris.</p>
+      </section>
+
+      <section class="card">
+        <h2>Prix du forfait</h2>
+        ${prixHtml}
+        <a class="btn btn-buy" style="width:100%;margin-top:12px" href="${A.esc(billet.url)}" target="_blank" rel="noopener">${A.esc(billet.label)}</a>
+      </section>
+
+      <section class="card">
+        <h2>Neige et pistes</h2>
+        <div class="two"><div class="stat"><span class="tiny muted">Neige au sol (modèle)</span><strong>${r.neige != null ? r.neige + " cm" : "—"}</strong></div>
+        <div class="stat"><span class="tiny muted">Neige fraîche (MétéoSuisse)</span><strong>${r.ms?.neige_fraiche != null ? Math.round(r.ms.neige_fraiche) + " cm" : "—"}</strong></div></div>
+        ${pistesHtml}
+        <p class="tiny muted" style="margin:8px 0 0">Neige : modèle météo, pas la mesure officielle de la station. Pistes : OpenSkiMap.</p>
+      </section>
+
+      <section class="card">
+        <h2>Trajet depuis ${A.esc(p.depart)}</h2>
+        <div class="two"><div class="stat"><span class="tiny muted">Distance estimée</span><strong>${Math.round(r.route)} km</strong></div>
+        <div class="stat"><span class="tiny muted">Durée estimée</span><strong>${A.dureeTxt(r.minutes)}</strong></div></div>
+        <p class="small muted">Estimation calculée à vol d'oiseau. Vérifie l'itinéraire et l'état des routes avant de partir.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">Itinéraire</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.tcs.ch/fr/outils/info-trafic/">État des routes (TCS)</a>
+        </div>
+      </section>
+
+      <section class="card dark">
+        <h2>Budget de la journée</h2>
+        <div class="lines">
+          <span>Forfait journée</span><strong>${A.prixTxt(pr)}</strong>
+          <span>Essence aller-retour (${Math.round(r.route * 2)} km)</span><strong>${A.chf(r.essence)}</strong>
+          <span class="muted">Essence partagée entre</span>
+          <span><button type="button" class="chip" data-pers="-1" aria-label="Une personne de moins" style="min-height:36px;padding:0 12px">−</button> <strong>${p.personnes}</strong> <button type="button" class="chip" data-pers="1" aria-label="Une personne de plus" style="min-height:36px;padding:0 12px">+</button></span>
+        </div>
+        <div class="total"><strong>Total par personne</strong><span class="num">${A.chf(r.parPers)}</span></div>
+        <p class="tiny muted" style="margin:8px 0 0">Parking et repas non compris.</p>
+      </section>
+    </div>`;
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.jour) { p.jour = b.dataset.jour; render(); }
+  if (b.dataset.pers) { p.personnes = Math.min(9, Math.max(1, p.personnes + +b.dataset.pers)); A.savePrefs(p); render(); }
+});
+render();
+</script>
+</body>
+</html>
