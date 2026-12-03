@@ -2,43 +2,3352 @@
 "source": "OpenSkiMap (© contributeurs OpenStreetMap, ODbL)",
 "stations": [
 {
-"id": "villars-gryon-diablerets",
-"nom": "Villars-Gryon-Diablerets",
-"nom_affiche": "Villars-Gryon-Diablerets",
-"canton": "VD",
-"lat": 46.298,
-"lon": 7.055,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "villars-gryon-diablerets",
-"source": "prix.json"
+"id": "03afb38e0ea197ad18a15fb38a24df3725d8f0ad",
+"nom": "Springenboden",
+"canton": "BE",
+"lat": 46.6168,
+"lon": 7.5764,
+"alt_min": 1206,
+"alt_max": 1510,
+"pistes": {
+"total_km": 5.7,
+"facile_km": 3.7,
+"moyen_km": 2.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Springenboden"
 },
 {
-"id": "leysin-les-mosses",
-"nom": "Leysin – Les Mosses – La Lécherette",
-"nom_affiche": "Leysin – Les Mosses – La Lécherette",
+"id": "04363b99935eba601ebcb4260527765fd732ebd6",
+"nom": "Sattel-Hochstuckli",
+"canton": "SZ",
+"lat": 47.0644,
+"lon": 8.656,
+"alt_min": 775,
+"alt_max": 1231,
+"pistes": {
+"total_km": 10.2,
+"facile_km": 6.9,
+"moyen_km": 3.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Sattel-Hochstuckli"
+},
+{
+"id": "06b6a1bf1760e0705bf964f0a5d4e410de20f279",
+"nom": "Bugnenets-Savagnières",
+"canton": "NE",
+"lat": 47.1226,
+"lon": 7.0168,
+"alt_min": 1079,
+"alt_max": 1448,
+"pistes": {
+"total_km": 15.9,
+"facile_km": 6.2,
+"moyen_km": 8.6,
+"difficile_km": 1.1
+},
+"prix_id": "bugnenets-savagnieres",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Bugnenets – Savagnières"
+},
+{
+"id": "06d3de5fdf75d4c67dc8555d73c2238ea97d4a5a",
+"nom": "La Berra",
+"canton": "FR",
+"lat": 46.6783,
+"lon": 7.1666,
+"alt_min": 1038,
+"alt_max": 1633,
+"pistes": {
+"total_km": 9.4,
+"facile_km": 6.2,
+"moyen_km": 3.2,
+"difficile_km": 0.0
+},
+"prix_id": "la-berra",
+"source": "OpenSkiMap",
+"nom_affiche": "La Berra – La Roche"
+},
+{
+"id": "0ae05d0db0046278c433fc2f19c026e1431d613e",
+"nom": "Arolla",
+"canton": "VS",
+"lat": 46.0228,
+"lon": 7.4725,
+"alt_min": 1982,
+"alt_max": 2880,
+"pistes": {
+"total_km": 15.8,
+"facile_km": 12.1,
+"moyen_km": 2.1,
+"difficile_km": 1.5
+},
+"prix_id": "arolla",
+"source": "OpenSkiMap",
+"nom_affiche": "Arolla"
+},
+{
+"id": "0c827a420edfb4e2372113eea954115ebd9f0af4",
+"nom": "Visperterminen",
+"canton": "VS",
+"lat": 46.2524,
+"lon": 7.9286,
+"alt_min": 1379,
+"alt_max": 2302,
+"pistes": {
+"total_km": 16.3,
+"facile_km": 8.7,
+"moyen_km": 6.2,
+"difficile_km": 1.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Visperterminen"
+},
+{
+"id": "0ea9d5ed4b60480e75ece5c35ec3086c8d502076",
+"nom": "Rosswald",
+"canton": "VS",
+"lat": 46.31,
+"lon": 8.0578,
+"alt_min": 1835,
+"alt_max": 2514,
+"pistes": {
+"total_km": 4.8,
+"facile_km": 1.5,
+"moyen_km": 0.9,
+"difficile_km": 2.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rosswald"
+},
+{
+"id": "0ed67f04f2e5d0f8e1b8be3507c577fcfcb60215",
+"nom": "Unterbäch - Eischoll",
+"canton": "VS",
+"lat": 46.2706,
+"lon": 7.7787,
+"alt_min": 1232,
+"alt_max": 2432,
+"pistes": {
+"total_km": 37.5,
+"facile_km": 21.1,
+"moyen_km": 11.0,
+"difficile_km": 5.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Unterbäch - Eischoll"
+},
+{
+"id": "0eec135ab62a5c0f8a63ccc21a1d431e68ebd5e4",
+"nom": "Nollen",
+"canton": "ZG",
+"lat": 47.1243,
+"lon": 8.5564,
+"alt_min": 766,
+"alt_max": 1046,
+"pistes": {
+"total_km": 4.0,
+"facile_km": 2.2,
+"moyen_km": 1.3,
+"difficile_km": 0.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Nollen"
+},
+{
+"id": "10400cd9ba66f3c58414ad6746dda13be05be84c",
+"nom": "Ebenalp-Horn",
+"canton": "AI",
+"lat": 47.2882,
+"lon": 9.4138,
+"alt_min": 846,
+"alt_max": 1700,
+"pistes": {
+"total_km": 9.5,
+"facile_km": 1.2,
+"moyen_km": 7.3,
+"difficile_km": 0.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Ebenalp-Horn"
+},
+{
+"id": "11d9e31d7b2cebb64af8cdf21aeee37122a49a31",
+"nom": "Brunni-Holzegg-Rotenflue",
+"canton": "SZ",
+"lat": 47.0272,
+"lon": 8.6964,
+"alt_min": 817,
+"alt_max": 1568,
+"pistes": {
+"total_km": 26.8,
+"facile_km": 12.8,
+"moyen_km": 13.8,
+"difficile_km": 0.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Brunni-Holzegg-Rotenflue"
+},
+{
+"id": "1336d370cbf1842863ce4e15bdeb29eb9c08ff9e",
+"nom": "Kinderskiparadies La Nars",
+"canton": "GR",
+"lat": 46.5916,
+"lon": 9.5974,
+"alt_min": 1171,
+"alt_max": 1911,
+"pistes": {
+"total_km": 4.8,
+"facile_km": 4.2,
+"moyen_km": 0.2,
+"difficile_km": 0.0
+},
+"prix_id": "savognin",
+"source": "OpenSkiMap",
+"nom_affiche": "Savognin"
+},
+{
+"id": "13756027a3c85c2f3e1b8742865baa4f2469a277",
+"nom": "Corvatsch-Furtschellas",
+"canton": "GR",
+"lat": 46.4327,
+"lon": 9.8146,
+"alt_min": 1799,
+"alt_max": 3296,
+"pistes": {
+"total_km": 39.6,
+"facile_km": 5.6,
+"moyen_km": 28.5,
+"difficile_km": 5.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Corvatsch-Furtschellas"
+},
+{
+"id": "143bc287b54d322b788c8099bfb0b664cfa2678a",
+"nom": "Wiriehorn",
+"canton": "BE",
+"lat": 46.5986,
+"lon": 7.5379,
+"alt_min": 998,
+"alt_max": 1725,
+"pistes": {
+"total_km": 9.8,
+"facile_km": 4.2,
+"moyen_km": 5.6,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Wiriehorn"
+},
+{
+"id": "170c8c0d276b50ceeb50658829c7dcd487fcd18c",
+"nom": "Saint-Luc - Chandolin",
+"canton": "VS",
+"lat": 46.2374,
+"lon": 7.6175,
+"alt_min": 1682,
+"alt_max": 2973,
+"pistes": {
+"total_km": 55.6,
+"facile_km": 20.4,
+"moyen_km": 26.4,
+"difficile_km": 7.3
+},
+"prix_id": "st-luc-chandolin",
+"source": "OpenSkiMap",
+"nom_affiche": "St-Luc – Chandolin"
+},
+{
+"id": "17756f8437ab9269dabffdd3f26a4fd045a4ae74",
+"nom": "Aletsch Arena",
+"canton": "VS",
+"lat": 46.4,
+"lon": 8.075,
+"alt_min": 1057,
+"alt_max": 2867,
+"pistes": {
+"total_km": 89.6,
+"facile_km": 41.9,
+"moyen_km": 39.9,
+"difficile_km": 4.0
+},
+"prix_id": "aletsch-arena",
+"source": "OpenSkiMap",
+"nom_affiche": "Aletsch Arena"
+},
+{
+"id": "17b19c745f7d69545421bdb985f0b981abfc70ae",
+"nom": "Grindelwald - Männlichen (Schlittelpiste)",
+"canton": "BE",
+"lat": 46.6179,
+"lon": 7.9684,
+"alt_min": 940,
+"alt_max": 2223,
+"pistes": {
+"total_km": 8.1,
+"facile_km": 3.2,
+"moyen_km": 3.9,
+"difficile_km": 1.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Grindelwald - Männlichen (Schlittelpiste)"
+},
+{
+"id": "1871bd97633b45248e93e03d11f44d94caae83fc",
+"nom": "Grindelwald First",
+"canton": "BE",
+"lat": 46.6564,
+"lon": 8.0629,
+"alt_min": 1061,
+"alt_max": 2497,
+"pistes": {
+"total_km": 39.5,
+"facile_km": 17.2,
+"moyen_km": 13.7,
+"difficile_km": 7.2
+},
+"prix_id": "grindelwald-wengen",
+"source": "OpenSkiMap",
+"nom_affiche": "Grindelwald – Wengen"
+},
+{
+"id": "18fc59dac7fcada9451a1b4487a95f2285ac4930",
+"nom": "Avoriaz",
+"canton": "VS",
+"lat": 46.1889,
+"lon": 6.7981,
+"alt_min": 1156,
+"alt_max": 2250,
+"pistes": {
+"total_km": 81.7,
+"facile_km": 63.3,
+"moyen_km": 12.0,
+"difficile_km": 2.8
+},
+"prix_id": "les-crosets",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Crosets – Portes du Soleil"
+},
+{
+"id": "1a0552c150a12e05420e272e4a600cb4e34044ae",
+"nom": "Marbachegg",
+"canton": "LU",
+"lat": 46.8398,
+"lon": 7.9054,
+"alt_min": 879,
+"alt_max": 1472,
+"pistes": {
+"total_km": 8.2,
+"facile_km": 5.9,
+"moyen_km": 2.2,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Marbachegg"
+},
+{
+"id": "1aa091a3b95c9c32386a4ffc3f0f7330d8f8578f",
+"nom": "Skilift Oberiberg",
+"canton": "SZ",
+"lat": 47.0374,
+"lon": 8.784,
+"alt_min": 1081,
+"alt_max": 1332,
+"pistes": {
+"total_km": 3.9,
+"facile_km": 3.9,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Skilift Oberiberg"
+},
+{
+"id": "1d111e0379650f6a9186eaa3d21dadf973340c88",
+"nom": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
+"canton": "BE",
+"lat": 46.5981,
+"lon": 7.9676,
+"alt_min": 938,
+"alt_max": 2394,
+"pistes": {
+"total_km": 88.7,
+"facile_km": 35.0,
+"moyen_km": 39.0,
+"difficile_km": 12.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)"
+},
+{
+"id": "2220c1fa41c7444045df8f2d333fca7aca8a3cf7",
+"nom": "Crêt-du-Puy",
+"canton": "NE",
+"lat": 47.0911,
+"lon": 6.9936,
+"alt_min": 870,
+"alt_max": 1256,
+"pistes": {
+"total_km": 6.1,
+"facile_km": 4.1,
+"moyen_km": 0.8,
+"difficile_km": 1.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Crêt-du-Puy"
+},
+{
+"id": "23aa5ae86ebe9c27b11a7f6d48600f29922ba198",
+"nom": "L'Abbaye",
 "canton": "VD",
-"lat": 46.345,
-"lon": 7.011,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
+"lat": 46.6397,
+"lon": 6.3197,
+"alt_min": 1012,
+"alt_max": 1435,
+"pistes": {
+"total_km": 6.8,
+"facile_km": 4.8,
+"moyen_km": 0.7,
+"difficile_km": 1.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "L'Abbaye"
+},
+{
+"id": "2443e6d5755d0c52af63db1476e83f4f6dee52ac",
+"nom": "Nax - Mont Noble",
+"canton": "VS",
+"lat": 46.2159,
+"lon": 7.4685,
+"alt_min": 1508,
+"alt_max": 2638,
+"pistes": {
+"total_km": 19.2,
+"facile_km": 6.4,
+"moyen_km": 12.8,
+"difficile_km": 0.0
+},
+"prix_id": "nax",
+"source": "OpenSkiMap",
+"nom_affiche": "Nax – Mont-Noble"
+},
+{
+"id": "24863feade13e8e7d0bc8f9427f8bfaace8c11d5",
+"nom": "Vals",
+"canton": "GR",
+"lat": 46.6026,
+"lon": 9.1333,
+"alt_min": 1282,
+"alt_max": 2849,
+"pistes": {
+"total_km": 15.5,
+"facile_km": 3.5,
+"moyen_km": 8.4,
+"difficile_km": 3.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Vals"
+},
+{
+"id": "277f8309fcbc331d79dfac98a6eba0587cc1bf36",
+"nom": "Ratzi",
+"canton": "UR",
+"lat": 46.8848,
+"lon": 8.7327,
+"alt_min": 948,
+"alt_max": 1840,
+"pistes": {
+"total_km": 4.8,
+"facile_km": 3.2,
+"moyen_km": 1.6,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Ratzi"
+},
+{
+"id": "27c943529e7f72139a749bd67b1a0b621a66840f",
+"nom": "Atzmännig",
+"canton": "SG",
+"lat": 47.2828,
+"lon": 9.0013,
+"alt_min": 825,
+"alt_max": 1193,
+"pistes": {
+"total_km": 8.5,
+"facile_km": 3.0,
+"moyen_km": 5.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Atzmännig"
+},
+{
+"id": "2826e74d5f33a0bd943b7353dcda7e1419c36ace",
+"nom": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+"canton": "GR",
+"lat": 46.7902,
+"lon": 9.0768,
+"alt_min": 1102,
+"alt_max": 2412,
+"pistes": {
+"total_km": 30.9,
+"facile_km": 6.5,
+"moyen_km": 20.7,
+"difficile_km": 3.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast"
+},
+{
+"id": "29034ce295ebfee69385df760fb334123e724fe0",
+"nom": "Moléson",
+"canton": "FR",
+"lat": 46.5569,
+"lon": 7.0262,
+"alt_min": 1109,
+"alt_max": 1975,
+"pistes": {
+"total_km": 9.0,
+"facile_km": 5.2,
+"moyen_km": 1.4,
+"difficile_km": 2.4
+},
+"prix_id": "moleson",
+"source": "OpenSkiMap",
+"nom_affiche": "Moléson-sur-Gruyères"
+},
+{
+"id": "294f61ad7fdee39ceb26c78317c2606ecea844d0",
+"nom": "Les Paccots",
+"canton": "FR",
+"lat": 46.5134,
+"lon": 6.9485,
+"alt_min": 1064,
+"alt_max": 1487,
+"pistes": {
+"total_km": 9.4,
+"facile_km": 6.0,
+"moyen_km": 1.5,
+"difficile_km": 1.9
+},
+"prix_id": "les-paccots",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Paccots"
+},
+{
+"id": "2b1e86f96a3078624004d715e64f1227364d50d4",
+"nom": "Feldis",
+"canton": "GR",
+"lat": 46.7952,
+"lon": 9.4489,
+"alt_min": 1480,
+"alt_max": 1974,
+"pistes": {
+"total_km": 7.9,
+"facile_km": 0.1,
+"moyen_km": 6.8,
+"difficile_km": 1.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Feldis"
+},
+{
+"id": "2cbe407409b5340a8a35266314043918b4f7526f",
+"nom": "Savognin",
+"canton": "GR",
+"lat": 46.5792,
+"lon": 9.5709,
+"alt_min": 1592,
+"alt_max": 2700,
+"pistes": {
+"total_km": 44.1,
+"facile_km": 21.0,
+"moyen_km": 21.3,
+"difficile_km": 1.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Savognin"
+},
+{
+"id": "2d5b1e57cde89a5b5495af1029b0d25342659f40",
+"nom": "Gantrisch",
+"canton": "BE",
+"lat": 46.7346,
+"lon": 7.4043,
+"alt_min": 1047,
+"alt_max": 1636,
+"pistes": {
+"total_km": 3.9,
+"facile_km": 3.6,
+"moyen_km": 0.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gantrisch"
+},
+{
+"id": "2d73aefe73288de3bb47f15bdc7475846d7dfa98",
+"nom": "Zuoz",
+"canton": "GR",
+"lat": 46.607,
+"lon": 9.9472,
+"alt_min": 1711,
+"alt_max": 2447,
+"pistes": {
+"total_km": 13.9,
+"facile_km": 6.9,
+"moyen_km": 3.9,
+"difficile_km": 2.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Zuoz"
+},
+{
+"id": "2e9f9eacafa4e8547af611b73b19941325210b17",
+"nom": "Biel - Kinzig",
+"canton": "UR",
+"lat": 46.9017,
+"lon": 8.7096,
+"alt_min": 1622,
+"alt_max": 1940,
+"pistes": {
+"total_km": 7.3,
+"facile_km": 2.4,
+"moyen_km": 4.9,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Biel - Kinzig"
+},
+{
+"id": "2ef818a7d8f37c424a7cc57924443ec3acfab0f8",
+"nom": "Pany",
+"canton": "GR",
+"lat": 46.9342,
+"lon": 9.7612,
+"alt_min": 1332,
+"alt_max": 1562,
+"pistes": {
+"total_km": 5.3,
+"facile_km": 5.3,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Pany"
+},
+{
+"id": "2f49ef262294472419cb8c3af34f11a5160091f4",
+"nom": "Les Rousses",
+"canton": "39",
+"lat": 46.4589,
+"lon": 6.0613,
+"alt_min": 1140,
+"alt_max": 1446,
+"pistes": {
+"total_km": 12.1,
+"facile_km": 8.6,
+"moyen_km": 2.8,
+"difficile_km": 0.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Les Rousses"
+},
+{
+"id": "2fd3ea41b43990640ccea08d12efa5bf5682437c",
+"nom": "Rothwald",
+"canton": "VS",
+"lat": 46.2784,
+"lon": 8.0513,
+"alt_min": 1754,
+"alt_max": 2260,
+"pistes": {
+"total_km": 9.2,
+"facile_km": 5.4,
+"moyen_km": 2.5,
+"difficile_km": 1.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rothwald"
+},
+{
+"id": "303fa1bee41d54b4efd2f4699b3f7fcd31819e5d",
+"nom": "Les Prés-d'Orvin",
+"canton": "BE",
+"lat": 47.1465,
+"lon": 7.1714,
+"alt_min": 1025,
+"alt_max": 1227,
+"pistes": {
+"total_km": 4.3,
+"facile_km": 1.5,
+"moyen_km": 2.8,
+"difficile_km": 0.0
+},
+"prix_id": "pres-dorvin",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Prés-d'Orvin"
+},
+{
+"id": "324a37b86791a433613850e56e488173bd1e6409",
+"nom": "Hochwang",
+"canton": "GR",
+"lat": 46.8505,
+"lon": 9.6528,
+"alt_min": 1544,
+"alt_max": 2282,
+"pistes": {
+"total_km": 17.6,
+"facile_km": 6.6,
+"moyen_km": 9.2,
+"difficile_km": 1.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Hochwang"
+},
+{
+"id": "34a5ff9674221f8d8dea0479dc9a31186f2d84d1",
+"nom": "Eggberge",
+"canton": "UR",
+"lat": 46.9013,
+"lon": 8.6532,
+"alt_min": 1460,
+"alt_max": 1742,
+"pistes": {
+"total_km": 5.5,
+"facile_km": 3.5,
+"moyen_km": 2.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Eggberge"
+},
+{
+"id": "3511a01d518e27a7f41d086c3ba1c7f20a753018",
+"nom": "Rigi",
+"canton": "LU",
+"lat": 47.0487,
+"lon": 8.4822,
+"alt_min": 1315,
+"alt_max": 1641,
+"pistes": {
+"total_km": 7.5,
+"facile_km": 3.7,
+"moyen_km": 3.8,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rigi"
+},
+{
+"id": "351a0b3233b50602a3740734c2941c9f23dadc6d",
+"nom": "Betelberg",
+"canton": "BE",
+"lat": 46.4413,
+"lon": 7.4186,
+"alt_min": 1089,
+"alt_max": 1999,
+"pistes": {
+"total_km": 23.5,
+"facile_km": 11.3,
+"moyen_km": 11.8,
+"difficile_km": 0.4
+},
+"prix_id": "lenk",
+"source": "OpenSkiMap",
+"nom_affiche": "Lenk"
+},
+{
+"id": "37c497392c43bcd2ddd57b50c81eac60ee83385e",
+"nom": "Jaunpass",
+"canton": "BE",
+"lat": 46.5966,
+"lon": 7.3418,
+"alt_min": 1405,
+"alt_max": 1606,
+"pistes": {
+"total_km": 4.7,
+"facile_km": 3.0,
+"moyen_km": 0.8,
+"difficile_km": 0.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Jaunpass"
+},
+{
+"id": "3a47b82d85b0253cfe4ee7f14743d03076a7c32a",
+"nom": "Saas-Almagell - Furggstalden/Heidbodme",
+"canton": "VS",
+"lat": 46.0874,
+"lon": 7.966,
+"alt_min": 1673,
+"alt_max": 2344,
+"pistes": {
+"total_km": 9.7,
+"facile_km": 3.9,
+"moyen_km": 5.4,
+"difficile_km": 0.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Saas-Almagell - Furggstalden/Heidbodme"
+},
+{
+"id": "3bb19df73ba6222a3b117dd6a20a92bfb851b5ab",
+"nom": "Mörlialp",
+"canton": "OW",
+"lat": 46.8208,
+"lon": 8.1054,
+"alt_min": 1356,
+"alt_max": 1837,
+"pistes": {
+"total_km": 5.1,
+"facile_km": 1.0,
+"moyen_km": 2.9,
+"difficile_km": 1.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Mörlialp"
+},
+{
+"id": "3c30eddac708122c98a1ad904d7a67fc8499b342",
+"nom": "Pizol",
+"canton": "SG",
+"lat": 46.9894,
+"lon": 9.4395,
+"alt_min": 512,
+"alt_max": 2250,
+"pistes": {
+"total_km": 40.4,
+"facile_km": 16.6,
+"moyen_km": 14.1,
+"difficile_km": 5.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Pizol"
+},
+{
+"id": "403c8d67ddd348bfa3f7d02c6c21163479964926",
+"nom": "Parsenn",
+"canton": "GR",
+"lat": 46.851,
+"lon": 9.8245,
+"alt_min": 1000,
+"alt_max": 2811,
+"pistes": {
+"total_km": 81.0,
+"facile_km": 16.7,
+"moyen_km": 51.2,
+"difficile_km": 11.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Parsenn"
+},
+{
+"id": "41a3d206c05cc02a76b6de6325ca161b1762cb2d",
+"nom": "Skiarena Andermatt-Sedrun",
+"canton": "UR",
+"lat": 46.6549,
+"lon": 8.6545,
+"alt_min": 1436,
+"alt_max": 2595,
+"pistes": {
+"total_km": 44.7,
+"facile_km": 24.3,
+"moyen_km": 17.9,
+"difficile_km": 2.1
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Skiarena Andermatt-Sedrun"
+},
+{
+"id": "420cb003b9f612520eb8abda212a52c282a49523",
+"nom": "Homberg",
+"canton": "BE",
+"lat": 46.7702,
+"lon": 7.6776,
+"alt_min": 952,
+"alt_max": 1103,
+"pistes": {
+"total_km": 3.3,
+"facile_km": 0.8,
+"moyen_km": 1.6,
+"difficile_km": 0.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Homberg"
+},
+{
+"id": "4284b8c91f35f6378fa013f4e91b41693510922b",
+"nom": "Le Brassus",
+"canton": "VD",
+"lat": 46.5746,
+"lon": 6.2187,
+"alt_min": 1062,
+"alt_max": 1366,
+"pistes": {
+"total_km": 4.6,
+"facile_km": 2.3,
+"moyen_km": 1.3,
+"difficile_km": 1.1
+},
+"prix_id": "vallee-de-joux",
+"source": "OpenSkiMap",
+"nom_affiche": "Vallée de Joux – Le Brassus"
+},
+{
+"id": "42e7619de4170fbbc68d4be51114f7cf54fb0d30",
+"nom": "Adelboden - Lenk",
+"canton": "BE",
+"lat": 46.4628,
+"lon": 7.5168,
+"alt_min": 1263,
+"alt_max": 2193,
+"pistes": {
+"total_km": 83.3,
+"facile_km": 44.1,
+"moyen_km": 32.5,
+"difficile_km": 6.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Adelboden - Lenk"
+},
+{
+"id": "43e1ed5dd83021e09ce0acebf02eb2365118c39c",
+"nom": "Oberwil Rossberg",
+"canton": "BE",
+"lat": 46.6379,
+"lon": 7.4434,
+"alt_min": 1148,
+"alt_max": 1467,
+"pistes": {
+"total_km": 3.3,
+"facile_km": 2.1,
+"moyen_km": 1.2,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Oberwil Rossberg"
+},
+{
+"id": "451134c6cbbe578b3234e79827871ecd81ddf3c3",
+"nom": "Grüsch-Danusa",
+"canton": "GR",
+"lat": 46.9585,
+"lon": 9.6329,
+"alt_min": 597,
+"alt_max": 1776,
+"pistes": {
+"total_km": 21.5,
+"facile_km": 2.0,
+"moyen_km": 13.8,
+"difficile_km": 3.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Grüsch-Danusa"
+},
+{
+"id": "474d15f1961aea8938dc62bcd90ef80838189912",
+"nom": "Schilt",
+"canton": "GL",
+"lat": 47.0731,
+"lon": 9.094,
+"alt_min": 1110,
+"alt_max": 1611,
+"pistes": {
+"total_km": 4.6,
+"facile_km": 2.3,
+"moyen_km": 1.3,
+"difficile_km": 0.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Schilt"
+},
+{
+"id": "483ce74bc2b052a2edd8abe61a5340fb0f7a283a",
+"nom": "Sommartel / Le Locle",
+"canton": "NE",
+"lat": 47.0308,
+"lon": 6.748,
+"alt_min": 1111,
+"alt_max": 1302,
+"pistes": {
+"total_km": 3.8,
+"facile_km": 2.0,
+"moyen_km": 0.8,
+"difficile_km": 0.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Sommartel / Le Locle"
+},
+{
+"id": "48f49671caa110fdb9c9cc7bd29b42ff16e43a1e",
+"nom": "Bellwald",
+"canton": "VS",
+"lat": 46.44,
+"lon": 8.1649,
+"alt_min": 1622,
+"alt_max": 2558,
+"pistes": {
+"total_km": 16.1,
+"facile_km": 9.0,
+"moyen_km": 5.9,
+"difficile_km": 1.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bellwald"
+},
+{
+"id": "4ae9b0cba5454d6f0921bf413c33a267f1d63cca",
+"nom": "Arosa Lenzerheide",
+"canton": "GR",
+"lat": 46.7513,
+"lon": 9.5701,
+"alt_min": 1240,
+"alt_max": 2854,
+"pistes": {
+"total_km": 163.8,
+"facile_km": 94.9,
+"moyen_km": 50.3,
+"difficile_km": 14.2
+},
+"prix_id": "arosa-lenzerheide",
+"source": "OpenSkiMap",
+"nom_affiche": "Arosa – Lenzerheide"
+},
+{
+"id": "4b3a2178702f15f1b715837ddc29851e423aaf57",
+"nom": "Gitschenen – Isenthal",
+"canton": "UR",
+"lat": 46.8994,
+"lon": 8.5013,
+"alt_min": 1364,
+"alt_max": 1581,
+"pistes": {
+"total_km": 3.3,
+"facile_km": 1.8,
+"moyen_km": 1.6,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gitschenen – Isenthal"
+},
+{
+"id": "4e5142c99424c78912f24890c8a3b827ade3c82b",
+"nom": "Jaun-Gastlosen Bergbahnen",
+"canton": "FR",
+"lat": 46.6022,
+"lon": 7.2873,
+"alt_min": 1021,
+"alt_max": 1570,
+"pistes": {
+"total_km": 12.8,
+"facile_km": 7.3,
+"moyen_km": 5.1,
+"difficile_km": 0.4
+},
+"prix_id": "jaun",
+"source": "OpenSkiMap",
+"nom_affiche": "Jaun"
+},
+{
+"id": "50fde6201d44abc28b7fb507385622ce82d763f3",
+"nom": "Gonten",
+"canton": "AI",
+"lat": 47.3167,
+"lon": 9.3447,
+"alt_min": 892,
+"alt_max": 1098,
+"pistes": {
+"total_km": 3.0,
+"facile_km": 3.0,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gonten"
+},
+{
+"id": "55ace2c1de2c40cb69b6cd0fb476d9d82dbec452",
+"nom": "Runal Péra Trun",
+"canton": "GR",
+"lat": 46.7393,
+"lon": 8.9666,
+"alt_min": 921,
+"alt_max": 1041,
+"pistes": {
+"total_km": 3.8,
+"facile_km": 3.8,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Runal Péra Trun"
+},
+{
+"id": "5715439988a962bab375e89d7fcaa86583215933",
+"nom": "Anzère",
+"canton": "VS",
+"lat": 46.3133,
+"lon": 7.4024,
+"alt_min": 1516,
+"alt_max": 2411,
+"pistes": {
+"total_km": 38.3,
+"facile_km": 13.5,
+"moyen_km": 16.3,
+"difficile_km": 7.1
+},
+"prix_id": "anzere",
+"source": "OpenSkiMap",
+"nom_affiche": "Anzère"
+},
+{
+"id": "57b40dff085a069d2e9c9a974647fe22cbaee1a6",
+"nom": "Bergün/Bravuogn",
+"canton": "GR",
+"lat": 46.6244,
+"lon": 9.7646,
+"alt_min": 1367,
+"alt_max": 2557,
+"pistes": {
+"total_km": 12.5,
+"facile_km": 3.7,
+"moyen_km": 8.3,
+"difficile_km": 0.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bergün/Bravuogn"
+},
+{
+"id": "59d4e1dfdffd83d31578d19a47f3af38fb7f1e3e",
+"nom": "Sainte-Croix / Les Rasses",
+"canton": "VD",
+"lat": 46.8344,
+"lon": 6.5309,
+"alt_min": 1198,
+"alt_max": 1558,
+"pistes": {
+"total_km": 11.4,
+"facile_km": 5.8,
+"moyen_km": 3.6,
+"difficile_km": 2.0
+},
+"prix_id": "sainte-croix-les-rasses",
+"source": "OpenSkiMap",
+"nom_affiche": "Sainte-Croix – Les Rasses"
+},
+{
+"id": "5b020a39957c7a58d711ed7d33148c6aa1e79b7a",
+"nom": "Prato Leventina",
+"canton": "TI",
+"lat": 46.4796,
+"lon": 8.7635,
+"alt_min": 1044,
+"alt_max": 1272,
+"pistes": {
+"total_km": 5.2,
+"facile_km": 4.0,
+"moyen_km": 0.8,
+"difficile_km": 0.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Prato Leventina"
+},
+{
+"id": "60ae6a4bd373c7647711eb17afff52e8ade2ac05",
+"nom": "Engelberg - Ristis-Brunni",
+"canton": "OW",
+"lat": 46.8357,
+"lon": 8.4101,
+"alt_min": 1013,
+"alt_max": 2058,
+"pistes": {
+"total_km": 7.1,
+"facile_km": 2.8,
+"moyen_km": 1.6,
+"difficile_km": 0.8
+},
+"prix_id": "engelberg",
+"source": "OpenSkiMap",
+"nom_affiche": "Engelberg – Titlis"
+},
+{
+"id": "60b6c3587cb9094ca8bdb03ce188a1b150e168c6",
+"nom": "Tschappina Heinzenberg",
+"canton": "GR",
+"lat": 46.6972,
+"lon": 9.3676,
+"alt_min": 1547,
+"alt_max": 2163,
+"pistes": {
+"total_km": 18.2,
+"facile_km": 9.6,
+"moyen_km": 8.6,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Tschappina Heinzenberg"
+},
+{
+"id": "636c4d1947c51ee23af41624b0e4ef5d22f2f0ea",
+"nom": "Heiligkreuz - First",
+"canton": "LU",
+"lat": 46.9448,
+"lon": 8.0584,
+"alt_min": 1130,
+"alt_max": 1460,
+"pistes": {
+"total_km": 3.1,
+"facile_km": 2.3,
+"moyen_km": 0.8,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Heiligkreuz - First"
+},
+{
+"id": "6706227f52c321acb67f28aea019d52a65fdbeb0",
+"nom": "Gstaad - Saanen - Rougemont",
+"canton": "BE",
+"lat": 46.4678,
+"lon": 7.2366,
+"alt_min": 968,
+"alt_max": 2152,
+"pistes": {
+"total_km": 39.0,
+"facile_km": 24.0,
+"moyen_km": 9.5,
+"difficile_km": 5.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gstaad - Saanen - Rougemont"
+},
+{
+"id": "67a84872331001ee2d7615a03eb9d424c66e6006",
+"nom": "Airolo Pesciüm",
+"canton": "TI",
+"lat": 46.5103,
+"lon": 8.6122,
+"alt_min": 1179,
+"alt_max": 2253,
+"pistes": {
+"total_km": 20.8,
+"facile_km": 0.9,
+"moyen_km": 8.9,
+"difficile_km": 10.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Airolo Pesciüm"
+},
+{
+"id": "696bb1ffa7c5cbea2123abdb0821791dfaaad100",
+"nom": "Chäserrugg-Alt St. Johann",
+"canton": "SG",
+"lat": 47.1758,
+"lon": 9.3051,
+"alt_min": 891,
+"alt_max": 2260,
+"pistes": {
+"total_km": 33.2,
+"facile_km": 7.2,
+"moyen_km": 24.5,
+"difficile_km": 1.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Chäserrugg-Alt St. Johann"
+},
+{
+"id": "6b9a60e7b6f3d6631a72b95a3098d88788166866",
+"nom": "Rossberg Oberwil",
+"canton": "BE",
+"lat": 46.6379,
+"lon": 7.4434,
+"alt_min": 1148,
+"alt_max": 1467,
+"pistes": {
+"total_km": 3.3,
+"facile_km": 2.1,
+"moyen_km": 1.2,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rossberg Oberwil"
+},
+{
+"id": "6bf3bc3c072614f9516e18f26c1ad951ad140f3f",
+"nom": "St. Antönien",
+"canton": "GR",
+"lat": 46.9706,
+"lon": 9.8045,
+"alt_min": 1402,
+"alt_max": 1648,
+"pistes": {
+"total_km": 3.1,
+"facile_km": 2.4,
+"moyen_km": 0.7,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "St. Antönien"
+},
+{
+"id": "6ce6185416b720f27cfb02fbd9cf7eedb92d3419",
+"nom": "Oberholz - Farner",
+"canton": "SG",
+"lat": 47.2859,
+"lon": 8.9465,
+"alt_min": 851,
+"alt_max": 1167,
+"pistes": {
+"total_km": 4.3,
+"facile_km": 3.3,
+"moyen_km": 0.9,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Oberholz - Farner"
+},
+{
+"id": "6dd4003a0a39fd53c0390b203617c60845f92d6a",
+"nom": "Niederhorn",
+"canton": "BE",
+"lat": 46.7044,
+"lon": 7.7756,
+"alt_min": 1164,
+"alt_max": 1938,
+"pistes": {
+"total_km": 7.9,
+"facile_km": 2.4,
+"moyen_km": 5.5,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Niederhorn"
+},
+{
+"id": "6f191d7d668cc5585e972733711d6b72ca99b5db",
+"nom": "Elsigenalp",
+"canton": "BE",
+"lat": 46.5188,
+"lon": 7.6245,
+"alt_min": 1322,
+"alt_max": 2283,
+"pistes": {
+"total_km": 28.1,
+"facile_km": 10.7,
+"moyen_km": 14.8,
+"difficile_km": 2.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Elsigenalp"
+},
+{
+"id": "6fc2b7bd9404c7cf68e49ca9fd83600e3de149d4",
+"nom": "Sörenberg",
+"canton": "OW",
+"lat": 46.8076,
+"lon": 8.0253,
+"alt_min": 1119,
+"alt_max": 2257,
+"pistes": {
+"total_km": 37.8,
+"facile_km": 18.5,
+"moyen_km": 13.8,
+"difficile_km": 5.5
+},
+"prix_id": "sorenberg",
+"source": "OpenSkiMap",
+"nom_affiche": "Sörenberg"
+},
+{
+"id": "70a981c18ff19b709d652842602c240b6fac6387",
+"nom": "Minschuns",
+"canton": "GR",
+"lat": 46.6401,
+"lon": 10.3243,
+"alt_min": 2127,
+"alt_max": 2652,
+"pistes": {
+"total_km": 15.8,
+"facile_km": 8.0,
+"moyen_km": 5.6,
+"difficile_km": 2.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Minschuns"
+},
+{
+"id": "7277bf74f039a04436b31319dea2f6d3ee519172",
+"nom": "Gantrisch - Ottenleue",
+"canton": "BE",
+"lat": 46.735,
+"lon": 7.3639,
+"alt_min": 1451,
+"alt_max": 1628,
+"pistes": {
+"total_km": 3.0,
+"facile_km": 1.0,
+"moyen_km": 2.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gantrisch - Ottenleue"
+},
+{
+"id": "729325c8f4c2fc43ce10e54f63a079089116196b",
+"nom": "Tramelan",
+"canton": "BE",
+"lat": 47.2064,
+"lon": 7.0856,
+"alt_min": 925,
+"alt_max": 1209,
+"pistes": {
+"total_km": 8.2,
+"facile_km": 4.4,
+"moyen_km": 1.6,
+"difficile_km": 2.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Tramelan"
+},
+{
+"id": "73a929fdb6f99344480b7fc4e7f2e457e444b217",
+"nom": "Meiringen - Hasliberg",
+"canton": "BE",
+"lat": 46.7517,
+"lon": 8.2294,
+"alt_min": 1052,
+"alt_max": 2433,
+"pistes": {
+"total_km": 51.0,
+"facile_km": 18.7,
+"moyen_km": 26.9,
+"difficile_km": 5.4
+},
+"prix_id": "meiringen-hasliberg",
+"source": "OpenSkiMap",
+"nom_affiche": "Meiringen – Hasliberg"
+},
+{
+"id": "74b11097056348d4cf78c158c5ecec65a67ed4c6",
+"nom": "Engstligenalp",
+"canton": "BE",
+"lat": 46.4349,
+"lon": 7.5724,
+"alt_min": 1946,
+"alt_max": 2354,
+"pistes": {
+"total_km": 11.5,
+"facile_km": 5.3,
+"moyen_km": 4.3,
+"difficile_km": 2.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Engstligenalp"
+},
+{
+"id": "7512fc8f0f012bbc88e7e68cb48fdf60b8053429",
+"nom": "Schönried - Saanenmöser - Zweisimmen - St. Stephan",
+"canton": "BE",
+"lat": 46.5113,
+"lon": 7.3419,
+"alt_min": 944,
+"alt_max": 2002,
+"pistes": {
+"total_km": 58.8,
+"facile_km": 36.5,
+"moyen_km": 16.9,
+"difficile_km": 5.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Schönried - Saanenmöser - Zweisimmen - St. Stephan"
+},
+{
+"id": "7608d7db48ec93b3b0d08898a19cc6d573273f92",
+"nom": "Eriz",
+"canton": "BE",
+"lat": 46.7769,
+"lon": 7.8255,
+"alt_min": 1056,
+"alt_max": 1379,
+"pistes": {
+"total_km": 5.7,
+"facile_km": 2.7,
+"moyen_km": 1.5,
+"difficile_km": 1.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Eriz"
+},
+{
+"id": "766a9546cbf8003f6293803277f6b9940490a50c",
+"nom": "Amden Arvenbüel",
+"canton": "SG",
+"lat": 47.1481,
+"lon": 9.1784,
+"alt_min": 1158,
+"alt_max": 1365,
+"pistes": {
+"total_km": 6.8,
+"facile_km": 3.6,
+"moyen_km": 3.3,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Amden Arvenbüel"
+},
+{
+"id": "76fbc6ed10135d6683a91a5b89dbf01fa757b80b",
+"nom": "Lauchernalp",
+"canton": "VS",
+"lat": 46.4211,
+"lon": 7.763,
+"alt_min": 1445,
+"alt_max": 3084,
+"pistes": {
+"total_km": 20.3,
+"facile_km": 10.6,
+"moyen_km": 6.2,
+"difficile_km": 3.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Lauchernalp"
+},
+{
+"id": "7764bdb01f8f2597020eabfe93298922a87544f1",
+"nom": "La Forclaz",
+"canton": "VS",
+"lat": 46.0908,
+"lon": 7.5243,
+"alt_min": 1697,
+"alt_max": 2202,
+"pistes": {
+"total_km": 7.6,
+"facile_km": 2.5,
+"moyen_km": 3.3,
+"difficile_km": 1.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "La Forclaz"
+},
+{
+"id": "7764d597cda909bb1bc7fd66a07bbfa6bb8ab695",
+"nom": "Crans-Montana",
+"canton": "VS",
+"lat": 46.3318,
+"lon": 7.4944,
+"alt_min": 1427,
+"alt_max": 2872,
+"pistes": {
+"total_km": 73.9,
+"facile_km": 14.5,
+"moyen_km": 44.0,
+"difficile_km": 11.7
+},
+"prix_id": "crans-montana",
+"source": "OpenSkiMap",
+"nom_affiche": "Crans-Montana"
+},
+{
+"id": "78f4bcb9d9f709618fa42afb442c8ff72668e6d5",
+"nom": "Rathvel",
+"canton": "FR",
+"lat": 46.543,
+"lon": 6.9731,
+"alt_min": 1190,
+"alt_max": 1488,
+"pistes": {
+"total_km": 5.6,
+"facile_km": 2.6,
+"moyen_km": 3.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rathvel"
+},
+{
+"id": "7fda1758b582daf60bb505e31bc3b7d5e4ce009b",
+"nom": "Zinal / Grimentz",
+"canton": "VS",
+"lat": 46.1659,
+"lon": 7.5694,
+"alt_min": 1552,
+"alt_max": 2873,
+"pistes": {
+"total_km": 71.2,
+"facile_km": 22.4,
+"moyen_km": 24.7,
+"difficile_km": 22.2
+},
+"prix_id": "grimentz-zinal",
+"source": "OpenSkiMap",
+"nom_affiche": "Grimentz – Zinal"
+},
+{
+"id": "816f70ff12dcc7c746d6b48235ca6ee9b193d1ad",
+"nom": "Brunni-Haggenegg",
+"canton": "SZ",
+"lat": 47.0479,
+"lon": 8.6966,
+"alt_min": 1092,
+"alt_max": 1500,
+"pistes": {
+"total_km": 8.7,
+"facile_km": 4.1,
+"moyen_km": 4.6,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Brunni-Haggenegg"
+},
+{
+"id": "83e87ebe8a1f1de9592841d5a224edcb53916952",
+"nom": "Jeizinen",
+"canton": "VS",
+"lat": 46.3361,
+"lon": 7.7256,
+"alt_min": 1554,
+"alt_max": 2189,
+"pistes": {
+"total_km": 9.2,
+"facile_km": 7.5,
+"moyen_km": 1.4,
+"difficile_km": 0.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Jeizinen"
+},
+{
+"id": "84fec65c59cbaf4d37901b0cf65f9539d41a3919",
+"nom": "Bosco Gurin – Grossalp",
+"canton": "TI",
+"lat": 46.3169,
+"lon": 8.4682,
+"alt_min": 1482,
+"alt_max": 2326,
+"pistes": {
+"total_km": 17.2,
+"facile_km": 4.2,
+"moyen_km": 9.0,
+"difficile_km": 3.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bosco Gurin – Grossalp"
+},
+{
+"id": "8556f7c962b73f8cca10ac4ef41b9e40a5d5ae23",
+"nom": "Saas Grund",
+"canton": "VS",
+"lat": 46.1385,
+"lon": 7.9658,
+"alt_min": 1553,
+"alt_max": 3142,
+"pistes": {
+"total_km": 20.6,
+"facile_km": 3.0,
+"moyen_km": 15.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Saas Grund"
+},
+{
+"id": "86bcf2b373dc8f9f43326bebbcb4b5207eaaead4",
+"nom": "Confin / San Bernardino",
+"canton": "GR",
+"lat": 46.4577,
+"lon": 9.1634,
+"alt_min": 1640,
+"alt_max": 2504,
+"pistes": {
+"total_km": 20.1,
+"facile_km": 7.6,
+"moyen_km": 8.4,
+"difficile_km": 4.1
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Confin / San Bernardino"
+},
+{
+"id": "87d63457793538ebd00cd90bb5de3ec8076943bc",
+"nom": "Skilifte Ibergeregg",
+"canton": "SZ",
+"lat": 47.0271,
+"lon": 8.7463,
+"alt_min": 1356,
+"alt_max": 1581,
+"pistes": {
+"total_km": 3.8,
+"facile_km": 2.0,
+"moyen_km": 1.8,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Skilifte Ibergeregg"
+},
+{
+"id": "8864d970d17b89a2c072dccb0d8ff2a55147ae54",
+"nom": "Maloja",
+"canton": "GR",
+"lat": 46.398,
+"lon": 9.7061,
+"alt_min": 1821,
+"alt_max": 1837,
+"pistes": {
+"total_km": 3.1,
+"facile_km": 0.0,
+"moyen_km": 1.9,
+"difficile_km": 1.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Maloja"
+},
+{
+"id": "8ba639921edb07a13271bc563475506a4e5e3d9f",
+"nom": "Kiental",
+"canton": "BE",
+"lat": 46.5827,
+"lon": 7.7127,
+"alt_min": 925,
+"alt_max": 1457,
+"pistes": {
+"total_km": 7.0,
+"facile_km": 1.1,
+"moyen_km": 4.5,
+"difficile_km": 1.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Kiental"
+},
+{
+"id": "8bf7c9fc39c2503b3e50953816365eea13d71a05",
+"nom": "Sarn Heinzenberg",
+"canton": "GR",
+"lat": 46.7253,
+"lon": 9.3852,
+"alt_min": 1309,
+"alt_max": 2050,
+"pistes": {
+"total_km": 16.2,
+"facile_km": 16.2,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Sarn Heinzenberg"
+},
+{
+"id": "8df8797600f39977678f55498dda523967f7f1aa",
+"nom": "Fischenthal",
+"canton": "ZH",
+"lat": 47.32,
+"lon": 8.9296,
+"alt_min": 824,
+"alt_max": 1049,
+"pistes": {
+"total_km": 3.2,
+"facile_km": 1.2,
+"moyen_km": 1.4,
+"difficile_km": 0.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Fischenthal"
+},
+{
+"id": "96ddf9d61d1f1450728348b3c3c4db30e379e6e9",
+"nom": "Hoch-Ybrig",
+"canton": "SZ",
+"lat": 47.0088,
+"lon": 8.7848,
+"alt_min": 1039,
+"alt_max": 1830,
+"pistes": {
+"total_km": 24.4,
+"facile_km": 10.6,
+"moyen_km": 9.7,
+"difficile_km": 4.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Hoch-Ybrig"
+},
+{
+"id": "9770f4b343a8cbb6ba0ca2595230c09d1db115e8",
+"nom": "La Corbatière",
+"canton": "NE",
+"lat": 47.0669,
+"lon": 6.8496,
+"alt_min": 1090,
+"alt_max": 1339,
+"pistes": {
+"total_km": 5.8,
+"facile_km": 3.7,
+"moyen_km": 1.0,
+"difficile_km": 1.1
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "La Corbatière"
+},
+{
+"id": "97e9df8fc8d999cf9e62628866e49af00598fba0",
+"nom": "Engelberg Titlis",
+"canton": "NW",
+"lat": 46.7915,
+"lon": 8.3961,
+"alt_min": 997,
+"alt_max": 3040,
+"pistes": {
+"total_km": 42.1,
+"facile_km": 16.9,
+"moyen_km": 20.4,
+"difficile_km": 3.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Engelberg Titlis"
+},
+{
+"id": "989d5aae8c00edda3ff072decccdba8c17251be0",
+"nom": "Gemsstock–Andermatt",
+"canton": "UR",
+"lat": 46.6246,
+"lon": 8.6022,
+"alt_min": 1437,
+"alt_max": 2958,
+"pistes": {
+"total_km": 18.3,
+"facile_km": 1.8,
+"moyen_km": 9.9,
+"difficile_km": 6.6
+},
+"prix_id": "andermatt",
+"source": "OpenSkiMap",
+"nom_affiche": "Andermatt – Sedrun"
+},
+{
+"id": "98c30b097659e6ac54de536da05bb775c7c6c526",
+"nom": "La Fouly",
+"canton": "VS",
+"lat": 45.9303,
+"lon": 7.1045,
+"alt_min": 1607,
+"alt_max": 2159,
+"pistes": {
+"total_km": 7.4,
+"facile_km": 4.1,
+"moyen_km": 1.4,
+"difficile_km": 2.0
+},
+"prix_id": "la-fouly",
+"source": "OpenSkiMap",
+"nom_affiche": "La Fouly – Val Ferret"
+},
+{
+"id": "9b2e119addfc0afa49b11fa80970374732521abb",
+"nom": "Elm",
+"canton": "GL",
+"lat": 46.9205,
+"lon": 9.1462,
+"alt_min": 1016,
+"alt_max": 2100,
+"pistes": {
+"total_km": 27.6,
+"facile_km": 13.2,
+"moyen_km": 8.8,
+"difficile_km": 4.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Elm"
+},
+{
+"id": "9cc1615c249cfe3cbf395aa4857f1c91f750ab2c",
+"nom": "Rigi-Scheidegg",
+"canton": "SZ",
+"lat": 47.0229,
+"lon": 8.5265,
+"alt_min": 1014,
+"alt_max": 1646,
+"pistes": {
+"total_km": 4.7,
+"facile_km": 2.0,
+"moyen_km": 2.7,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rigi-Scheidegg"
+},
+{
+"id": "9d79e5920594df28c0b7622a17041a3c9bad89aa",
+"nom": "Leysin",
+"canton": "VD",
+"lat": 46.3654,
+"lon": 7.0239,
+"alt_min": 1237,
+"alt_max": 2192,
+"pistes": {
+"total_km": 25.2,
+"facile_km": 17.5,
+"moyen_km": 5.5,
+"difficile_km": 1.5
+},
 "prix_id": "leysin-les-mosses",
-"source": "prix.json"
+"source": "OpenSkiMap",
+"nom_affiche": "Leysin – Les Mosses – La Lécherette"
 },
 {
-"id": "glacier-3000",
-"nom": "Glacier 3000",
-"nom_affiche": "Glacier 3000",
+"id": "9ea685d2404d5268c6cb02acbda87feb44cb0db4",
+"nom": "Grächen",
+"canton": "VS",
+"lat": 46.1967,
+"lon": 7.8627,
+"alt_min": 1620,
+"alt_max": 2863,
+"pistes": {
+"total_km": 17.0,
+"facile_km": 4.6,
+"moyen_km": 11.4,
+"difficile_km": 1.0
+},
+"prix_id": "grachen",
+"source": "OpenSkiMap",
+"nom_affiche": "Grächen"
+},
+{
+"id": "a044deedf9fb7f84d9cd7c15b0d503403da71c2e",
+"nom": "Wildhaus",
+"canton": "SG",
+"lat": 47.1826,
+"lon": 9.3451,
+"alt_min": 1016,
+"alt_max": 2070,
+"pistes": {
+"total_km": 30.7,
+"facile_km": 4.9,
+"moyen_km": 12.7,
+"difficile_km": 3.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Wildhaus"
+},
+{
+"id": "a0ff12f1c7e58784375a6532825f9383cdf75715",
+"nom": "Les Mosses",
 "canton": "VD",
-"lat": 46.326,
-"lon": 7.193,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
+"lat": 46.403,
+"lon": 7.099,
+"alt_min": 1379,
+"alt_max": 1870,
+"pistes": {
+"total_km": 25.7,
+"facile_km": 13.2,
+"moyen_km": 9.5,
+"difficile_km": 3.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Les Mosses"
+},
+{
+"id": "a10f881088e5a0f7f638228f6be67fcfa2eec94a",
+"nom": "Charmey",
+"canton": "FR",
+"lat": 46.6277,
+"lon": 7.2057,
+"alt_min": 871,
+"alt_max": 1618,
+"pistes": {
+"total_km": 12.5,
+"facile_km": 6.5,
+"moyen_km": 3.7,
+"difficile_km": 1.3
+},
+"prix_id": "charmey",
+"source": "OpenSkiMap",
+"nom_affiche": "Charmey – Vounetse"
+},
+{
+"id": "a2b33899f2bfeab7e6f73d80520d0bfd5b27a514",
+"nom": "Ovronnaz",
+"canton": "VS",
+"lat": 46.2026,
+"lon": 7.1391,
+"alt_min": 1340,
+"alt_max": 2456,
+"pistes": {
+"total_km": 17.2,
+"facile_km": 1.7,
+"moyen_km": 12.3,
+"difficile_km": 3.1
+},
+"prix_id": "ovronnaz",
+"source": "OpenSkiMap",
+"nom_affiche": "Ovronnaz"
+},
+{
+"id": "a576a9778987780492fa148fd909b5c38caf0552",
+"nom": "Splügen-Tambo",
+"canton": "GR",
+"lat": 46.5318,
+"lon": 9.3192,
+"alt_min": 1484,
+"alt_max": 2211,
+"pistes": {
+"total_km": 20.1,
+"facile_km": 10.4,
+"moyen_km": 6.8,
+"difficile_km": 2.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Splügen-Tambo"
+},
+{
+"id": "a73915aea3f13e82e57ea7fdd357654697af7ded",
+"nom": "Champex-Lac",
+"canton": "VS",
+"lat": 46.0262,
+"lon": 7.104,
+"alt_min": 1468,
+"alt_max": 2194,
+"pistes": {
+"total_km": 11.3,
+"facile_km": 7.8,
+"moyen_km": 2.5,
+"difficile_km": 1.0
+},
+"prix_id": "champex-lac",
+"source": "OpenSkiMap",
+"nom_affiche": "Champex-Lac"
+},
+{
+"id": "a75ba724521506bc66cf2665ccd6cce9cb07c627",
+"nom": "Gantrisch - Rueschegg",
+"canton": "BE",
+"lat": 46.7475,
+"lon": 7.4264,
+"alt_min": 1051,
+"alt_max": 1554,
+"pistes": {
+"total_km": 11.3,
+"facile_km": 7.3,
+"moyen_km": 3.1,
+"difficile_km": 0.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gantrisch - Rueschegg"
+},
+{
+"id": "a9c334332416f4de546acbe9bd29444aea3abfbd",
+"nom": "Habkern",
+"canton": "BE",
+"lat": 46.7315,
+"lon": 7.8537,
+"alt_min": 1133,
+"alt_max": 1472,
+"pistes": {
+"total_km": 7.8,
+"facile_km": 2.4,
+"moyen_km": 3.3,
+"difficile_km": 2.1
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Habkern"
+},
+{
+"id": "abe78a3dbf0434ee19dc6857b1ad64c114652010",
+"nom": "Rochers-de-Naye",
+"canton": "VD",
+"lat": 46.4385,
+"lon": 6.9675,
+"alt_min": 1357,
+"alt_max": 2015,
+"pistes": {
+"total_km": 8.2,
+"facile_km": 0.1,
+"moyen_km": 0.7,
+"difficile_km": 4.6
+},
+"prix_id": "rochers-de-naye",
+"source": "OpenSkiMap",
+"nom_affiche": "Rochers-de-Naye – Caux"
+},
+{
+"id": "acf498aaae3fcc01d9d302f0053ce7804361abde",
+"nom": "Faltschen",
+"canton": "BE",
+"lat": 46.6279,
+"lon": 7.7243,
+"alt_min": 1030,
+"alt_max": 1339,
+"pistes": {
+"total_km": 4.8,
+"facile_km": 2.7,
+"moyen_km": 2.1,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Faltschen"
+},
+{
+"id": "ad61c091a619dbfded06ff30174ddcfbb2b9db87",
+"nom": "Steg",
+"canton": "ZH",
+"lat": 47.3397,
+"lon": 8.9349,
+"alt_min": 711,
+"alt_max": 999,
+"pistes": {
+"total_km": 3.2,
+"facile_km": 1.9,
+"moyen_km": 1.3,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Steg"
+},
+{
+"id": "ae2e22251543887f21ba619b5816511ec9a4081e",
+"nom": "Bivio",
+"canton": "GR",
+"lat": 46.4637,
+"lon": 9.6447,
+"alt_min": 1767,
+"alt_max": 2542,
+"pistes": {
+"total_km": 14.8,
+"facile_km": 5.3,
+"moyen_km": 8.0,
+"difficile_km": 1.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bivio"
+},
+{
+"id": "affc3c462dfab47c405fe81af8fc6ef2effb321b",
+"nom": "Tanzboden",
+"canton": "SG",
+"lat": 47.2459,
+"lon": 9.1091,
+"alt_min": 866,
+"alt_max": 1178,
+"pistes": {
+"total_km": 3.1,
+"facile_km": 1.6,
+"moyen_km": 1.5,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Tanzboden"
+},
+{
+"id": "b46b8286189d83f14e1d35e75381a2f4ac231f9b",
+"nom": "Diavolezza-Lagalb",
+"canton": "GR",
+"lat": 46.4276,
+"lon": 9.9763,
+"alt_min": 2084,
+"alt_max": 3003,
+"pistes": {
+"total_km": 19.3,
+"facile_km": 0.0,
+"moyen_km": 15.0,
+"difficile_km": 4.3
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Diavolezza-Lagalb"
+},
+{
+"id": "b59adc2cb12937bcc452818a9d3c6ae2ad4fb815",
+"nom": "Wolzenalp",
+"canton": "SG",
+"lat": 47.225,
+"lon": 9.1564,
+"alt_min": 728,
+"alt_max": 1461,
+"pistes": {
+"total_km": 8.5,
+"facile_km": 0.2,
+"moyen_km": 5.5,
+"difficile_km": 2.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Wolzenalp"
+},
+{
+"id": "b61605e5f50bffc3a0908fbb912a31111b48bf62",
+"nom": "Champéry – Les Crosets – Champoussin – Morgins",
+"canton": "VS",
+"lat": 46.2065,
+"lon": 6.8309,
+"alt_min": 1060,
+"alt_max": 2145,
+"pistes": {
+"total_km": 82.5,
+"facile_km": 52.7,
+"moyen_km": 23.9,
+"difficile_km": 5.9
+},
+"prix_id": "champery",
+"source": "OpenSkiMap",
+"nom_affiche": "Champéry – Portes du Soleil"
+},
+{
+"id": "b63d5d59b7283cde4430ef60dc439bd31b07214d",
+"nom": "Villars/Gryon/Les Diablerets",
+"canton": "VD",
+"lat": 46.3263,
+"lon": 7.1277,
+"alt_min": 1127,
+"alt_max": 2097,
+"pistes": {
+"total_km": 61.3,
+"facile_km": 40.7,
+"moyen_km": 19.6,
+"difficile_km": 1.0
+},
+"prix_id": "villars-gryon-diablerets",
+"source": "OpenSkiMap",
+"nom_affiche": "Villars-Gryon-Diablerets"
+},
+{
+"id": "bc0ee62d23f20f8e6f30661302cd2a2d3ee2a897",
+"nom": "Stoos",
+"canton": "SZ",
+"lat": 46.9722,
+"lon": 8.6649,
+"alt_min": 1253,
+"alt_max": 1928,
+"pistes": {
+"total_km": 19.3,
+"facile_km": 2.0,
+"moyen_km": 12.3,
+"difficile_km": 5.0
+},
+"prix_id": "stoos",
+"source": "OpenSkiMap",
+"nom_affiche": "Stoos"
+},
+{
+"id": "bf17dce5ea10b00f4cc89cb480fe532b7900287d",
+"nom": "Gstaad - Wasserngrat",
+"canton": "BE",
+"lat": 46.4629,
+"lon": 7.3193,
+"alt_min": 1272,
+"alt_max": 1936,
+"pistes": {
+"total_km": 3.6,
+"facile_km": 0.0,
+"moyen_km": 1.9,
+"difficile_km": 1.7
+},
+"prix_id": "gstaad",
+"source": "OpenSkiMap",
+"nom_affiche": "Gstaad"
+},
+{
+"id": "bff8dbc7e6bf853d24b88589e78a041564539762",
+"nom": "San Bernadino - Pian Cales",
+"canton": "GR",
+"lat": 46.463,
+"lon": 9.1969,
+"alt_min": 1620,
+"alt_max": 1783,
+"pistes": {
+"total_km": 3.7,
+"facile_km": 2.3,
+"moyen_km": 1.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "San Bernadino - Pian Cales"
+},
+{
+"id": "c1ae8c3b7620eecf6bc1981c79ded91aaa1ae568",
+"nom": "Madrisa",
+"canton": "GR",
+"lat": 46.9115,
+"lon": 9.8737,
+"alt_min": 1152,
+"alt_max": 2615,
+"pistes": {
+"total_km": 27.5,
+"facile_km": 6.1,
+"moyen_km": 15.7,
+"difficile_km": 2.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Madrisa"
+},
+{
+"id": "c2d815c7960d40f5ef2ea4f7e826f2423d97e44e",
+"nom": "Kandersteg",
+"canton": "BE",
+"lat": 46.4983,
+"lon": 7.6975,
+"alt_min": 1198,
+"alt_max": 1718,
+"pistes": {
+"total_km": 9.5,
+"facile_km": 5.6,
+"moyen_km": 3.9,
+"difficile_km": 0.0
+},
+"prix_id": "kandersteg",
+"source": "OpenSkiMap",
+"nom_affiche": "Kandersteg"
+},
+{
+"id": "c4b221a54713b4e084b5bae02668c68dfaf6c1e3",
+"nom": "Les Rousses",
+"canton": "VD",
+"lat": 46.4954,
+"lon": 6.0804,
+"alt_min": 1060,
+"alt_max": 1662,
+"pistes": {
+"total_km": 31.9,
+"facile_km": 16.8,
+"moyen_km": 4.0,
+"difficile_km": 0.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Les Rousses"
+},
+{
+"id": "c7414a087bac9aeaa09bde63c030c4372d7a458d",
+"nom": "Avers",
+"canton": "GR",
+"lat": 46.446,
+"lon": 9.5481,
+"alt_min": 1980,
+"alt_max": 2515,
+"pistes": {
+"total_km": 8.2,
+"facile_km": 2.4,
+"moyen_km": 0.9,
+"difficile_km": 4.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Avers"
+},
+{
+"id": "c822724e8cea27504e4e84768f0d33ad41cae877",
+"nom": "Wispile – Gstaad",
+"canton": "BE",
+"lat": 46.4489,
+"lon": 7.2929,
+"alt_min": 1044,
+"alt_max": 1933,
+"pistes": {
+"total_km": 5.6,
+"facile_km": 3.2,
+"moyen_km": 0.7,
+"difficile_km": 1.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Wispile – Gstaad"
+},
+{
+"id": "c880b001fe8a065af66fca1a93ea7ce3d62e546a",
+"nom": "Jakobshorn",
+"canton": "GR",
+"lat": 46.781,
+"lon": 9.8353,
+"alt_min": 1531,
+"alt_max": 2562,
+"pistes": {
+"total_km": 37.3,
+"facile_km": 21.9,
+"moyen_km": 6.3,
+"difficile_km": 2.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Jakobshorn"
+},
+{
+"id": "c9dde3fc4c2fa0148ff3d5dd9f40d573f3329e9b",
+"nom": "Schatzalp/Strela",
+"canton": "GR",
+"lat": 46.8033,
+"lon": 9.8192,
+"alt_min": 1608,
+"alt_max": 2352,
+"pistes": {
+"total_km": 7.6,
+"facile_km": 5.7,
+"moyen_km": 1.9,
+"difficile_km": 0.0
+},
+"prix_id": "davos-klosters",
+"source": "OpenSkiMap",
+"nom_affiche": "Davos – Klosters"
+},
+{
+"id": "c9f7bd1feef91e49dbdae4831ed347243b5dfa33",
+"nom": "Scuol Motta Naluns",
+"canton": "GR",
+"lat": 46.8179,
+"lon": 10.2667,
+"alt_min": 1294,
+"alt_max": 2792,
+"pistes": {
+"total_km": 43.4,
+"facile_km": 18.4,
+"moyen_km": 21.7,
+"difficile_km": 3.3
+},
+"prix_id": "scuol",
+"source": "OpenSkiMap",
+"nom_affiche": "Scuol – Motta Naluns"
+},
+{
+"id": "ca6edf6b8029a5937ebdf4eac9107cae9cea16da",
+"nom": "Les Marecottes",
+"canton": "VS",
+"lat": 46.1178,
+"lon": 6.9967,
+"alt_min": 1122,
+"alt_max": 2195,
+"pistes": {
+"total_km": 14.5,
+"facile_km": 10.2,
+"moyen_km": 3.8,
+"difficile_km": 0.5
+},
+"prix_id": "les-marecottes",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Marécottes – Salvan"
+},
+{
+"id": "cc230857c5e1b30400e87df6ecaaf2c47e02aebe",
+"nom": "Klewenalp - Stockhütte",
+"canton": "NW",
+"lat": 46.9316,
+"lon": 8.4843,
+"alt_min": 1199,
+"alt_max": 1934,
+"pistes": {
+"total_km": 17.9,
+"facile_km": 13.0,
+"moyen_km": 4.7,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Klewenalp - Stockhütte"
+},
+{
+"id": "cdae8f15a1a4998399e9242698f79fa7feab135b",
+"nom": "Aeschiallmend",
+"canton": "BE",
+"lat": 46.6465,
+"lon": 7.7332,
+"alt_min": 914,
+"alt_max": 1381,
+"pistes": {
+"total_km": 6.8,
+"facile_km": 3.2,
+"moyen_km": 3.2,
+"difficile_km": 0.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Aeschiallmend"
+},
+{
+"id": "cecc6336ead1c4d3fd9e805c04004885f10e32f2",
+"nom": "Leukerbad (Torrent)",
+"canton": "VS",
+"lat": 46.3719,
+"lon": 7.642,
+"alt_min": 1387,
+"alt_max": 2596,
+"pistes": {
+"total_km": 24.4,
+"facile_km": 2.3,
+"moyen_km": 13.6,
+"difficile_km": 7.8
+},
+"prix_id": "leukerbad",
+"source": "OpenSkiMap",
+"nom_affiche": "Loèche-les-Bains"
+},
+{
+"id": "d007ecfc82d38110b74f5dc8015df97eefb8fa6b",
+"nom": "Hohe Winde",
+"canton": "SO",
+"lat": 47.3479,
+"lon": 7.5937,
+"alt_min": 766,
+"alt_max": 1062,
+"pistes": {
+"total_km": 5.7,
+"facile_km": 2.9,
+"moyen_km": 1.3,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Hohe Winde"
+},
+{
+"id": "d011cfc746e834321d4c8f8fd4ffdb21ce106805",
+"nom": "Gantrisch - Gurnigel",
+"canton": "BE",
+"lat": 46.7241,
+"lon": 7.4528,
+"alt_min": 1339,
+"alt_max": 1575,
+"pistes": {
+"total_km": 5.9,
+"facile_km": 4.7,
+"moyen_km": 1.2,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gantrisch - Gurnigel"
+},
+{
+"id": "d134dedf981a206dc73049f1efbaa71d98b35cf7",
+"nom": "Gatrisch - Selital",
+"canton": "BE",
+"lat": 46.7443,
+"lon": 7.3923,
+"alt_min": 1292,
+"alt_max": 1593,
+"pistes": {
+"total_km": 4.1,
+"facile_km": 1.9,
+"moyen_km": 1.7,
+"difficile_km": 0.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Gatrisch - Selital"
+},
+{
+"id": "d5e7592301c0a122ea8e807a2659d29a7e21beee",
+"nom": "Tschiertschen",
+"canton": "GR",
+"lat": 46.8085,
+"lon": 9.5959,
+"alt_min": 1355,
+"alt_max": 2378,
+"pistes": {
+"total_km": 20.1,
+"facile_km": 9.2,
+"moyen_km": 9.2,
+"difficile_km": 1.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Tschiertschen"
+},
+{
+"id": "d5eb86638cb6f906a2958190e3eb29ca215d8695",
+"nom": "Degersheim",
+"canton": "AR",
+"lat": 47.3627,
+"lon": 9.1983,
+"alt_min": 808,
+"alt_max": 1051,
+"pistes": {
+"total_km": 5.3,
+"facile_km": 3.2,
+"moyen_km": 2.2,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Degersheim"
+},
+{
+"id": "d5f1881a856237ba5306a46b6b9de657b73cdc3f",
+"nom": "Amden Mattstock",
+"canton": "SG",
+"lat": 47.1625,
+"lon": 9.1471,
+"alt_min": 931,
+"alt_max": 1636,
+"pistes": {
+"total_km": 5.9,
+"facile_km": 1.4,
+"moyen_km": 4.5,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Amden Mattstock"
+},
+{
+"id": "d5ff708ce6a4ab382afaeb81310e7317494b6fbb",
+"nom": "Laax",
+"canton": "GL",
+"lat": 46.8471,
+"lon": 9.216,
+"alt_min": 1082,
+"alt_max": 2974,
+"pistes": {
+"total_km": 152.2,
+"facile_km": 57.5,
+"moyen_km": 53.1,
+"difficile_km": 11.9
+},
+"prix_id": "laax",
+"source": "OpenSkiMap",
+"nom_affiche": "Laax – Flims"
+},
+{
+"id": "d6582b43907eabfba13b7f54f9c96dc569d64e62",
+"nom": "Vercorin",
+"canton": "VS",
+"lat": 46.2383,
+"lon": 7.528,
+"alt_min": 1320,
+"alt_max": 2369,
+"pistes": {
+"total_km": 19.4,
+"facile_km": 6.7,
+"moyen_km": 9.7,
+"difficile_km": 1.5
+},
+"prix_id": "vercorin",
+"source": "OpenSkiMap",
+"nom_affiche": "Vercorin"
+},
+{
+"id": "d7ee705bd85b3a60bb2b2908a3124338e10b6111",
+"nom": "Les Breuleux",
+"canton": "BE",
+"lat": 47.1913,
+"lon": 7.018,
+"alt_min": 1069,
+"alt_max": 1239,
+"pistes": {
+"total_km": 4.5,
+"facile_km": 2.6,
+"moyen_km": 1.9,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Les Breuleux"
+},
+{
+"id": "d9ac8983541d7960d801802ce64751267338b5e4",
+"nom": "Mürren/Schilthorn",
+"canton": "BE",
+"lat": 46.5676,
+"lon": 7.882,
+"alt_min": 863,
+"alt_max": 2949,
+"pistes": {
+"total_km": 39.3,
+"facile_km": 16.6,
+"moyen_km": 15.0,
+"difficile_km": 7.7
+},
+"prix_id": "murren-schilthorn",
+"source": "OpenSkiMap",
+"nom_affiche": "Mürren – Schilthorn"
+},
+{
+"id": "da74e2b80c8a6a2a6ecfb6190149a23002b3868b",
+"nom": "Evolène",
+"canton": "VS",
+"lat": 46.1151,
+"lon": 7.4566,
+"alt_min": 1385,
+"alt_max": 2625,
+"pistes": {
+"total_km": 26.3,
+"facile_km": 10.2,
+"moyen_km": 10.9,
+"difficile_km": 5.2
+},
+"prix_id": "evolene",
+"source": "OpenSkiMap",
+"nom_affiche": "Evolène"
+},
+{
+"id": "dbf72bafe6c5e03414df9ef1c4d842592dda11da",
+"nom": "Nara",
+"canton": "TI",
+"lat": 46.4643,
+"lon": 8.8882,
+"alt_min": 925,
+"alt_max": 2114,
+"pistes": {
+"total_km": 12.8,
+"facile_km": 2.2,
+"moyen_km": 7.7,
+"difficile_km": 0.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Nara"
+},
+{
+"id": "dcc09d80b8e54996b2b0992ae12be842cab4be40",
+"nom": "Brambrüesch",
+"canton": "GR",
+"lat": 46.8202,
+"lon": 9.5104,
+"alt_min": 1184,
+"alt_max": 2171,
+"pistes": {
+"total_km": 9.9,
+"facile_km": 2.3,
+"moyen_km": 5.2,
+"difficile_km": 2.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Brambrüesch"
+},
+{
+"id": "dd96ad5d5d027fdc26aa2a86716dfbb71a813cd1",
+"nom": "Bumbach",
+"canton": "BE",
+"lat": 46.805,
+"lon": 7.886,
+"alt_min": 916,
+"alt_max": 1355,
+"pistes": {
+"total_km": 5.0,
+"facile_km": 2.2,
+"moyen_km": 2.8,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bumbach"
+},
+{
+"id": "de62da63231c90907f454ddbd3d8f4a280e219d4",
+"nom": "Glacier 3000",
+"canton": "VS",
+"lat": 46.3377,
+"lon": 7.2252,
+"alt_min": 1545,
+"alt_max": 2931,
+"pistes": {
+"total_km": 22.0,
+"facile_km": 8.4,
+"moyen_km": 5.0,
+"difficile_km": 8.6
+},
 "prix_id": "glacier-3000",
-"source": "prix.json"
+"source": "OpenSkiMap",
+"nom_affiche": "Glacier 3000"
+},
+{
+"id": "df4c0541e78ace196a344e169cb23e9464c26224",
+"nom": "Obersaxen",
+"canton": "GR",
+"lat": 46.7339,
+"lon": 9.1304,
+"alt_min": 1245,
+"alt_max": 2269,
+"pistes": {
+"total_km": 91.7,
+"facile_km": 47.0,
+"moyen_km": 39.9,
+"difficile_km": 4.5
+},
+"prix_id": "obersaxen",
+"source": "OpenSkiMap",
+"nom_affiche": "Obersaxen – Val Lumnezia"
+},
+{
+"id": "df6e1e712f83ac6851095e4d138acbc5e8512129",
+"nom": "La Robella",
+"canton": "VD",
+"lat": 46.8699,
+"lon": 6.5478,
+"alt_min": 778,
+"alt_max": 1429,
+"pistes": {
+"total_km": 10.7,
+"facile_km": 6.6,
+"moyen_km": 2.4,
+"difficile_km": 1.8
+},
+"prix_id": "la-robella",
+"source": "OpenSkiMap",
+"nom_affiche": "La Robella"
+},
+{
+"id": "e0683a5fb859192c48db792baa445ef24b238036",
+"nom": "Axalp",
+"canton": "BE",
+"lat": 46.7158,
+"lon": 8.0415,
+"alt_min": 1423,
+"alt_max": 1937,
+"pistes": {
+"total_km": 12.5,
+"facile_km": 8.1,
+"moyen_km": 1.0,
+"difficile_km": 1.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Axalp"
+},
+{
+"id": "e118091f23fd306fba3b2188da3ac7c14874efe5",
+"nom": "Cari",
+"canton": "TI",
+"lat": 46.5012,
+"lon": 8.8215,
+"alt_min": 1651,
+"alt_max": 2280,
+"pistes": {
+"total_km": 11.1,
+"facile_km": 6.1,
+"moyen_km": 2.4,
+"difficile_km": 2.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Cari"
+},
+{
+"id": "e18255e7d2167bde2ed8fb9099d3b4e3dfd3f1a3",
+"nom": "Braunwald",
+"canton": "GL",
+"lat": 46.9507,
+"lon": 8.992,
+"alt_min": 1234,
+"alt_max": 1891,
+"pistes": {
+"total_km": 15.1,
+"facile_km": 5.1,
+"moyen_km": 9.1,
+"difficile_km": 0.9
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Braunwald"
+},
+{
+"id": "e1d7eef7b452bf7f73fc2448c07a980ceefc1e8e",
+"nom": "Dent de Vaulion – Le Morez",
+"canton": "VD",
+"lat": 46.6814,
+"lon": 6.3564,
+"alt_min": 1152,
+"alt_max": 1465,
+"pistes": {
+"total_km": 7.1,
+"facile_km": 4.8,
+"moyen_km": 1.8,
+"difficile_km": 0.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Dent de Vaulion – Le Morez"
+},
+{
+"id": "e410120f5240ca332675de666e3f19f08bdc04a5",
+"nom": "Sigriswill-Schwanden",
+"canton": "BE",
+"lat": 46.7294,
+"lon": 7.7419,
+"alt_min": 1075,
+"alt_max": 1460,
+"pistes": {
+"total_km": 11.8,
+"facile_km": 6.6,
+"moyen_km": 3.1,
+"difficile_km": 2.1
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Sigriswill-Schwanden"
+},
+{
+"id": "e5f2ecffbec19f6ada9be3680c33c156b3795b68",
+"nom": "Schwarzsee",
+"canton": "FR",
+"lat": 46.6607,
+"lon": 7.2987,
+"alt_min": 1048,
+"alt_max": 1748,
+"pistes": {
+"total_km": 12.5,
+"facile_km": 8.1,
+"moyen_km": 4.4,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Schwarzsee"
+},
+{
+"id": "e875d3c5adf4188fb7bed263f97f1460bff54804",
+"nom": "Hohwald Beatenberg",
+"canton": "BE",
+"lat": 46.7092,
+"lon": 7.822,
+"alt_min": 1290,
+"alt_max": 1604,
+"pistes": {
+"total_km": 6.6,
+"facile_km": 4.5,
+"moyen_km": 2.1,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Hohwald Beatenberg"
+},
+{
+"id": "e876d1a921e6e04fed57331a03f9f5298a20e069",
+"nom": "Bürchen - Törbel",
+"canton": "VS",
+"lat": 46.2541,
+"lon": 7.8242,
+"alt_min": 1478,
+"alt_max": 2508,
+"pistes": {
+"total_km": 18.8,
+"facile_km": 7.7,
+"moyen_km": 6.4,
+"difficile_km": 4.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Bürchen - Törbel"
+},
+{
+"id": "e9c0a197353bef2c6ed47d85c268582cae8ad8ea",
+"nom": "Belalp",
+"canton": "VS",
+"lat": 46.3781,
+"lon": 7.9761,
+"alt_min": 1332,
+"alt_max": 3100,
+"pistes": {
+"total_km": 39.9,
+"facile_km": 19.9,
+"moyen_km": 9.2,
+"difficile_km": 10.2
+},
+"prix_id": "belalp",
+"source": "OpenSkiMap",
+"nom_affiche": "Belalp – Blatten – Naters"
+},
+{
+"id": "e9db6a1814c7a0ef68420aad334a2a5f6f2de862",
+"nom": "Grimmialp",
+"canton": "BE",
+"lat": 46.5577,
+"lon": 7.4843,
+"alt_min": 1229,
+"alt_max": 1828,
+"pistes": {
+"total_km": 8.6,
+"facile_km": 4.6,
+"moyen_km": 1.2,
+"difficile_km": 2.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Grimmialp"
+},
+{
+"id": "eb95f5e3fc5020f839667d5f228a0468841c3ea0",
+"nom": "Les Pléiades",
+"canton": "VD",
+"lat": 46.4918,
+"lon": 6.9144,
+"alt_min": 1159,
+"alt_max": 1396,
+"pistes": {
+"total_km": 6.0,
+"facile_km": 2.9,
+"moyen_km": 3.1,
+"difficile_km": 0.0
+},
+"prix_id": "les-pleiades",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Pléiades"
+},
+{
+"id": "eca584f2dff15b85832e337cf8e9e93259bb060e",
+"nom": "Ibergeregg-Handgruobi",
+"canton": "SZ",
+"lat": 47.0117,
+"lon": 8.7214,
+"alt_min": 1077,
+"alt_max": 1591,
+"pistes": {
+"total_km": 9.6,
+"facile_km": 5.8,
+"moyen_km": 3.8,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Ibergeregg-Handgruobi"
+},
+{
+"id": "ecaa20e8812d816c6405c37c6c28bf7e30e55bdc",
+"nom": "L'Orient",
+"canton": "VD",
+"lat": 46.5966,
+"lon": 6.2422,
+"alt_min": 1027,
+"alt_max": 1287,
+"pistes": {
+"total_km": 4.8,
+"facile_km": 1.3,
+"moyen_km": 1.3,
+"difficile_km": 2.2
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "L'Orient"
+},
+{
+"id": "edc48a6e5af67b189417264a0a5e8696c4c6ed12",
+"nom": "Fideriser Heuberge",
+"canton": "GR",
+"lat": 46.8659,
+"lon": 9.7275,
+"alt_min": 1952,
+"alt_max": 2354,
+"pistes": {
+"total_km": 9.0,
+"facile_km": 4.0,
+"moyen_km": 4.4,
+"difficile_km": 0.6
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Fideriser Heuberge"
+},
+{
+"id": "ef59c0bc1bbda822afb8e7d0ee4d1e5cf79f32f1",
+"nom": "Adelboden - TschentenAlp",
+"canton": "BE",
+"lat": 46.4999,
+"lon": 7.5525,
+"alt_min": 1401,
+"alt_max": 1956,
+"pistes": {
+"total_km": 6.7,
+"facile_km": 1.7,
+"moyen_km": 4.8,
+"difficile_km": 0.0
+},
+"prix_id": "adelboden",
+"source": "OpenSkiMap",
+"nom_affiche": "Adelboden"
+},
+{
+"id": "f04f5c36668c9ba4e5256ccbd611698f3df75688",
+"nom": "Melchsee-Frutt",
+"canton": "BE",
+"lat": 46.7787,
+"lon": 8.278,
+"alt_min": 1080,
+"alt_max": 2232,
+"pistes": {
+"total_km": 33.8,
+"facile_km": 20.1,
+"moyen_km": 8.1,
+"difficile_km": 5.6
+},
+"prix_id": "melchsee-frutt",
+"source": "OpenSkiMap",
+"nom_affiche": "Melchsee-Frutt"
+},
+{
+"id": "f3788c639179ad3885d1fb1e90834e428a967c97",
+"nom": "Appenzell",
+"canton": "AI",
+"lat": 47.321,
+"lon": 9.4018,
+"alt_min": 812,
+"alt_max": 1164,
+"pistes": {
+"total_km": 5.5,
+"facile_km": 2.0,
+"moyen_km": 3.0,
+"difficile_km": 0.5
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Appenzell"
+},
+{
+"id": "f489f040bf9f89b22014d036fc299da95ede8095",
+"nom": "Vichères-Bavon",
+"canton": "VS",
+"lat": 45.9828,
+"lon": 7.1525,
+"alt_min": 1595,
+"alt_max": 2264,
+"pistes": {
+"total_km": 14.8,
+"facile_km": 7.8,
+"moyen_km": 5.3,
+"difficile_km": 1.7
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Vichères-Bavon"
+},
+{
+"id": "f5f2c00bd39ea5b35e0c6a65ce696b312c94e0c6",
+"nom": "Bergbahnen Disentis",
+"canton": "GR",
+"lat": 46.6976,
+"lon": 8.7941,
+"alt_min": 1223,
+"alt_max": 2770,
+"pistes": {
+"total_km": 30.4,
+"facile_km": 17.4,
+"moyen_km": 8.2,
+"difficile_km": 4.6
+},
+"prix_id": "disentis",
+"source": "OpenSkiMap",
+"nom_affiche": "Disentis 3000"
+},
+{
+"id": "f6bd4222e297e614f61284c0b8bed442dd7bad3b",
+"nom": "Rinerhorn",
+"canton": "GR",
+"lat": 46.7417,
+"lon": 9.804,
+"alt_min": 1459,
+"alt_max": 2491,
+"pistes": {
+"total_km": 26.8,
+"facile_km": 8.2,
+"moyen_km": 12.0,
+"difficile_km": 3.8
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Rinerhorn"
+},
+{
+"id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
+"nom": "Corviglia",
+"canton": "GR",
+"lat": 46.5076,
+"lon": 9.8185,
+"alt_min": 1733,
+"alt_max": 3021,
+"pistes": {
+"total_km": 67.6,
+"facile_km": 24.4,
+"moyen_km": 31.2,
+"difficile_km": 10.3
+},
+"prix_id": "st-moritz",
+"source": "OpenSkiMap",
+"nom_affiche": "St-Moritz (Corviglia)"
+},
+{
+"id": "f9d49079770850663f3c200a1956a203489c57ac",
+"nom": "Flumserberg",
+"canton": "SG",
+"lat": 47.0787,
+"lon": 9.269,
+"alt_min": 667,
+"alt_max": 2218,
+"pistes": {
+"total_km": 59.3,
+"facile_km": 12.5,
+"moyen_km": 32.2,
+"difficile_km": 8.8
+},
+"prix_id": "flumserberg",
+"source": "OpenSkiMap",
+"nom_affiche": "Flumserberg"
+},
+{
+"id": "fa9477e20c9caa871737f7a1348b911870394799",
+"nom": "4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon",
+"canton": "VS",
+"lat": 46.1298,
+"lon": 7.2682,
+"alt_min": 905,
+"alt_max": 3304,
+"pistes": {
+"total_km": 174.5,
+"facile_km": 64.0,
+"moyen_km": 80.6,
+"difficile_km": 15.5
+},
+"prix_id": "verbier-4-vallees",
+"source": "OpenSkiMap",
+"nom_affiche": "Verbier – 4 Vallées"
+},
+{
+"id": "fc37a3084eeca48d1ce164dc7a5862723aaf2013",
+"nom": "Saas Fee",
+"canton": "VS",
+"lat": 46.0877,
+"lon": 7.9207,
+"alt_min": 1780,
+"alt_max": 3556,
+"pistes": {
+"total_km": 48.5,
+"facile_km": 21.5,
+"moyen_km": 21.4,
+"difficile_km": 2.3
+},
+"prix_id": "saas-fee",
+"source": "OpenSkiMap",
+"nom_affiche": "Saas-Fee"
+},
+{
+"id": "fc76f378a2f19efc5228c60d97c895dde82ac2c5",
+"nom": "Zermatt - Breuil-Cervinia, Breuil-Cervinia Ski Paradise",
+"canton": "VS",
+"lat": 45.9598,
+"lon": 7.7023,
+"alt_min": 1559,
+"alt_max": 3872,
+"pistes": {
+"total_km": 205.9,
+"facile_km": 44.2,
+"moyen_km": 145.7,
+"difficile_km": 16.0
+},
+"prix_id": "zermatt",
+"source": "OpenSkiMap",
+"nom_affiche": "Zermatt"
+},
+{
+"id": "fc7f023413af35e2d31ff15d5eeb29a2c518f984",
+"nom": "Biberegg",
+"canton": "SZ",
+"lat": 47.0882,
+"lon": 8.682,
+"alt_min": 954,
+"alt_max": 1321,
+"pistes": {
+"total_km": 5.1,
+"facile_km": 2.2,
+"moyen_km": 1.4,
+"difficile_km": 1.4
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Biberegg"
 },
 {
 "id": "chateau-doex",
@@ -51,175 +3360,6 @@
 "alt_max": null,
 "pistes": null,
 "prix_id": "chateau-doex",
-"source": "prix.json"
-},
-{
-"id": "les-pleiades",
-"nom": "Les Pléiades",
-"nom_affiche": "Les Pléiades",
-"canton": "VD",
-"lat": 46.488,
-"lon": 6.91,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "les-pleiades",
-"source": "prix.json"
-},
-{
-"id": "rochers-de-naye",
-"nom": "Rochers-de-Naye – Caux",
-"nom_affiche": "Rochers-de-Naye – Caux",
-"canton": "VD",
-"lat": 46.432,
-"lon": 6.976,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "rochers-de-naye",
-"source": "prix.json"
-},
-{
-"id": "vallee-de-joux",
-"nom": "Vallée de Joux – Le Brassus",
-"nom_affiche": "Vallée de Joux – Le Brassus",
-"canton": "VD",
-"lat": 46.583,
-"lon": 6.212,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "vallee-de-joux",
-"source": "prix.json"
-},
-{
-"id": "sainte-croix-les-rasses",
-"nom": "Sainte-Croix – Les Rasses",
-"nom_affiche": "Sainte-Croix – Les Rasses",
-"canton": "VD",
-"lat": 46.83,
-"lon": 6.54,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "sainte-croix-les-rasses",
-"source": "prix.json"
-},
-{
-"id": "les-paccots",
-"nom": "Les Paccots",
-"nom_affiche": "Les Paccots",
-"canton": "FR",
-"lat": 46.523,
-"lon": 6.95,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "les-paccots",
-"source": "prix.json"
-},
-{
-"id": "moleson",
-"nom": "Moléson-sur-Gruyères",
-"nom_affiche": "Moléson-sur-Gruyères",
-"canton": "FR",
-"lat": 46.548,
-"lon": 7.018,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "moleson",
-"source": "prix.json"
-},
-{
-"id": "charmey",
-"nom": "Charmey – Vounetse",
-"nom_affiche": "Charmey – Vounetse",
-"canton": "FR",
-"lat": 46.619,
-"lon": 7.168,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "charmey",
-"source": "prix.json"
-},
-{
-"id": "la-berra",
-"nom": "La Berra – La Roche",
-"nom_affiche": "La Berra – La Roche",
-"canton": "FR",
-"lat": 46.68,
-"lon": 7.18,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "la-berra",
-"source": "prix.json"
-},
-{
-"id": "jaun",
-"nom": "Jaun",
-"nom_affiche": "Jaun",
-"canton": "FR",
-"lat": 46.61,
-"lon": 7.28,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "jaun",
-"source": "prix.json"
-},
-{
-"id": "bugnenets-savagnieres",
-"nom": "Les Bugnenets – Savagnières",
-"nom_affiche": "Les Bugnenets – Savagnières",
-"canton": "NE",
-"lat": 47.113,
-"lon": 6.998,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "bugnenets-savagnieres",
-"source": "prix.json"
-},
-{
-"id": "la-robella",
-"nom": "La Robella",
-"nom_affiche": "La Robella",
-"canton": "NE",
-"lat": 46.88,
-"lon": 6.56,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "la-robella",
-"source": "prix.json"
-},
-{
-"id": "pres-dorvin",
-"nom": "Les Prés-d'Orvin",
-"nom_affiche": "Les Prés-d'Orvin",
-"canton": "BE",
-"lat": 47.17,
-"lon": 7.2,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "pres-dorvin",
-"source": "prix.json"
-},
-{
-"id": "verbier-4-vallees",
-"nom": "Verbier – 4 Vallées",
-"nom_affiche": "Verbier – 4 Vallées",
-"canton": "VS",
-"lat": 46.096,
-"lon": 7.228,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "verbier-4-vallees",
 "source": "prix.json"
 },
 {
@@ -288,32 +3428,6 @@
 "source": "prix.json"
 },
 {
-"id": "champery",
-"nom": "Champéry – Portes du Soleil",
-"nom_affiche": "Champéry – Portes du Soleil",
-"canton": "VS",
-"lat": 46.177,
-"lon": 6.87,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "champery",
-"source": "prix.json"
-},
-{
-"id": "les-crosets",
-"nom": "Les Crosets – Portes du Soleil",
-"nom_affiche": "Les Crosets – Portes du Soleil",
-"canton": "VS",
-"lat": 46.185,
-"lon": 6.835,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "les-crosets",
-"source": "prix.json"
-},
-{
 "id": "morgins",
 "nom": "Morgins – Portes du Soleil",
 "nom_affiche": "Morgins – Portes du Soleil",
@@ -337,513 +3451,6 @@
 "alt_max": null,
 "pistes": null,
 "prix_id": "torgon",
-"source": "prix.json"
-},
-{
-"id": "crans-montana",
-"nom": "Crans-Montana",
-"nom_affiche": "Crans-Montana",
-"canton": "VS",
-"lat": 46.311,
-"lon": 7.481,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "crans-montana",
-"source": "prix.json"
-},
-{
-"id": "anzere",
-"nom": "Anzère",
-"nom_affiche": "Anzère",
-"canton": "VS",
-"lat": 46.297,
-"lon": 7.398,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "anzere",
-"source": "prix.json"
-},
-{
-"id": "grimentz-zinal",
-"nom": "Grimentz – Zinal",
-"nom_affiche": "Grimentz – Zinal",
-"canton": "VS",
-"lat": 46.178,
-"lon": 7.576,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "grimentz-zinal",
-"source": "prix.json"
-},
-{
-"id": "st-luc-chandolin",
-"nom": "St-Luc – Chandolin",
-"nom_affiche": "St-Luc – Chandolin",
-"canton": "VS",
-"lat": 46.22,
-"lon": 7.598,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "st-luc-chandolin",
-"source": "prix.json"
-},
-{
-"id": "vercorin",
-"nom": "Vercorin",
-"nom_affiche": "Vercorin",
-"canton": "VS",
-"lat": 46.256,
-"lon": 7.533,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "vercorin",
-"source": "prix.json"
-},
-{
-"id": "nax",
-"nom": "Nax – Mont-Noble",
-"nom_affiche": "Nax – Mont-Noble",
-"canton": "VS",
-"lat": 46.228,
-"lon": 7.428,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "nax",
-"source": "prix.json"
-},
-{
-"id": "evolene",
-"nom": "Evolène",
-"nom_affiche": "Evolène",
-"canton": "VS",
-"lat": 46.112,
-"lon": 7.495,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "evolene",
-"source": "prix.json"
-},
-{
-"id": "arolla",
-"nom": "Arolla",
-"nom_affiche": "Arolla",
-"canton": "VS",
-"lat": 46.025,
-"lon": 7.483,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "arolla",
-"source": "prix.json"
-},
-{
-"id": "ovronnaz",
-"nom": "Ovronnaz",
-"nom_affiche": "Ovronnaz",
-"canton": "VS",
-"lat": 46.199,
-"lon": 7.168,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "ovronnaz",
-"source": "prix.json"
-},
-{
-"id": "les-marecottes",
-"nom": "Les Marécottes – Salvan",
-"nom_affiche": "Les Marécottes – Salvan",
-"canton": "VS",
-"lat": 46.112,
-"lon": 7.008,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "les-marecottes",
-"source": "prix.json"
-},
-{
-"id": "champex-lac",
-"nom": "Champex-Lac",
-"nom_affiche": "Champex-Lac",
-"canton": "VS",
-"lat": 46.03,
-"lon": 7.115,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "champex-lac",
-"source": "prix.json"
-},
-{
-"id": "la-fouly",
-"nom": "La Fouly – Val Ferret",
-"nom_affiche": "La Fouly – Val Ferret",
-"canton": "VS",
-"lat": 45.935,
-"lon": 7.096,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "la-fouly",
-"source": "prix.json"
-},
-{
-"id": "leukerbad",
-"nom": "Loèche-les-Bains",
-"nom_affiche": "Loèche-les-Bains",
-"canton": "VS",
-"lat": 46.379,
-"lon": 7.627,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "leukerbad",
-"source": "prix.json"
-},
-{
-"id": "belalp",
-"nom": "Belalp – Blatten – Naters",
-"nom_affiche": "Belalp – Blatten – Naters",
-"canton": "VS",
-"lat": 46.375,
-"lon": 7.966,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "belalp",
-"source": "prix.json"
-},
-{
-"id": "aletsch-arena",
-"nom": "Aletsch Arena",
-"nom_affiche": "Aletsch Arena",
-"canton": "VS",
-"lat": 46.383,
-"lon": 8.06,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "aletsch-arena",
-"source": "prix.json"
-},
-{
-"id": "saas-fee",
-"nom": "Saas-Fee",
-"nom_affiche": "Saas-Fee",
-"canton": "VS",
-"lat": 46.108,
-"lon": 7.928,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "saas-fee",
-"source": "prix.json"
-},
-{
-"id": "grachen",
-"nom": "Grächen",
-"nom_affiche": "Grächen",
-"canton": "VS",
-"lat": 46.195,
-"lon": 7.838,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "grachen",
-"source": "prix.json"
-},
-{
-"id": "zermatt",
-"nom": "Zermatt",
-"nom_affiche": "Zermatt",
-"canton": "VS",
-"lat": 46.02,
-"lon": 7.749,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "zermatt",
-"source": "prix.json"
-},
-{
-"id": "grindelwald-wengen",
-"nom": "Grindelwald – Wengen",
-"nom_affiche": "Grindelwald – Wengen",
-"canton": "BE",
-"lat": 46.624,
-"lon": 8.034,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "grindelwald-wengen",
-"source": "prix.json"
-},
-{
-"id": "murren-schilthorn",
-"nom": "Mürren – Schilthorn",
-"nom_affiche": "Mürren – Schilthorn",
-"canton": "BE",
-"lat": 46.559,
-"lon": 7.892,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "murren-schilthorn",
-"source": "prix.json"
-},
-{
-"id": "lenk",
-"nom": "Lenk",
-"nom_affiche": "Lenk",
-"canton": "BE",
-"lat": 46.457,
-"lon": 7.443,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "lenk",
-"source": "prix.json"
-},
-{
-"id": "adelboden",
-"nom": "Adelboden",
-"nom_affiche": "Adelboden",
-"canton": "BE",
-"lat": 46.493,
-"lon": 7.56,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "adelboden",
-"source": "prix.json"
-},
-{
-"id": "gstaad",
-"nom": "Gstaad",
-"nom_affiche": "Gstaad",
-"canton": "BE",
-"lat": 46.475,
-"lon": 7.286,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "gstaad",
-"source": "prix.json"
-},
-{
-"id": "meiringen-hasliberg",
-"nom": "Meiringen – Hasliberg",
-"nom_affiche": "Meiringen – Hasliberg",
-"canton": "BE",
-"lat": 46.743,
-"lon": 8.2,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "meiringen-hasliberg",
-"source": "prix.json"
-},
-{
-"id": "kandersteg",
-"nom": "Kandersteg",
-"nom_affiche": "Kandersteg",
-"canton": "BE",
-"lat": 46.495,
-"lon": 7.675,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "kandersteg",
-"source": "prix.json"
-},
-{
-"id": "engelberg",
-"nom": "Engelberg – Titlis",
-"nom_affiche": "Engelberg – Titlis",
-"canton": "OW",
-"lat": 46.82,
-"lon": 8.405,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "engelberg",
-"source": "prix.json"
-},
-{
-"id": "andermatt",
-"nom": "Andermatt – Sedrun",
-"nom_affiche": "Andermatt – Sedrun",
-"canton": "UR",
-"lat": 46.636,
-"lon": 8.594,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "andermatt",
-"source": "prix.json"
-},
-{
-"id": "melchsee-frutt",
-"nom": "Melchsee-Frutt",
-"nom_affiche": "Melchsee-Frutt",
-"canton": "OW",
-"lat": 46.775,
-"lon": 8.27,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "melchsee-frutt",
-"source": "prix.json"
-},
-{
-"id": "sorenberg",
-"nom": "Sörenberg",
-"nom_affiche": "Sörenberg",
-"canton": "LU",
-"lat": 46.822,
-"lon": 8.036,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "sorenberg",
-"source": "prix.json"
-},
-{
-"id": "stoos",
-"nom": "Stoos",
-"nom_affiche": "Stoos",
-"canton": "SZ",
-"lat": 46.977,
-"lon": 8.663,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "stoos",
-"source": "prix.json"
-},
-{
-"id": "laax",
-"nom": "Laax – Flims",
-"nom_affiche": "Laax – Flims",
-"canton": "GR",
-"lat": 46.809,
-"lon": 9.258,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "laax",
-"source": "prix.json"
-},
-{
-"id": "davos-klosters",
-"nom": "Davos – Klosters",
-"nom_affiche": "Davos – Klosters",
-"canton": "GR",
-"lat": 46.802,
-"lon": 9.836,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "davos-klosters",
-"source": "prix.json"
-},
-{
-"id": "arosa-lenzerheide",
-"nom": "Arosa – Lenzerheide",
-"nom_affiche": "Arosa – Lenzerheide",
-"canton": "GR",
-"lat": 46.779,
-"lon": 9.55,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "arosa-lenzerheide",
-"source": "prix.json"
-},
-{
-"id": "st-moritz",
-"nom": "St-Moritz (Corviglia)",
-"nom_affiche": "St-Moritz (Corviglia)",
-"canton": "GR",
-"lat": 46.498,
-"lon": 9.838,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "st-moritz",
-"source": "prix.json"
-},
-{
-"id": "disentis",
-"nom": "Disentis 3000",
-"nom_affiche": "Disentis 3000",
-"canton": "GR",
-"lat": 46.703,
-"lon": 8.851,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "disentis",
-"source": "prix.json"
-},
-{
-"id": "obersaxen",
-"nom": "Obersaxen – Val Lumnezia",
-"nom_affiche": "Obersaxen – Val Lumnezia",
-"canton": "GR",
-"lat": 46.75,
-"lon": 9.1,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "obersaxen",
-"source": "prix.json"
-},
-{
-"id": "scuol",
-"nom": "Scuol – Motta Naluns",
-"nom_affiche": "Scuol – Motta Naluns",
-"canton": "GR",
-"lat": 46.797,
-"lon": 10.299,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "scuol",
-"source": "prix.json"
-},
-{
-"id": "savognin",
-"nom": "Savognin",
-"nom_affiche": "Savognin",
-"canton": "GR",
-"lat": 46.596,
-"lon": 9.598,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "savognin",
-"source": "prix.json"
-},
-{
-"id": "flumserberg",
-"nom": "Flumserberg",
-"nom_affiche": "Flumserberg",
-"canton": "SG",
-"lat": 47.093,
-"lon": 9.284,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "flumserberg",
 "source": "prix.json"
 }
 ]
