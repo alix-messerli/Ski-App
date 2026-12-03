@@ -18,6 +18,8 @@
     <h1 id="titre">Où skier ce week-end ?</h1>
     <form class="filters" id="filtres" onsubmit="return false">
       <div class="field">Jour<div class="chips" id="jours" role="group" aria-label="Jour"></div></div>
+      <label class="field">Région
+        <select id="region"><option value="">Toute la Suisse</option></select></label>
       <label class="field">Départ
         <select id="depart"></select></label>
       <div class="field">Niveau du groupe
@@ -29,7 +31,7 @@
       <label class="field">Personnes<input id="personnes" type="number" min="1" max="9" inputmode="numeric"></label>
       <label class="field">Budget max / pers. (CHF)<input id="budget" type="number" min="0" step="5" placeholder="aucun" style="width:130px"></label>
       <label class="field">Trier par
-        <select id="tri"><option value="score">Score</option><option value="prix">Prix par personne</option><option value="trajet">Trajet</option></select></label>
+        <select id="tri"><option value="score">Meilleur score global</option><option value="meteo">Meilleure météo</option><option value="neige">Plus de neige</option><option value="prix">Moins cher</option><option value="trajet">Trajet le plus court</option></select></label>
     </form>
   </div>
 </section>
@@ -84,6 +86,8 @@ document.getElementById("footer").innerHTML = A.footer(meteo);
 const $ = (id) => document.getElementById(id);
 $("jours").innerHTML = dates.slice(0, 7).map((d) => `<button type="button" class="chip" data-jour="${d}">${A.esc(A.nomJour(d, false))}</button>`).join("");
 $("depart").innerHTML = Object.keys(A.DEPARTS).map((v) => `<option>${v}</option>`).join("") + `<option>Ma position</option>`;
+$("region").innerHTML += A.REGIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+$("region").value = p.region || ""; $("tri").value = ["score", "meteo", "neige", "prix", "trajet"].includes(p.tri) ? p.tri : "score";
 $("depart").value = p.depart; $("personnes").value = p.personnes; $("budget").value = p.budget;
 
 function syncChips() {
@@ -99,12 +103,15 @@ $("depart").addEventListener("change", (e) => {
   p.depart = e.target.value;
   if (p.depart === "Ma position" && navigator.geolocation) {
     navigator.geolocation.getCurrentPosition((pos) => { p.pos = `${pos.coords.latitude.toFixed(3)},${pos.coords.longitude.toFixed(3)}`; update(); },
-      () => { p.depart = "Yverdon-les-Bains"; $("depart").value = p.depart; update(); });
+      () => { p.depart = "Yverdon-les-Bains"; $("region").innerHTML += A.REGIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+$("region").value = p.region || ""; $("tri").value = ["score", "meteo", "neige", "prix", "trajet"].includes(p.tri) ? p.tri : "score";
+$("depart").value = p.depart; update(); });
   } else update();
 });
 $("personnes").addEventListener("change", (e) => { p.personnes = Math.min(9, Math.max(1, +e.target.value || 1)); e.target.value = p.personnes; update(); });
 $("budget").addEventListener("change", (e) => { p.budget = e.target.value; update(); });
-$("tri").addEventListener("change", update);
+$("tri").addEventListener("change", (e) => { p.tri = e.target.value; update(); });
+$("region").addEventListener("change", (e) => { p.region = e.target.value; montrer = 15; update(); });
 $("plus").addEventListener("click", () => { montrer += 15; update(); });
 
 // Carte
@@ -142,21 +149,26 @@ function carte(r, i) {
 function update() {
   A.savePrefs(p); syncChips();
   const q = new URLSearchParams({ jour: p.jour, depart: p.depart, niveau: p.niveau, personnes: p.personnes });
+  if (p.region) q.set("region", p.region);
+  if (p.tri && p.tri !== "score") q.set("tri", p.tri);
   history.replaceState(null, "", "?" + q);
   $("titre").textContent = `Où skier ${A.nomJour(p.jour)} ?`;
   $("maj").textContent = meteo?.mise_a_jour ? `Météo mise à jour le ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" })}` : "Météo pas encore disponible : classement par prix et trajet";
 
-  let res = stations.map((s) => A.analyse(s, meteo, p, p.jour));
+  let res = stations.filter((s) => !p.region || A.region(s) === p.region).map((s) => A.analyse(s, meteo, p, p.jour));
   const tri = $("tri").value;
   res.sort((a, b) => {
     if (tri === "prix") return (a.parPers ?? 1e9) - (b.parPers ?? 1e9);
     if (tri === "trajet") return a.minutes - b.minutes;
+    if (tri === "meteo") return A.noteMeteo(b) - A.noteMeteo(a) || (b.score ?? -1) - (a.score ?? -1);
+    if (tri === "neige") return (b.neige ?? -1) - (a.neige ?? -1) || (b.score ?? -1) - (a.score ?? -1);
     if (a.score == null && b.score == null) return (a.parPers ?? 1e9) - (b.parPers ?? 1e9);
     return (b.score ?? -1) - (a.score ?? -1);
   });
   res.sort((a, b) => (a.horsBudget === b.horsBudget ? 0 : a.horsBudget ? 1 : -1));
 
-  $("nb").textContent = `${res.length} stations suisses`;
+  const nomRegion = (A.REGIONS.find(([v]) => v === p.region) || [null, "Suisse"])[1];
+  $("nb").textContent = `${res.length} stations · ${nomRegion}`;
   $("liste").innerHTML = res.slice(0, montrer).map(carte).join("") || '<p class="empty">Aucune station.</p>';
   $("liste").style.display = "flex"; $("liste").style.flexDirection = "column"; $("liste").style.gap = "14px";
   $("plus").hidden = montrer >= res.length;

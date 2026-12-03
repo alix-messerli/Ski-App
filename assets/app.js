@@ -188,3 +188,39 @@ export function footer(meteo) {
   Stations et pistes : OpenSkiMap, © contributeurs OpenStreetMap (ODbL). Prix : tarifs officiels relevés à la main, voir <a href="sources.html">Sources</a>.
   Les durées de trajet sont des estimations.</footer>`;
 }
+
+// ---------- Régions ----------
+export const REGIONS = [
+  ["valais-romand", "Valais romand (Bas-Valais, Valais central)"],
+  ["haut-valais", "Haut-Valais"],
+  ["alpes-vaudoises", "Alpes vaudoises"],
+  ["alpes-fribourgeoises", "Alpes fribourgeoises"],
+  ["alpes-bernoises", "Alpes bernoises"],
+  ["jura", "Jura (VD, NE, JU, BE)"],
+  ["suisse-centrale", "Suisse centrale"],
+  ["grisons", "Grisons"],
+  ["suisse-orientale", "Suisse orientale"],
+  ["tessin", "Tessin"],
+];
+
+export function region(s) {
+  const c = s.canton;
+  if (["st-luc-chandolin", "grimentz-zinal", "vercorin", "nax", "evolene", "arolla", "anzere", "crans-montana"].includes(s.prix_id)) return "valais-romand";
+  if (c === "VS") return s.lon < 7.61 ? "valais-romand" : "haut-valais";
+  if (c === "VD") return s.lon < 6.75 || s.lat > 46.62 ? "jura" : "alpes-vaudoises";
+  if (c === "FR") return "alpes-fribourgeoises";
+  if (c === "BE") return s.lat > 47.05 ? "jura" : "alpes-bernoises";
+  if (c === "NE" || c === "JU" || c === "SO") return "jura";
+  if (["LU", "OW", "NW", "UR", "SZ", "ZG"].includes(c)) return "suisse-centrale";
+  if (c === "GR") return "grisons";
+  if (["SG", "AR", "AI", "GL", "TG", "ZH", "SH"].includes(c)) return "suisse-orientale";
+  if (c === "TI") return "tessin";
+  return "autre";
+}
+
+// Note météo seule (pour le tri « meilleure météo ») : ciel puis accord des sources.
+export function noteMeteo(r) {
+  if (!r.ref) return -1;
+  const w = { Soleil: 10, Nuageux: 7, Neige: 6, Brouillard: 4, Pluie: 2, Orage: 1 }[r.ref] ?? 5;
+  return w + (r.dispo ? r.accord / r.dispo : 0);
+}

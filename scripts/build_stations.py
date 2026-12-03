@@ -125,7 +125,7 @@ def main():
             elev = (p.get("statistics") or {})
             lo, hi = elev.get("minElevation"), elev.get("maxElevation")
             stations.append({
-                "id": p.get("id"), "nom": p["name"], "canton": (region or "CH-").split("-")[-1],
+                "id": p.get("id"), "nom": p["name"].split(",")[0].strip(), "canton": (region or "CH-").split("-")[-1],
                 "lat": round(c[0], 4), "lon": round(c[1], 4),
                 "alt_min": round(lo) if lo else None, "alt_max": round(hi) if hi else None,
                 "pistes": stats, "prix_id": None, "source": "OpenSkiMap",
