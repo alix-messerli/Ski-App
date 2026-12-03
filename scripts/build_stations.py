@@ -56,6 +56,23 @@ def download():
     return None
 
 
+def pays(p):
+    """Code pays ISO, quel que soit le format d'OpenSkiMap (location ou places)."""
+    loc = p.get("location")
+    if isinstance(loc, dict) and loc.get("iso3166_1Alpha2"):
+        return loc["iso3166_1Alpha2"], loc.get("iso3166_2")
+    for pl in p.get("places") or []:
+        if isinstance(pl, dict):
+            code = pl.get("iso3166_1Alpha2") or pl.get("countryCode") or (pl.get("localized", {}).get("en", {}) or {}).get("countryCode")
+            if code:
+                return code, pl.get("iso3166_2")
+    return None, None
+
+
+def dans_suisse_bbox(lat, lon):
+    return 45.80 <= lat <= 47.82 and 5.95 <= lon <= 10.50
+
+
 def piste_stats(props):
     try:
         diff = props["statistics"]["runs"]["byActivity"]["downhill"]["byDifficulty"]
@@ -77,17 +94,30 @@ def main():
     stations = []
 
     if data:
-        for f in data.get("features", []):
+        feats = data.get("features", [])
+        print(len(feats), "domaines dans le fichier OpenSkiMap")
+        exemple = False
+        for f in feats:
             p = f.get("properties") or {}
-            loc = p.get("location") or {}
-            if loc.get("iso3166_1Alpha2") != "CH":
+            c = centroid(f.get("geometry") or {})
+            if not c:
                 continue
-            if "downhill" not in (p.get("activities") or []):
+            code, region = pays(p)
+            if code is None:
+                if not dans_suisse_bbox(*c):
+                    continue
+            elif code != "CH":
+                continue
+            if not exemple and dans_suisse_bbox(*c):
+                exemple = True
+                apercu = {k: (v if k != "statistics" else {kk: vv for kk, vv in (v or {}).items() if kk != "lifts"}) for k, v in p.items() if k not in ("sources", "websites", "wikidata_id")}
+                print("Exemple de propriétés :", json.dumps(apercu, ensure_ascii=False)[:1500])
+            acts = p.get("activities") or []
+            if acts and "downhill" not in acts:
                 continue
             if p.get("status") not in (None, "operating"):
                 continue
-            c = centroid(f.get("geometry") or {})
-            if not c or not p.get("name"):
+            if not p.get("name"):
                 continue
             stats = piste_stats(p)
             if not stats or stats["total_km"] < MIN_KM:
@@ -95,7 +125,7 @@ def main():
             elev = (p.get("statistics") or {})
             lo, hi = elev.get("minElevation"), elev.get("maxElevation")
             stations.append({
-                "id": p.get("id"), "nom": p["name"], "canton": (loc.get("iso3166_2") or "CH-").split("-")[-1],
+                "id": p.get("id"), "nom": p["name"], "canton": (region or "CH-").split("-")[-1],
                 "lat": round(c[0], 4), "lon": round(c[1], 4),
                 "alt_min": round(lo) if lo else None, "alt_max": round(hi) if hi else None,
                 "pistes": stats, "prix_id": None, "source": "OpenSkiMap",
