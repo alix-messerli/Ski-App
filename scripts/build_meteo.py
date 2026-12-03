@@ -74,15 +74,19 @@ def main():
                     h = b["hourly"]
                     times = h.get("time") or []
                     idx = next((j for j, t in enumerate(times) if t == f"{date}T12:00"), None)
+                    # Plus haute valeur des deux modèles : le modèle à très court terme
+                    # renvoie parfois 0 cm à tort sur les premières heures.
+                    vals = []
                     for m in ("meteoswiss_icon_seamless", "ecmwf_ifs025"):
                         arr = h.get(f"snow_depth_{m}")
                         if idx is not None and arr and arr[idx] is not None:
-                            depth = round(arr[idx] * 100)
-                            break
+                            vals.append(arr[idx])
+                    if vals:
+                        depth = round(max(vals) * 100)
                 jours.append({"date": date, "modeles": modeles, "neige_sol_cm": depth})
             out[s["id"]] = {"altitude": int(e), "jours": jours}
         print(f"{min(i + BATCH, len(stations))}/{len(stations)} stations")
-        time.sleep(2)
+        time.sleep(12)  # rester bien sous la limite par minute d’Open-Meteo
 
     if not out:
         print("Aucune donnée météo, fichier inchangé.")
