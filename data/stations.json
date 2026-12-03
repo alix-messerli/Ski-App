@@ -507,7 +507,7 @@
 },
 {
 "id": "2826e74d5f33a0bd943b7353dcda7e1419c36ace",
-"nom": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast",
+"nom": "Brigels-Waltensburg-Andiast",
 "canton": "GR",
 "lat": 46.7902,
 "lon": 9.0768,
@@ -521,7 +521,7 @@
 },
 "prix_id": null,
 "source": "OpenSkiMap",
-"nom_affiche": "Brigels-Waltensburg-Andiast, Brigels-Waltenburg-Andiast, Breil-Vuorz-Andiast"
+"nom_affiche": "Brigels-Waltensburg-Andiast"
 },
 {
 "id": "29034ce295ebfee69385df760fb334123e724fe0",
@@ -3315,7 +3315,7 @@
 },
 {
 "id": "fc76f378a2f19efc5228c60d97c895dde82ac2c5",
-"nom": "Zermatt - Breuil-Cervinia, Breuil-Cervinia Ski Paradise",
+"nom": "Zermatt - Breuil-Cervinia",
 "canton": "VS",
 "lat": 45.9598,
 "lon": 7.7023,
