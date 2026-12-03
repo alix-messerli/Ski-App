@@ -21,7 +21,7 @@ const p = A.loadPrefs();
 const dates = A.jours(meteo);
 if (!dates.includes(p.jour)) p.jour = A.jourParDefaut(dates);
 const id = new URLSearchParams(location.search).get("id");
-const s = stations.find((x) => x.id === id) || stations[0];
+const s = stations.find((x) => x.id === id || x.prix_id === id) || stations.find((x) => x.prix_id === "villars-gryon-diablerets") || stations[0];
 document.getElementById("header").innerHTML = A.header("");
 document.getElementById("footer").innerHTML = A.footer(meteo);
 
