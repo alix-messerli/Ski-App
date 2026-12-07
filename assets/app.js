@@ -12,7 +12,29 @@ export const VEHICULES = {
   suv: { label: "Grosse voiture / SUV", court: "SUV", conso: 9, unite: "l/100 km", prix: 1.85, energie: "Essence" },
   petite: { label: "Petite voiture", court: "Petite voiture", conso: 5.5, unite: "l/100 km", prix: 1.85, energie: "Essence" },
   electrique: { label: "Voiture électrique", court: "Électrique", conso: 20, unite: "kWh/100 km", prix: 0.45, energie: "Électricité" },
+  train: { label: "Train / transports publics", court: "Train", conso: 0, unite: "", prix: 0, energie: "Billet de train", train: true },
 };
+
+// ---------- Transports publics (transport.opendata.ch) ----------
+const TP = "https://transport.opendata.ch/v1";
+export async function arretProche(lat, lon) {
+  const r = await fetch(`${TP}/locations?x=${lat}&y=${lon}&type=station`).then((x) => x.json());
+  const st = (r.stations || []).filter((s) => s.id && s.name);
+  return st[0] || null;
+}
+export async function connexions(depart, arrivee, date, heure = "07:00") {
+  const q = new URLSearchParams({ from: depart, to: arrivee, date, time: heure, limit: "4" });
+  const r = await fetch(`${TP}/connections?${q}`).then((x) => x.json());
+  return r.connections || [];
+}
+export function dureeTP(d) { // "00d01:45:00" -> minutes
+  const m = /(\d+)d(\d+):(\d+)/.exec(d || "");
+  return m ? (+m[1]) * 1440 + (+m[2]) * 60 + (+m[3]) : null;
+}
+export function lienHoraire(depart, arrivee, date) {
+  const q = new URLSearchParams({ from: depart, to: arrivee, date: date.split("-").reverse().join("."), time: "07:00" });
+  return `https://search.ch/fahrplan/?${q}`;
+}
 
 export const DEPARTS = {
   "Genève": [46.2044, 6.1432], "Lausanne": [46.5197, 6.6323], "Yverdon-les-Bains": [46.7785, 6.6412],
@@ -112,11 +134,12 @@ export function analyse(s, meteo, p, date) {
   const dep = departCoords(p);
   const vol = distKm(dep, [s.lat, s.lon]);
   const route = vol * 1.35;
-  const minutes = Math.round((route / 65) * 60 + 10);
+  const enTrain = p.vehicule === "train";
+  const minutes = enTrain ? Math.round((route / 50) * 60 + 25) : Math.round((route / 65) * 60 + 10);
   const v = VEHICULES[p.vehicule] || VEHICULES.petite;
-  const essence = (route * 2 / 100) * v.conso * v.prix;
+  const essence = v.train ? null : (route * 2 / 100) * v.conso * v.prix;
   const prix = s.prix?.prix ?? null;
-  const parPers = prix != null ? prix + essence / p.personnes : null;
+  const parPers = prix != null ? prix + (enTrain ? 0 : essence / p.personnes) : null;
 
   // Météo du jour choisi
   const jm = meteo?.stations?.[s.id]?.jours?.find((j) => j.date === date) || null;
@@ -198,10 +221,11 @@ export function choixVehiculeHtml(actuel) {
     suv: '<path d="M3 15v-3l2-4h11l3 4h2v3z"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
     petite: '<path d="M4 15v-2l2-3h8l3 3h2v2z"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/>',
     electrique: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+    train: '<rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 10h12M9 20l-2 2M15 20l2 2M9 16.5h.01M15 16.5h.01"/>',
   };
   return Object.entries(VEHICULES).map(([k, v]) => `<button type="button" class="veh" data-vehicule="${k}" aria-pressed="${k === actuel}">
       <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${ic[k]}</svg>
-      <strong>${v.label}</strong><span class="tiny muted">${String(v.conso).replace(".", ",")} ${v.unite}${k === "electrique" ? " · bornes de recharge affichées" : ""}</span></button>`).join("");
+      <strong>${v.label}</strong><span class="tiny muted">${v.train ? "Horaires CFF en direct sur chaque fiche" : String(v.conso).replace(".", ",") + " " + v.unite}${k === "electrique" ? " · bornes de recharge affichées" : ""}</span></button>`).join("");
 }
 
 export function footer(meteo) {
@@ -246,3 +270,5 @@ export function noteMeteo(r) {
   const w = { Soleil: 10, Nuageux: 7, Neige: 6, Brouillard: 4, Pluie: 2, Orage: 1 }[r.ref] ?? 5;
   return w + (r.dispo ? r.accord / r.dispo : 0);
 }
+
+export const norm = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();

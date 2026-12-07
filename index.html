@@ -15,7 +15,7 @@
 <dialog class="veh-dialog" id="vehDialog" aria-labelledby="vehTitre">
   <div class="veh-in">
     <h2 id="vehTitre">Comment viens-tu en station ?</h2>
-    <p class="muted" style="margin:0">On calcule le coût du trajet selon ta voiture. En électrique, on affiche aussi les bornes de recharge près de chaque station.</p>
+    <p class="muted" style="margin:0">On calcule le trajet selon ton moyen de transport. En électrique, on affiche les bornes de recharge ; en train, les vrais horaires CFF.</p>
     <div class="veh-grid" id="vehChoix"></div>
     <p class="tiny muted" style="margin:0">Tu pourras changer à tout moment dans les filtres.</p>
   </div>
@@ -24,6 +24,12 @@
 <section class="hero">
   <div class="wrap">
     <h1 id="titre">Où skier ce week-end ?</h1>
+    <form class="search" id="rechercheForm" role="search">
+      <label for="recherche" class="sr">Rechercher une station</label>
+      <input id="recherche" type="search" list="nomsStations" placeholder="Rechercher une station (ex. Verbier, Leysin…)" autocomplete="off">
+      <datalist id="nomsStations"></datalist>
+      <button type="submit" class="btn btn-buy">Rechercher</button>
+    </form>
     <form class="filters" id="filtres" onsubmit="return false">
       <div class="field">Jour<div class="chips" id="jours" role="group" aria-label="Jour"></div></div>
       <label class="field">Région
@@ -105,6 +111,26 @@ function choisirVehicule(k) {
   document.body.classList.toggle("ev", k === "electrique");
 }
 $("vehChoix").innerHTML = A.choixVehiculeHtml(p.vehicule);
+let recherche = "";
+$("nomsStations").innerHTML = [...new Set(stations.map((s) => s.nom_affiche))].sort((a, b) => a.localeCompare(b, "fr")).map((n) => `<option value="${A.esc(n)}">`).join("");
+$("recherche").addEventListener("input", (e) => {
+  recherche = A.norm(e.target.value); montrer = 15;
+  // Choix dans la liste de suggestions : ouvrir directement la fiche
+  if (!e.inputType || e.inputType === "insertReplacementText") {
+    const exact = stations.find((s) => A.norm(s.nom_affiche) === recherche);
+    if (exact) { location.href = lienStation(A.analyse(exact, meteo, p, p.jour)); return; }
+  }
+  update();
+});
+$("rechercheForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = A.norm($("recherche").value); if (!q) return;
+  const exact = stations.find((s) => A.norm(s.nom_affiche) === q || A.norm(s.nom) === q);
+  const trouves = stations.filter((s) => A.norm(s.nom_affiche).includes(q) || A.norm(s.nom).includes(q));
+  const cible = exact || (trouves.length === 1 ? trouves[0] : null);
+  if (cible) location.href = lienStation(A.analyse(cible, meteo, p, p.jour));
+  else document.getElementById("liste").scrollIntoView({ behavior: "smooth" });
+});
 if (p.vehicule) choisirVehicule(p.vehicule);
 else { choisirVehicule("petite"); p.vehicule = ""; if ($("vehDialog").showModal) $("vehDialog").showModal(); }
 $("vehicule").addEventListener("change", (e) => { choisirVehicule(e.target.value); update(); });
@@ -159,13 +185,13 @@ function carte(r, i) {
   return `<a class="st" href="${lienStation(r)}">
     <span class="rank">${i + 1}</span>
     <span class="st-body">
-      <span><span class="st-name">${A.esc(r.s.nom_affiche)}</span> <span class="small muted">${A.esc(r.s.canton)} · ${Math.round(r.route)} km · env. ${A.dureeTxt(r.minutes)}</span></span>
+      <span><span class="st-name">${A.esc(r.s.nom_affiche)}</span> <span class="small muted">${A.esc(r.s.canton)} · ${Math.round(r.route)} km · ${p.vehicule === "train" ? "train : horaire sur la fiche" : "env. " + A.dureeTxt(r.minutes)}</span></span>
       <span class="facts">${meteoTxt}<span><span class="k">Neige </span><strong>${r.neige != null ? r.neige + " cm" : "—"}</strong></span><span><span class="k">Pistes </span><strong>${r.s.pistes ? Math.round(r.s.pistes.total_km) + " km" : "—"}</strong></span></span>
       <span class="facts"><span class="badge ${f}">${r.niveau.label}</span>${r.horsBudget ? '<span class="badge warn">Au-dessus du budget</span>' : ""}<span><span class="k">Forfait </span><strong>${A.prixTxt(r.s.prix)}</strong></span>${p.vehicule === "electrique" ? `<span class="badge ${r.recharge.ok ? "" : r.recharge.ok === false ? "warn" : "grey"}">${r.recharge.label}</span>` : ""}</span>
     </span>
     <span class="st-right">
       <span class="score">${r.score != null ? A.fmt1(r.score) : "–"}</span><span class="tiny muted">score sur 10</span>
-      <span class="small" style="margin-top:6px">${r.parPers != null ? "≈ <strong>" + A.chf(r.parPers) + "</strong> / pers." : '<span class="muted">coût inconnu</span>'}</span>
+      <span class="small" style="margin-top:6px">${r.parPers != null ? "≈ <strong>" + A.chf(r.parPers) + "</strong> / pers." + (p.vehicule === "train" ? '<br><span class="tiny muted">+ billet de train</span>' : "") : '<span class="muted">coût inconnu</span>'}</span>
     </span></a>`;
 }
 
@@ -181,7 +207,8 @@ function update() {
   $("maj").textContent = meteo?.mise_a_jour ? `Météo mise à jour le ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" })}` : "Météo pas encore disponible : classement par prix et trajet";
 
   const ev = p.vehicule === "electrique";
-  let res = stations.filter((s) => !p.region || A.region(s) === p.region).map((s) => A.analyse(s, meteo, p, p.jour));
+  let res = stations.filter((s) => (!p.region || A.region(s) === p.region) && (!recherche || A.norm(s.nom_affiche).includes(recherche) || A.norm(s.nom).includes(recherche)))
+    .map((s) => A.analyse(s, meteo, p, p.jour));
   if (ev && p.bornes) res = res.filter((r) => r.recharge.ok);
   const tri = $("tri").value;
   res.sort((a, b) => {
@@ -195,8 +222,8 @@ function update() {
   res.sort((a, b) => (a.horsBudget === b.horsBudget ? 0 : a.horsBudget ? 1 : -1));
 
   const nomRegion = (A.REGIONS.find(([v]) => v === p.region) || [null, "Suisse"])[1];
-  $("nb").textContent = `${res.length} stations · ${nomRegion}`;
-  $("liste").innerHTML = res.slice(0, montrer).map(carte).join("") || '<p class="empty">Aucune station.</p>';
+  $("nb").textContent = recherche ? `${res.length} résultat${res.length > 1 ? "s" : ""} pour « ${$("recherche").value} »` : `${res.length} stations · ${nomRegion}`;
+  $("liste").innerHTML = res.slice(0, montrer).map(carte).join("") || `<p class="empty">Aucune station trouvée${recherche ? " pour cette recherche" : ""}.</p>`;
   $("liste").style.display = "flex"; $("liste").style.flexDirection = "column"; $("liste").style.gap = "14px";
   $("plus").hidden = montrer >= res.length;
 
