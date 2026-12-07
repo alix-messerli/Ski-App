@@ -3,6 +3,7 @@
 Source : Office fédéral de l'énergie (OFEN), « Stations de recharge pour voitures
 électriques » (je-recharge-mon-auto.ch), données ouvertes, mention de la source requise.
 """
+import gzip
 import json
 import math
 import pathlib
@@ -59,7 +60,10 @@ def main():
     print("Téléchargement", URL)
     req = urllib.request.Request(URL, headers={"User-Agent": "ski-app-school-project (GitHub Actions)"})
     with urllib.request.urlopen(req, timeout=300) as r:
-        data = json.load(r)
+        brut = r.read()
+    if brut[:2] == b"\x1f\x8b":  # fichier compressé (gzip)
+        brut = gzip.decompress(brut)
+    data = json.loads(brut.decode("utf-8-sig"))
 
     bornes = []
     for op in data.get("EVSEData") or []:
