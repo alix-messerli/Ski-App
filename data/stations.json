@@ -272,24 +272,6 @@
 "nom_affiche": "St-Luc – Chandolin"
 },
 {
-"id": "17756f8437ab9269dabffdd3f26a4fd045a4ae74",
-"nom": "Aletsch Arena",
-"canton": "VS",
-"lat": 46.4,
-"lon": 8.075,
-"alt_min": 1057,
-"alt_max": 2867,
-"pistes": {
-"total_km": 89.6,
-"facile_km": 41.9,
-"moyen_km": 39.9,
-"difficile_km": 4.0
-},
-"prix_id": "aletsch-arena",
-"source": "OpenSkiMap",
-"nom_affiche": "Aletsch Arena"
-},
-{
 "id": "17b19c745f7d69545421bdb985f0b981abfc70ae",
 "nom": "Grindelwald - Männlichen (Schlittelpiste)",
 "canton": "BE",
@@ -856,8 +838,8 @@
 "alt_min": 512,
 "alt_max": 2250,
 "pistes": {
-"total_km": 40.4,
-"facile_km": 16.6,
+"total_km": 40.7,
+"facile_km": 16.7,
 "moyen_km": 14.1,
 "difficile_km": 5.9
 },
@@ -1054,7 +1036,7 @@
 "alt_min": 1240,
 "alt_max": 2854,
 "pistes": {
-"total_km": 163.8,
+"total_km": 163.9,
 "facile_km": 94.9,
 "moyen_km": 50.3,
 "difficile_km": 14.2
@@ -2232,6 +2214,24 @@
 "prix_id": null,
 "source": "OpenSkiMap",
 "nom_affiche": "Tanzboden"
+},
+{
+"id": "b2c9e0c9676494facd9255bdbf9ed4679bbff01e",
+"nom": "Aletsch Arena",
+"canton": "VS",
+"lat": 46.3999,
+"lon": 8.0746,
+"alt_min": 1057,
+"alt_max": 2867,
+"pistes": {
+"total_km": 89.6,
+"facile_km": 41.9,
+"moyen_km": 39.9,
+"difficile_km": 4.0
+},
+"prix_id": "aletsch-arena",
+"source": "OpenSkiMap",
+"nom_affiche": "Aletsch Arena"
 },
 {
 "id": "b46b8286189d83f14e1d35e75381a2f4ac231f9b",
