@@ -29,7 +29,16 @@ function render() {
   const r = A.analyse(s, meteo, p, p.jour);
   document.title = `Ski App – ${s.nom_affiche}`;
   const billet = A.lienBillets(s);
-  const fiabBadge = r.fiab ? `<span class="badge ${r.fiab === "élevée" ? "" : "warn"}">Fiabilité ${r.fiab} · ${r.accord} sources sur ${r.dispo}</span>` : "";
+  const fiabBadge = r.fiab ? `<span class="badge ${r.fiab === "élevée" ? "" : "warn"}">${r.fiab === "élevée" ? "Fiabilité élevée · les 2 sources d'accord" : r.fiab === "faible" ? "Fiabilité faible · les 2 sources divergent" : "Une seule source disponible"}</span>` : "";
+  const ev = p.vehicule === "electrique";
+  const rc = s.recharge;
+  const rechargeHtml = !rc ? '<p class="muted">Données des bornes indisponibles pour le moment.</p>'
+    : !rc.points ? `<p><strong>Aucune borne de recharge publique</strong> recensée à moins de 6 km.</p>`
+    : `<div class="two"><div class="stat"><span class="tiny muted">Points de recharge à moins de 6 km</span><strong>${rc.points}</strong></div>
+       <div class="stat"><span class="tiny muted">Dont recharge rapide (50 kW et plus)</span><strong>${rc.rapide}</strong></div></div>
+       <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Lieu</th><th>Distance</th><th>Points</th><th>Puissance max</th></tr></thead><tbody>
+       ${rc.liste.map((l) => `<tr><td>${A.esc(l.nom)}<br><span class="tiny muted">${A.esc(l.ville)}${l.op ? " · " + A.esc(l.op) : ""}</span></td><td>${String(l.km).replace(".", ",")} km</td><td>${l.points}</td><td>${l.kw ? Math.round(l.kw) + " kW" : "—"}</td></tr>`).join("")}
+       </tbody></table></div>`;
   const alt = r.jm ? meteo.stations[s.id].altitude : null;
 
   const lignes = r.sources.map((x) => `<tr${x === r.ms ? ' style="font-weight:600"' : ""}>
@@ -77,7 +86,10 @@ function render() {
         ${r.jm ? `<div class="scroll"><table><thead><tr><th>Source</th><th>Ciel</th><th>Temp. min / max</th><th>Neige fraîche</th><th>Vent max</th></tr></thead><tbody>${lignes}</tbody></table></div>`
                : '<p class="muted">La météo de ce jour n\'est pas encore disponible.</p>'}
         <div class="days" role="group" aria-label="Choisir le jour">${joursHtml}</div>
-        <p class="tiny muted" style="margin:10px 0 0">Source : MétéoSuisse (ICON-CH) et autres modèles via Open-Meteo. Les sources qui ne sont pas d'accord avec MétéoSuisse sont en gris.</p>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px">
+          <a class="btn btn-line" href="${A.LANDI_URL}" target="_blank" rel="noopener">Voir aussi la météo LANDI <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+          <span class="tiny muted" style="flex:1 1 260px">Sources : MétéoSuisse (ICON-CH) et ECMWF via Open-Meteo. LANDI n'offre pas d'accès automatique à ses prévisions : le bouton ouvre leur page.</span>
+        </div>
       </section>
 
       <section class="card">
@@ -105,16 +117,24 @@ function render() {
         </div>
       </section>
 
+      <section class="card${ev ? "" : ""}" ${ev ? 'style="border:2px solid var(--blue)"' : ""}>
+        <h2>Recharge électrique</h2>
+        ${rechargeHtml}
+        <p class="tiny muted" style="margin:10px 0 0">Bornes publiques recensées par l'Office fédéral de l'énergie (<a href="https://www.je-recharge-mon-auto.ch" target="_blank" rel="noopener">je-recharge-mon-auto.ch</a>). Ce site indique aussi leur disponibilité en temps réel.</p>
+      </section>
+
       <section class="card dark">
         <h2>Budget de la journée</h2>
+        <label class="field" style="color:var(--muted-on-dark);margin-bottom:10px">Véhicule
+          <select id="veh">${Object.entries(A.VEHICULES).map(([k, v]) => `<option value="${k}"${k === (p.vehicule || "petite") ? " selected" : ""}>${v.label}</option>`).join("")}</select></label>
         <div class="lines">
           <span>Forfait journée</span><strong>${A.prixTxt(pr)}</strong>
-          <span>Essence aller-retour (${Math.round(r.route * 2)} km)</span><strong>${A.chf(r.essence)}</strong>
-          <span class="muted">Essence partagée entre</span>
+          <span>${r.vehicule.energie} aller-retour (${Math.round(r.route * 2)} km)</span><strong>${A.chf(r.essence)}</strong>
+          <span class="muted">${r.vehicule.energie} partagée entre</span>
           <span><button type="button" class="chip" data-pers="-1" aria-label="Une personne de moins" style="min-height:36px;padding:0 12px">−</button> <strong>${p.personnes}</strong> <button type="button" class="chip" data-pers="1" aria-label="Une personne de plus" style="min-height:36px;padding:0 12px">+</button></span>
         </div>
         <div class="total"><strong>Total par personne</strong><span class="num">${A.chf(r.parPers)}</span></div>
-        <p class="tiny muted" style="margin:8px 0 0">Parking et repas non compris.</p>
+        <p class="tiny muted" style="margin:8px 0 0">Estimation : ${String(r.vehicule.conso).replace(".", ",")} ${r.vehicule.unite} à CHF ${r.vehicule.prix.toFixed(2)} ${r.vehicule.energie === "Essence" ? "le litre" : "le kWh"}. Parking et repas non compris.</p>
       </section>
     </div>`;
 }
@@ -123,6 +143,9 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.jour) { p.jour = b.dataset.jour; render(); }
   if (b.dataset.pers) { p.personnes = Math.min(9, Math.max(1, p.personnes + +b.dataset.pers)); A.savePrefs(p); render(); }
+});
+document.addEventListener("change", (e) => {
+  if (e.target.id === "veh") { p.vehicule = e.target.value; A.savePrefs(p); render(); }
 });
 render();
 </script>

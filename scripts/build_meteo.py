@@ -1,7 +1,7 @@
 """Construit data/meteo.json : prévisions sur 7 jours pour chaque station.
 
 Source : API gratuite Open-Meteo (usage non commercial), qui redistribue le modèle
-de MétéoSuisse (ICON-CH, données ouvertes) et 4 autres modèles pour comparaison.
+de MétéoSuisse (ICON-CH, données ouvertes) et le modèle européen ECMWF pour comparaison.
 """
 import datetime as dt
 import json
@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODELS = ["meteoswiss_icon_seamless", "ecmwf_ifs025", "icon_seamless", "meteofrance_seamless", "gfs_seamless"]
+MODELS = ["meteoswiss_icon_seamless", "ecmwf_ifs025"]
 DAILY = ["weather_code", "temperature_2m_max", "temperature_2m_min", "snowfall_sum", "wind_speed_10m_max"]
 BATCH = 40
 
@@ -92,7 +92,7 @@ def main():
         print("Aucune donnée météo, fichier inchangé.")
         return 1
     res = {"mise_a_jour": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
-           "source": "MétéoSuisse (ICON-CH) et autres modèles via Open-Meteo",
+           "source": "MétéoSuisse (ICON-CH) et ECMWF via Open-Meteo",
            "modeles": MODELS, "stations": out}
     (ROOT / "data" / "meteo.json").write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("meteo.json écrit")

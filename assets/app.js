@@ -2,11 +2,17 @@
 
 export const MODELS = [
   ["meteoswiss_icon_seamless", "MétéoSuisse (ICON-CH)"],
-  ["ecmwf_ifs025", "ECMWF (européen)"],
-  ["icon_seamless", "DWD (allemand)"],
-  ["meteofrance_seamless", "Météo-France"],
-  ["gfs_seamless", "NOAA (américain)"],
+  ["ecmwf_ifs025", "ECMWF (centre européen)"],
 ];
+
+export const LANDI_URL = "https://www.landi.ch/fr/meteo";
+
+// Véhicules : consommation moyenne estimée
+export const VEHICULES = {
+  suv: { label: "Grosse voiture / SUV", court: "SUV", conso: 9, unite: "l/100 km", prix: 1.85, energie: "Essence" },
+  petite: { label: "Petite voiture", court: "Petite voiture", conso: 5.5, unite: "l/100 km", prix: 1.85, energie: "Essence" },
+  electrique: { label: "Voiture électrique", court: "Électrique", conso: 20, unite: "kWh/100 km", prix: 0.45, energie: "Électricité" },
+};
 
 export const DEPARTS = {
   "Genève": [46.2044, 6.1432], "Lausanne": [46.5197, 6.6323], "Yverdon-les-Bains": [46.7785, 6.6412],
@@ -16,11 +22,10 @@ export const DEPARTS = {
   "Lucerne": [47.0502, 8.3093], "Zurich": [47.3769, 8.5417], "Coire": [46.8508, 9.5320], "Lugano": [46.0037, 8.9511],
 };
 
-const CHF_PAR_KM = 0.13; // ~7 l/100 km × CHF 1.85
 const WSCORE = { Soleil: 10, Nuageux: 7, Neige: 6, Brouillard: 4, Pluie: 2, Orage: 1 };
 
 // ---------- Préférences (gardées dans l'URL et le navigateur) ----------
-const DEFAULTS = { jour: "", depart: "Yverdon-les-Bains", niveau: "moyen", personnes: 3, budget: "" };
+const DEFAULTS = { jour: "", depart: "Yverdon-les-Bains", niveau: "moyen", personnes: 3, budget: "", vehicule: "" };
 
 export function loadPrefs() {
   let saved = {};
@@ -29,10 +34,11 @@ export function loadPrefs() {
   const p = { ...DEFAULTS, ...saved, ...url };
   p.personnes = Math.min(9, Math.max(1, parseInt(p.personnes, 10) || 3));
   if (p.depart !== "Ma position" && !DEPARTS[p.depart]) p.depart = DEFAULTS.depart;
+  if (p.vehicule && !VEHICULES[p.vehicule]) p.vehicule = "";
   return p;
 }
 export function savePrefs(p) {
-  try { localStorage.setItem("skiapp-prefs", JSON.stringify({ depart: p.depart, niveau: p.niveau, personnes: p.personnes, budget: p.budget, pos: p.pos })); } catch (e) { /* stockage indisponible */ }
+  try { localStorage.setItem("skiapp-prefs", JSON.stringify({ depart: p.depart, niveau: p.niveau, personnes: p.personnes, budget: p.budget, pos: p.pos, vehicule: p.vehicule })); } catch (e) { /* stockage indisponible */ }
 }
 
 // ---------- Données ----------
@@ -48,11 +54,11 @@ async function getJSON(path) {
 }
 
 export async function loadData() {
-  const [stations, prix, meteo] = await Promise.all([
-    getJSON("data/stations.json"), getJSON("data/prix.json"), getJSON("data/meteo.json"),
+  const [stations, prix, meteo, recharge] = await Promise.all([
+    getJSON("data/stations.json"), getJSON("data/prix.json"), getJSON("data/meteo.json"), getJSON("data/recharge.json"),
   ]);
   const prixById = Object.fromEntries((prix?.stations || []).map((p) => [p.id, p]));
-  const list = (stations?.stations || []).map((s) => ({ ...s, prix: s.prix_id ? prixById[s.prix_id] : null }));
+  const list = (stations?.stations || []).map((s) => ({ ...s, prix: s.prix_id ? prixById[s.prix_id] : null, recharge: recharge?.stations?.[s.id] || null }));
   return { stations: list, meteo, prixReleve: prix?.releve, stationsSource: stations?.source };
 }
 
@@ -107,7 +113,8 @@ export function analyse(s, meteo, p, date) {
   const vol = distKm(dep, [s.lat, s.lon]);
   const route = vol * 1.35;
   const minutes = Math.round((route / 65) * 60 + 10);
-  const essence = route * 2 * CHF_PAR_KM;
+  const v = VEHICULES[p.vehicule] || VEHICULES.petite;
+  const essence = (route * 2 / 100) * v.conso * v.prix;
   const prix = s.prix?.prix ?? null;
   const parPers = prix != null ? prix + essence / p.personnes : null;
 
@@ -142,7 +149,7 @@ export function analyse(s, meteo, p, date) {
   let score = null;
   if (ref) {
     const w = WSCORE[ref] ?? 5;
-    const a = dispo ? (accord / dispo) * 10 : 5;
+    const a = dispo >= 2 ? (accord / dispo) * 10 : 5;
     const n = neige == null ? 5 : Math.min(neige / 100, 1) * 10;
     const tTrajet = Math.max(0, 10 - Math.max(0, minutes - 45) / 15);
     const tCout = parPers == null ? 5 : Math.max(0, 10 - Math.max(0, parPers - 40) / 8);
@@ -150,11 +157,15 @@ export function analyse(s, meteo, p, date) {
     if (niveau.ok === false) score -= 1;
     score = Math.max(0, Math.min(10, score));
   }
-  const fiab = !ref ? null : accord / dispo >= 0.8 ? "élevée" : accord / dispo >= 0.6 ? "moyenne" : "faible";
+  const fiab = !ref ? null : dispo < 2 ? "une seule source" : accord === dispo ? "élevée" : "faible";
   const budgetMax = parseFloat(p.budget);
   const horsBudget = !isNaN(budgetMax) && parPers != null && parPers > budgetMax;
 
-  return { s, route, minutes, essence, prix, parPers, sources, ms, ref, accord, dispo, fiab, neige, niveau, score, horsBudget, jm };
+  const rc = s.recharge;
+  const recharge = !rc ? { ok: null, label: "Bornes : données indisponibles" }
+    : rc.points ? { ok: true, label: `${rc.points} borne${rc.points > 1 ? "s" : ""} à ${String(rc.plus_proche_km).replace(".", ",")} km`, n: rc.points }
+    : { ok: false, label: "Aucune borne à moins de 6 km", n: 0 };
+  return { s, route, minutes, essence, vehicule: v, prix, parPers, sources, ms, ref, accord, dispo, fiab, neige, niveau, score, horsBudget, jm, recharge };
 }
 
 export function dureeTxt(min) {
@@ -182,10 +193,21 @@ export function header(actif) {
   </div></header>`;
 }
 
+export function choixVehiculeHtml(actuel) {
+  const ic = {
+    suv: '<path d="M3 15v-3l2-4h11l3 4h2v3z"/><circle cx="7" cy="16" r="2"/><circle cx="17" cy="16" r="2"/>',
+    petite: '<path d="M4 15v-2l2-3h8l3 3h2v2z"/><circle cx="7.5" cy="16" r="1.8"/><circle cx="16" cy="16" r="1.8"/>',
+    electrique: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+  };
+  return Object.entries(VEHICULES).map(([k, v]) => `<button type="button" class="veh" data-vehicule="${k}" aria-pressed="${k === actuel}">
+      <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">${ic[k]}</svg>
+      <strong>${v.label}</strong><span class="tiny muted">${String(v.conso).replace(".", ",")} ${v.unite}${k === "electrique" ? " · bornes de recharge affichées" : ""}</span></button>`).join("");
+}
+
 export function footer(meteo) {
   const maj = meteo?.mise_a_jour ? new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" }) : "pas encore disponible";
-  return `<footer class="wrap">Projet scolaire CPNV – TECH ES. Météo : Source MétéoSuisse et autres modèles via Open-Meteo (mise à jour ${maj}).
-  Stations et pistes : OpenSkiMap, © contributeurs OpenStreetMap (ODbL). Prix : tarifs officiels relevés à la main, voir <a href="sources.html">Sources</a>.
+  return `<footer class="wrap">Projet scolaire CPNV – TECH ES. Météo : Source MétéoSuisse et ECMWF via Open-Meteo (mise à jour ${maj}).
+  Stations et pistes : OpenSkiMap, © contributeurs OpenStreetMap (ODbL). Prix : tarifs officiels relevés à la main. Bornes de recharge : OFEN, je-recharge-mon-auto.ch. Voir <a href="sources.html">Sources</a>.
   Les durées de trajet sont des estimations.</footer>`;
 }
 

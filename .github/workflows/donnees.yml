@@ -25,10 +25,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Liste des stations (OpenSkiMap) – une fois par jour ou si les prix changent
+      - name: Stations (OpenSkiMap) et bornes de recharge (OFEN) – une fois par jour
         run: |
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%H)" -lt 6 ] || [ ! -s data/stations.json ]; then
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$(date -u +%H)" -lt 6 ] || [ ! -s data/stations.json ] || [ ! -s data/recharge.json ]; then
             python scripts/build_stations.py
+            python scripts/build_recharge.py || echo "Bornes de recharge : échec, ancien fichier gardé"
           fi
 
       - name: Météo (MétéoSuisse via Open-Meteo)

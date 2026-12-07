@@ -12,6 +12,14 @@
 </head>
 <body>
 <div id="header"></div>
+<dialog class="veh-dialog" id="vehDialog" aria-labelledby="vehTitre">
+  <div class="veh-in">
+    <h2 id="vehTitre">Comment viens-tu en station ?</h2>
+    <p class="muted" style="margin:0">On calcule le coût du trajet selon ta voiture. En électrique, on affiche aussi les bornes de recharge près de chaque station.</p>
+    <div class="veh-grid" id="vehChoix"></div>
+    <p class="tiny muted" style="margin:0">Tu pourras changer à tout moment dans les filtres.</p>
+  </div>
+</dialog>
 
 <section class="hero">
   <div class="wrap">
@@ -28,6 +36,9 @@
           <button type="button" class="chip" data-niveau="moyen">Moyen</button>
           <button type="button" class="chip" data-niveau="confirme">Confirmé</button>
         </div></div>
+      <label class="field">Véhicule
+        <select id="vehicule"></select></label>
+      <label class="field ev-only" style="flex-direction:row;align-items:center;gap:8px;min-height:44px;font-size:14px;color:var(--navy)"><input type="checkbox" id="avecBornes" style="width:20px;height:20px;min-height:0"> Seulement avec bornes de recharge</label>
       <label class="field">Personnes<input id="personnes" type="number" min="1" max="9" inputmode="numeric"></label>
       <label class="field">Budget max / pers. (CHF)<input id="budget" type="number" min="0" step="5" placeholder="aucun" style="width:130px"></label>
       <label class="field">Trier par
@@ -56,14 +67,14 @@
       <h3>Comment le score est calculé</h3>
       <div class="lines">
         <span>Météo prévue</span><strong>45 %</strong>
-        <span>Accord entre les 5 sources météo</span><strong>20 %</strong>
+        <span>Accord MétéoSuisse / ECMWF</span><strong>20 %</strong>
         <span>Neige au sol</span><strong>20 %</strong>
         <span>Trajet et coût de la journée</span><strong>15 %</strong>
       </div>
       <p class="small muted" style="margin:10px 0 0">−1 point si les pistes ne conviennent pas au niveau choisi.</p>
     </div>
     <div class="card dark small">
-      <strong>Sources</strong><br>Météo : MétéoSuisse et 4 autres modèles (Open-Meteo). Stations et pistes : OpenSkiMap. Prix : tarifs officiels relevés à la main. <a href="sources.html">En savoir plus</a>
+      <strong>Sources</strong><br>Météo : MétéoSuisse et ECMWF (Open-Meteo), lien vers LANDI. Stations et pistes : OpenSkiMap. Prix : tarifs officiels relevés à la main. Bornes : OFEN. <a href="sources.html">En savoir plus</a>
     </div>
   </aside>
 </div>
@@ -88,6 +99,17 @@ $("jours").innerHTML = dates.slice(0, 7).map((d) => `<button type="button" class
 $("depart").innerHTML = Object.keys(A.DEPARTS).map((v) => `<option>${v}</option>`).join("") + `<option>Ma position</option>`;
 $("region").innerHTML += A.REGIONS.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
 $("region").value = p.region || ""; $("tri").value = ["score", "meteo", "neige", "prix", "trajet"].includes(p.tri) ? p.tri : "score";
+$("vehicule").innerHTML = Object.entries(A.VEHICULES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("");
+function choisirVehicule(k) {
+  p.vehicule = k; $("vehicule").value = k;
+  document.body.classList.toggle("ev", k === "electrique");
+}
+$("vehChoix").innerHTML = A.choixVehiculeHtml(p.vehicule);
+if (p.vehicule) choisirVehicule(p.vehicule);
+else { choisirVehicule("petite"); p.vehicule = ""; if ($("vehDialog").showModal) $("vehDialog").showModal(); }
+$("vehicule").addEventListener("change", (e) => { choisirVehicule(e.target.value); update(); });
+$("avecBornes").checked = p.bornes === "1";
+$("avecBornes").addEventListener("change", (e) => { p.bornes = e.target.checked ? "1" : ""; update(); });
 $("depart").value = p.depart; $("personnes").value = p.personnes; $("budget").value = p.budget;
 
 function syncChips() {
@@ -98,6 +120,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.jour) { p.jour = b.dataset.jour; update(); }
   if (b.dataset.niveau) { p.niveau = b.dataset.niveau; update(); }
+  if (b.dataset.vehicule) { choisirVehicule(b.dataset.vehicule); $("vehDialog").close(); update(); }
 });
 $("depart").addEventListener("change", (e) => {
   p.depart = e.target.value;
@@ -125,7 +148,7 @@ if (window.L) {
 }
 
 function lienStation(r) {
-  const q = new URLSearchParams({ id: r.s.id, jour: p.jour, depart: p.depart, personnes: p.personnes });
+  const q = new URLSearchParams({ id: r.s.id, jour: p.jour, depart: p.depart, personnes: p.personnes, vehicule: p.vehicule || "petite" });
   if (p.pos) q.set("pos", p.pos);
   return `station.html?${q}`;
 }
@@ -138,7 +161,7 @@ function carte(r, i) {
     <span class="st-body">
       <span><span class="st-name">${A.esc(r.s.nom_affiche)}</span> <span class="small muted">${A.esc(r.s.canton)} · ${Math.round(r.route)} km · env. ${A.dureeTxt(r.minutes)}</span></span>
       <span class="facts">${meteoTxt}<span><span class="k">Neige </span><strong>${r.neige != null ? r.neige + " cm" : "—"}</strong></span><span><span class="k">Pistes </span><strong>${r.s.pistes ? Math.round(r.s.pistes.total_km) + " km" : "—"}</strong></span></span>
-      <span class="facts"><span class="badge ${f}">${r.niveau.label}</span>${r.horsBudget ? '<span class="badge warn">Au-dessus du budget</span>' : ""}<span><span class="k">Forfait </span><strong>${A.prixTxt(r.s.prix)}</strong></span></span>
+      <span class="facts"><span class="badge ${f}">${r.niveau.label}</span>${r.horsBudget ? '<span class="badge warn">Au-dessus du budget</span>' : ""}<span><span class="k">Forfait </span><strong>${A.prixTxt(r.s.prix)}</strong></span>${p.vehicule === "electrique" ? `<span class="badge ${r.recharge.ok ? "" : r.recharge.ok === false ? "warn" : "grey"}">${r.recharge.label}</span>` : ""}</span>
     </span>
     <span class="st-right">
       <span class="score">${r.score != null ? A.fmt1(r.score) : "–"}</span><span class="tiny muted">score sur 10</span>
@@ -150,12 +173,16 @@ function update() {
   A.savePrefs(p); syncChips();
   const q = new URLSearchParams({ jour: p.jour, depart: p.depart, niveau: p.niveau, personnes: p.personnes });
   if (p.region) q.set("region", p.region);
+  if (p.vehicule) q.set("vehicule", p.vehicule);
+  if (p.bornes) q.set("bornes", p.bornes);
   if (p.tri && p.tri !== "score") q.set("tri", p.tri);
   history.replaceState(null, "", "?" + q);
   $("titre").textContent = `Où skier ${A.nomJour(p.jour)} ?`;
   $("maj").textContent = meteo?.mise_a_jour ? `Météo mise à jour le ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" })}` : "Météo pas encore disponible : classement par prix et trajet";
 
+  const ev = p.vehicule === "electrique";
   let res = stations.filter((s) => !p.region || A.region(s) === p.region).map((s) => A.analyse(s, meteo, p, p.jour));
+  if (ev && p.bornes) res = res.filter((r) => r.recharge.ok);
   const tri = $("tri").value;
   res.sort((a, b) => {
     if (tri === "prix") return (a.parPers ?? 1e9) - (b.parPers ?? 1e9);

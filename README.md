@@ -19,7 +19,8 @@ Projet scolaire – CPNV, TECH ES 2e année (Projet Création d'entreprise, éta
 |---|---|---|
 | `data/prix.json` | Tarifs officiels relevés à la main (`scripts/make_prix.py`) | À la main |
 | `data/stations.json` | OpenSkiMap (© contributeurs OpenStreetMap, ODbL) | Automatique, 1 fois par jour |
-| `data/meteo.json` | MétéoSuisse (ICON-CH) + ECMWF, DWD, Météo-France, NOAA via Open-Meteo | Automatique, toutes les 6 h |
+| `data/meteo.json` | MétéoSuisse (ICON-CH) + ECMWF via Open-Meteo (lien vers la météo LANDI sur chaque fiche) | Automatique, toutes les 6 h |
+| `data/recharge.json` | Bornes de recharge publiques, Office fédéral de l'énergie (je-recharge-mon-auto.ch) | Automatique, 1 fois par jour |
 
 La mise à jour automatique est faite par la GitHub Action `.github/workflows/donnees.yml`. On peut aussi la lancer à la main : onglet **Actions** → « Mise à jour des données » → **Run workflow**.
 

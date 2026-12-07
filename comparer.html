@@ -52,7 +52,7 @@ function render() {
   const sa = stations.find((s) => s.id === $a.value), sb = stations.find((s) => s.id === $b.value);
   history.replaceState(null, "", `?a=${encodeURIComponent(sa.id)}&b=${encodeURIComponent(sb.id)}`);
   const ra = A.analyse(sa, meteo, p, p.jour), rb = A.analyse(sb, meteo, p, p.jour);
-  document.getElementById("contexte").textContent = `${A.nomJour(p.jour)} · départ ${p.depart} · ${p.personnes} personne(s)`;
+  document.getElementById("contexte").textContent = `${A.nomJour(p.jour)} · départ ${p.depart} · ${p.personnes} personne(s) · ${(A.VEHICULES[p.vehicule] || A.VEHICULES.petite).label}`;
 
   // [libellé, valeur A, valeur B, texte A, texte B, plus grand = mieux ?]
   const fac = (r) => (r.s.pistes ? r.s.pistes.facile_km / r.s.pistes.total_km : null);
@@ -65,7 +65,8 @@ function render() {
     ["Pistes faciles (bleues)", fac(ra), fac(rb), fac(ra) != null ? Math.round(fac(ra) * 100) + " %" : "—", fac(rb) != null ? Math.round(fac(rb) * 100) + " %" : "—", true],
     ["Forfait journée adulte", sa.prix?.prix, sb.prix?.prix, A.prixTxt(sa.prix), A.prixTxt(sb.prix), false],
     [`Trajet depuis ${p.depart}`, ra.minutes, rb.minutes, `${Math.round(ra.route)} km · ${A.dureeTxt(ra.minutes)}`, `${Math.round(rb.route)} km · ${A.dureeTxt(rb.minutes)}`, false],
-    ["Total par personne", ra.parPers, rb.parPers, A.chf(ra.parPers), A.chf(rb.parPers), false],
+    ["Bornes de recharge (6 km)", ra.recharge.n ?? null, rb.recharge.n ?? null, ra.recharge.label, rb.recharge.label, true],
+    [`Total par personne (${(A.VEHICULES[p.vehicule] || A.VEHICULES.petite).court})`, ra.parPers, rb.parPers, A.chf(ra.parPers), A.chf(rb.parPers), false],
   ];
   const cell = (txt, win) => (win ? `<span class="best">${A.esc(txt)}</span>` : `<strong>${A.esc(txt)}</strong>`);
   const corps = rows.map(([l, va, vb, ta, tb, plus]) => {

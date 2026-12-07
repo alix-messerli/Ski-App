@@ -16,9 +16,10 @@
 
   <section class="card" style="margin-bottom:16px">
     <h2>Météo et neige</h2>
-    <p>Prévisions du modèle <strong>ICON-CH de MétéoSuisse</strong> (données ouvertes), comparées à 4 autres modèles : ECMWF, DWD, Météo-France et NOAA.
+    <p>Prévisions du modèle <strong>ICON-CH de MétéoSuisse</strong> (données ouvertes), comparées au modèle du <strong>centre européen ECMWF</strong>.
       Elles sont récupérées toutes les 6 heures via l'API gratuite <a href="https://open-meteo.com/en/docs/meteoswiss-api" target="_blank" rel="noopener">Open-Meteo</a>.
-      La fiabilité indique combien de modèles annoncent le même ciel que MétéoSuisse. La neige au sol est une valeur calculée par le modèle, pas la mesure officielle de la station.</p>
+      Si les deux annoncent le même ciel, la fiabilité est élevée ; sinon elle est faible. La neige au sol est une valeur calculée par les modèles, pas la mesure officielle de la station.
+      La fiche de chaque station propose aussi un lien vers la <a href="https://www.landi.ch/fr/meteo" target="_blank" rel="noopener">météo LANDI</a>, dont les prévisions ne sont pas accessibles automatiquement.</p>
     <p class="small muted" id="maj"></p>
   </section>
 
@@ -33,9 +34,14 @@
     <div class="scroll"><table><thead><tr><th>Station</th><th>Prix</th><th>Source</th></tr></thead><tbody id="prix"></tbody></table></div>
   </section>
 
+  <section class="card" style="margin-bottom:16px">
+    <h2>Bornes de recharge</h2>
+    <p>Bornes publiques pour voitures électriques à moins de 6 km de chaque station : données ouvertes de l'<strong>Office fédéral de l'énergie (OFEN)</strong>, publiées sur <a href="https://www.je-recharge-mon-auto.ch" target="_blank" rel="noopener">je-recharge-mon-auto.ch</a>. Elles sont mises à jour une fois par jour. On ne sait pas si une place est libre : je-recharge-mon-auto.ch l'indique en temps réel.</p>
+  </section>
+
   <section class="card">
     <h2>Trajet et budget</h2>
-    <p>Distance estimée à vol d'oiseau × 1,35, vitesse moyenne 65 km/h + 10 minutes. Essence : CHF 0.13 par km (7 l/100 km à CHF 1.85). Ces valeurs sont des estimations.</p>
+    <p>Distance estimée à vol d'oiseau × 1,35, vitesse moyenne 65 km/h + 10 minutes. Consommation moyenne estimée : grosse voiture / SUV 9 l/100 km, petite voiture 5,5 l/100 km (essence à CHF 1.85 le litre), voiture électrique 20 kWh/100 km (CHF 0.45 le kWh, prix moyen d'une borne publique). Ces valeurs sont des estimations.</p>
   </section>
 </main>
 <div id="footer"></div>
