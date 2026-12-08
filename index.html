@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ski App – où skier ce week-end en Suisse ?</title>
 <meta name="description" content="Classement des stations de ski suisses selon la météo MétéoSuisse, la neige, le trajet et le prix réel du forfait.">
+<script>(function(){var s;try{s=localStorage.getItem("saison")}catch(e){}var m=new Date().getMonth();document.documentElement.dataset.saison=s||(m>=4&&m<=9?"ete":"hiver")})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -203,7 +204,7 @@ function update() {
   if (p.bornes) q.set("bornes", p.bornes);
   if (p.tri && p.tri !== "score") q.set("tri", p.tri);
   history.replaceState(null, "", "?" + q);
-  $("titre").textContent = `Où skier ${A.nomJour(p.jour)} ?`;
+  $("titre").textContent = `Où ${A.saison() === "ete" ? "rouler" : "skier"} ${A.nomJour(p.jour)} ?`;
   $("maj").textContent = meteo?.mise_a_jour ? `Météo mise à jour le ${new Date(meteo.mise_a_jour).toLocaleString("fr-CH", { dateStyle: "short", timeStyle: "short" })}` : "Météo pas encore disponible : classement par prix et trajet";
 
   const ev = p.vehicule === "electrique";

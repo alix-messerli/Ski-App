@@ -207,13 +207,36 @@ export function lienBillets(s) {
   return { url: `https://duckduckgo.com/?q=${q}`, label: "Chercher la billetterie officielle" };
 }
 
+// ---------- Saison (hiver / été) ----------
+export function saison() {
+  return document.documentElement.dataset.saison === "ete" ? "ete" : "hiver";
+}
+export function changerSaison(s) {
+  try { localStorage.setItem("saison", s); } catch (e) {}
+  document.documentElement.dataset.saison = s;
+  location.reload();
+}
+
+const LOGO = `<svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="logoClip"><circle cx="60" cy="60" r="56"/></clipPath></defs>
+<circle cx="60" cy="60" r="56" style="fill:var(--logo-c)"/><g clip-path="url(#logoClip)"><circle cx="60" cy="52" r="22" style="fill:var(--logo-sun)"/>
+<path d="M4 74 H116 M8 86 H112 M16 98 H104" fill="none" stroke="#fff" stroke-width="6"/><path d="M10 84 L44 42 L60 62 L76 46 L110 84 Z" style="fill:var(--logo-mt)"/>
+<path d="M38 50 L44 42 L50 50 Z M70 54 L76 46 L82 54 Z" fill="#fff"/></g></svg>`;
+
 // ---------- En-tête commun ----------
 export function header(actif) {
   const l = (href, txt, key) => `<a href="${href}"${actif === key ? ' aria-current="page"' : ""}>${txt}</a>`;
+  const s = saison();
+  const b = (k, txt) => `<button type="button" data-saison="${k}" aria-pressed="${s === k}">${txt}</button>`;
+  setTimeout(() => document.querySelectorAll(".saison button").forEach(el => el.addEventListener("click", () => {
+    if (el.dataset.saison !== saison()) changerSaison(el.dataset.saison);
+  })), 0);
   return `<header class="top"><div class="wrap">
-    <a class="brand" href="index.html"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg>Ski App</a>
-    <nav class="nav" aria-label="Navigation">${l("index.html", "Classement", "home")}${l("comparer.html", "Comparer", "cmp")}${l("index.html#carte", "Carte", "map")}${l("sources.html", "Sources des données", "src")}</nav>
-  </div></header>`;
+    <a class="brand" href="index.html">${LOGO}Ski App</a>
+    <nav class="nav" aria-label="Navigation">${l("index.html", "Classement", "home")}${l("comparer.html", "Comparer", "cmp")}${l("index.html#carte", "Carte", "map")}${l("sources.html", "Sources", "src")}</nav>
+    <div class="saison" role="group" aria-label="Saison">${b("hiver", "❄ Hiver")}${b("ete", "☀ Été")}</div>
+  </div></header>
+  <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="wrap ete-only"><p class="ete-note"><strong>Mode été – aperçu.</strong> Les données des bike parks, remontées d’été et activités arrivent au printemps. En attendant, le classement utilise la météo réelle et les stations actuelles.</p></div>`;
 }
 
 export function choixVehiculeHtml(actuel) {
