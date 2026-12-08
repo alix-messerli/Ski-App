@@ -239,7 +239,7 @@
 "id": "143bc287b54d322b788c8099bfb0b664cfa2678a",
 "nom": "Wiriehorn",
 "canton": "BE",
-"lat": 46.5986,
+"lat": 46.5985,
 "lon": 7.5379,
 "alt_min": 998,
 "alt_max": 1725,
@@ -3322,9 +3322,9 @@
 "alt_min": 1559,
 "alt_max": 3872,
 "pistes": {
-"total_km": 205.9,
+"total_km": 205.8,
 "facile_km": 44.2,
-"moyen_km": 145.7,
+"moyen_km": 145.6,
 "difficile_km": 16.0
 },
 "prix_id": "zermatt",
