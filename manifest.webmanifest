@@ -1,0 +1,17 @@
+{
+  "name": "Ski App – la bonne station du week-end",
+  "short_name": "Ski App",
+  "description": "Météo fiable, coût réel et trajet pour choisir sa station en Suisse, été comme hiver.",
+  "lang": "fr-CH",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F7FB",
+  "theme_color": "#F4F7FB",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
