@@ -74,6 +74,24 @@
 "nom_affiche": "La Berra – La Roche"
 },
 {
+"id": "07b6cc4366bce6fa06adcbbcf4feebfb3f4ac044",
+"nom": "Château-d'Oex",
+"canton": "VD",
+"lat": 46.4533,
+"lon": 7.1366,
+"alt_min": 1215,
+"alt_max": 1643,
+"pistes": {
+"total_km": 8.5,
+"facile_km": 4.9,
+"moyen_km": 1.8,
+"difficile_km": 1.8
+},
+"prix_id": "chateau-doex",
+"source": "OpenSkiMap",
+"nom_affiche": "Château-d'Œx"
+},
+{
 "id": "0ae05d0db0046278c433fc2f19c026e1431d613e",
 "nom": "Arolla",
 "canton": "VS",
@@ -187,13 +205,13 @@
 "canton": "SZ",
 "lat": 47.0272,
 "lon": 8.6964,
-"alt_min": 817,
-"alt_max": 1568,
+"alt_min": 608,
+"alt_max": 1565,
 "pistes": {
-"total_km": 26.8,
-"facile_km": 12.8,
-"moyen_km": 13.8,
-"difficile_km": 0.2
+"total_km": 14.8,
+"facile_km": 7.9,
+"moyen_km": 5.0,
+"difficile_km": 1.9
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -316,10 +334,10 @@
 "alt_min": 1156,
 "alt_max": 2250,
 "pistes": {
-"total_km": 81.7,
-"facile_km": 63.3,
-"moyen_km": 12.0,
-"difficile_km": 2.8
+"total_km": 88.1,
+"facile_km": 64.8,
+"moyen_km": 13.4,
+"difficile_km": 6.2
 },
 "prix_id": "les-crosets",
 "source": "OpenSkiMap",
@@ -658,10 +676,10 @@
 "alt_min": 1140,
 "alt_max": 1446,
 "pistes": {
-"total_km": 12.1,
+"total_km": 12.7,
 "facile_km": 8.6,
 "moyen_km": 2.8,
-"difficile_km": 0.4
+"difficile_km": 1.0
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -874,7 +892,7 @@
 "alt_min": 1436,
 "alt_max": 2595,
 "pistes": {
-"total_km": 44.7,
+"total_km": 48.5,
 "facile_km": 24.3,
 "moyen_km": 17.9,
 "difficile_km": 2.1
@@ -928,7 +946,7 @@
 "alt_min": 1263,
 "alt_max": 2193,
 "pistes": {
-"total_km": 83.3,
+"total_km": 83.7,
 "facile_km": 44.1,
 "moyen_km": 32.5,
 "difficile_km": 6.7
@@ -998,12 +1016,12 @@
 "lat": 47.0308,
 "lon": 6.748,
 "alt_min": 1111,
-"alt_max": 1302,
+"alt_max": 1303,
 "pistes": {
-"total_km": 3.8,
+"total_km": 3.9,
 "facile_km": 2.0,
 "moyen_km": 0.8,
-"difficile_km": 0.9
+"difficile_km": 1.1
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -1126,7 +1144,7 @@
 "alt_min": 1516,
 "alt_max": 2411,
 "pistes": {
-"total_km": 38.3,
+"total_km": 39.4,
 "facile_km": 13.5,
 "moyen_km": 16.3,
 "difficile_km": 7.1
@@ -1162,10 +1180,10 @@
 "alt_min": 1198,
 "alt_max": 1558,
 "pistes": {
-"total_km": 11.4,
+"total_km": 13.1,
 "facile_km": 5.8,
-"moyen_km": 3.6,
-"difficile_km": 2.0
+"moyen_km": 4.6,
+"difficile_km": 2.7
 },
 "prix_id": "sainte-croix-les-rasses",
 "source": "OpenSkiMap",
@@ -1252,9 +1270,9 @@
 "alt_min": 968,
 "alt_max": 2152,
 "pistes": {
-"total_km": 39.0,
-"facile_km": 24.0,
-"moyen_km": 9.5,
+"total_km": 35.7,
+"facile_km": 23.8,
+"moyen_km": 6.5,
 "difficile_km": 5.4
 },
 "prix_id": null,
@@ -1288,7 +1306,7 @@
 "alt_min": 891,
 "alt_max": 2260,
 "pistes": {
-"total_km": 33.2,
+"total_km": 35.9,
 "facile_km": 7.2,
 "moyen_km": 24.5,
 "difficile_km": 1.5
@@ -1504,8 +1522,8 @@
 "alt_min": 944,
 "alt_max": 2002,
 "pistes": {
-"total_km": 58.8,
-"facile_km": 36.5,
+"total_km": 60.7,
+"facile_km": 36.6,
 "moyen_km": 16.9,
 "difficile_km": 5.3
 },
@@ -1630,7 +1648,7 @@
 "alt_min": 1552,
 "alt_max": 2873,
 "pistes": {
-"total_km": 71.2,
+"total_km": 73.6,
 "facile_km": 22.4,
 "moyen_km": 24.7,
 "difficile_km": 22.2
@@ -1685,7 +1703,7 @@
 "alt_max": 2326,
 "pistes": {
 "total_km": 17.2,
-"facile_km": 4.2,
+"facile_km": 4.3,
 "moyen_km": 9.0,
 "difficile_km": 3.9
 },
@@ -1735,12 +1753,12 @@
 "canton": "SZ",
 "lat": 47.0271,
 "lon": 8.7463,
-"alt_min": 1356,
+"alt_min": 817,
 "alt_max": 1581,
 "pistes": {
-"total_km": 3.8,
-"facile_km": 2.0,
-"moyen_km": 1.8,
+"total_km": 15.1,
+"facile_km": 5.8,
+"moyen_km": 9.3,
 "difficile_km": 0.0
 },
 "prix_id": null,
@@ -1882,7 +1900,7 @@
 "alt_min": 1437,
 "alt_max": 2958,
 "pistes": {
-"total_km": 18.3,
+"total_km": 20.6,
 "facile_km": 1.8,
 "moyen_km": 9.9,
 "difficile_km": 6.6
@@ -1900,7 +1918,7 @@
 "alt_min": 1607,
 "alt_max": 2159,
 "pistes": {
-"total_km": 7.4,
+"total_km": 9.8,
 "facile_km": 4.1,
 "moyen_km": 1.4,
 "difficile_km": 2.0
@@ -2044,10 +2062,10 @@
 "alt_min": 1340,
 "alt_max": 2456,
 "pistes": {
-"total_km": 17.2,
+"total_km": 17.4,
 "facile_km": 1.7,
 "moyen_km": 12.3,
-"difficile_km": 3.1
+"difficile_km": 3.3
 },
 "prix_id": "ovronnaz",
 "source": "OpenSkiMap",
@@ -2080,7 +2098,7 @@
 "alt_min": 1468,
 "alt_max": 2194,
 "pistes": {
-"total_km": 11.3,
+"total_km": 12.1,
 "facile_km": 7.8,
 "moyen_km": 2.5,
 "difficile_km": 1.0
@@ -2221,13 +2239,13 @@
 "canton": "VS",
 "lat": 46.3999,
 "lon": 8.0746,
-"alt_min": 1057,
+"alt_min": 1075,
 "alt_max": 2867,
 "pistes": {
-"total_km": 89.6,
+"total_km": 99.1,
 "facile_km": 41.9,
-"moyen_km": 39.9,
-"difficile_km": 4.0
+"moyen_km": 39.3,
+"difficile_km": 7.8
 },
 "prix_id": "aletsch-arena",
 "source": "OpenSkiMap",
@@ -2275,13 +2293,13 @@
 "canton": "VS",
 "lat": 46.2065,
 "lon": 6.8309,
-"alt_min": 1060,
+"alt_min": 1057,
 "alt_max": 2145,
 "pistes": {
-"total_km": 82.5,
+"total_km": 87.7,
 "facile_km": 52.7,
-"moyen_km": 23.9,
-"difficile_km": 5.9
+"moyen_km": 28.5,
+"difficile_km": 6.5
 },
 "prix_id": "champery",
 "source": "OpenSkiMap",
@@ -2296,7 +2314,7 @@
 "alt_min": 1127,
 "alt_max": 2097,
 "pistes": {
-"total_km": 61.3,
+"total_km": 65.2,
 "facile_km": 40.7,
 "moyen_km": 19.6,
 "difficile_km": 1.0
@@ -2440,9 +2458,9 @@
 "alt_min": 1044,
 "alt_max": 1933,
 "pistes": {
-"total_km": 5.6,
-"facile_km": 3.2,
-"moyen_km": 0.7,
+"total_km": 8.9,
+"facile_km": 3.5,
+"moyen_km": 3.8,
 "difficile_km": 1.6
 },
 "prix_id": null,
@@ -2530,7 +2548,7 @@
 "alt_min": 1199,
 "alt_max": 1934,
 "pistes": {
-"total_km": 17.9,
+"total_km": 18.8,
 "facile_km": 13.0,
 "moyen_km": 4.7,
 "difficile_km": 0.0
@@ -2566,7 +2584,7 @@
 "alt_min": 1387,
 "alt_max": 2596,
 "pistes": {
-"total_km": 24.4,
+"total_km": 27.1,
 "facile_km": 2.3,
 "moyen_km": 13.6,
 "difficile_km": 7.8
@@ -2833,13 +2851,13 @@
 "canton": "VS",
 "lat": 46.3377,
 "lon": 7.2252,
-"alt_min": 1545,
+"alt_min": 1346,
 "alt_max": 2931,
 "pistes": {
-"total_km": 22.0,
-"facile_km": 8.4,
-"moyen_km": 5.0,
-"difficile_km": 8.6
+"total_km": 27.8,
+"facile_km": 8.0,
+"moyen_km": 5.1,
+"difficile_km": 13.4
 },
 "prix_id": "glacier-3000",
 "source": "OpenSkiMap",
@@ -2880,6 +2898,24 @@
 "prix_id": "la-robella",
 "source": "OpenSkiMap",
 "nom_affiche": "La Robella"
+},
+{
+"id": "dfc7fc7873b3f423fc5dcc4ea33eac197300ec25",
+"nom": "Pischa",
+"canton": "GR",
+"lat": 46.8073,
+"lon": 9.9102,
+"alt_min": 1804,
+"alt_max": 2480,
+"pistes": {
+"total_km": 3.3,
+"facile_km": 0.0,
+"moyen_km": 0.0,
+"difficile_km": 0.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Pischa"
 },
 {
 "id": "e0683a5fb859192c48db792baa445ef24b238036",
@@ -2944,10 +2980,10 @@
 "alt_min": 1152,
 "alt_max": 1465,
 "pistes": {
-"total_km": 7.1,
+"total_km": 7.3,
 "facile_km": 4.8,
 "moyen_km": 1.8,
-"difficile_km": 0.5
+"difficile_km": 0.7
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -3088,9 +3124,9 @@
 "alt_min": 1077,
 "alt_max": 1591,
 "pistes": {
-"total_km": 9.6,
-"facile_km": 5.8,
-"moyen_km": 3.8,
+"total_km": 12.0,
+"facile_km": 6.9,
+"moyen_km": 5.1,
 "difficile_km": 0.0
 },
 "prix_id": null,
@@ -3214,7 +3250,7 @@
 "alt_min": 1223,
 "alt_max": 2770,
 "pistes": {
-"total_km": 30.4,
+"total_km": 34.5,
 "facile_km": 17.4,
 "moyen_km": 8.2,
 "difficile_km": 4.6
@@ -3283,13 +3319,13 @@
 "canton": "VS",
 "lat": 46.1298,
 "lon": 7.2682,
-"alt_min": 905,
+"alt_min": 847,
 "alt_max": 3304,
 "pistes": {
-"total_km": 174.5,
-"facile_km": 64.0,
-"moyen_km": 80.6,
-"difficile_km": 15.5
+"total_km": 201.3,
+"facile_km": 65.5,
+"moyen_km": 82.9,
+"difficile_km": 15.6
 },
 "prix_id": "verbier-4-vallees",
 "source": "OpenSkiMap",
@@ -3322,9 +3358,9 @@
 "alt_min": 1559,
 "alt_max": 3872,
 "pistes": {
-"total_km": 205.8,
-"facile_km": 44.2,
-"moyen_km": 145.6,
+"total_km": 231.5,
+"facile_km": 45.5,
+"moyen_km": 145.8,
 "difficile_km": 16.0
 },
 "prix_id": "zermatt",
@@ -3348,19 +3384,6 @@
 "prix_id": null,
 "source": "OpenSkiMap",
 "nom_affiche": "Biberegg"
-},
-{
-"id": "chateau-doex",
-"nom": "Château-d'Œx",
-"nom_affiche": "Château-d'Œx",
-"canton": "VD",
-"lat": 46.475,
-"lon": 7.13,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "chateau-doex",
-"source": "prix.json"
 },
 {
 "id": "bruson",
