@@ -383,8 +383,8 @@
 "id": "1d111e0379650f6a9186eaa3d21dadf973340c88",
 "nom": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
 "canton": "BE",
-"lat": 46.5981,
-"lon": 7.9676,
+"lat": 46.598,
+"lon": 7.9675,
 "alt_min": 938,
 "alt_max": 2394,
 "pistes": {
@@ -762,7 +762,7 @@
 "nom": "Rigi",
 "canton": "LU",
 "lat": 47.0487,
-"lon": 8.4822,
+"lon": 8.483,
 "alt_min": 1315,
 "alt_max": 1641,
 "pistes": {
@@ -1355,12 +1355,12 @@
 "id": "6ce6185416b720f27cfb02fbd9cf7eedb92d3419",
 "nom": "Oberholz - Farner",
 "canton": "SG",
-"lat": 47.2859,
-"lon": 8.9465,
+"lat": 47.286,
+"lon": 8.9464,
 "alt_min": 851,
 "alt_max": 1167,
 "pistes": {
-"total_km": 4.3,
+"total_km": 4.2,
 "facile_km": 3.3,
 "moyen_km": 0.9,
 "difficile_km": 0.0
@@ -2314,10 +2314,10 @@
 "alt_min": 1127,
 "alt_max": 2097,
 "pistes": {
-"total_km": 65.2,
-"facile_km": 40.7,
-"moyen_km": 19.6,
-"difficile_km": 1.0
+"total_km": 65.7,
+"facile_km": 40.5,
+"moyen_km": 17.1,
+"difficile_km": 2.1
 },
 "prix_id": "villars-gryon-diablerets",
 "source": "OpenSkiMap",
@@ -3322,10 +3322,10 @@
 "alt_min": 847,
 "alt_max": 3304,
 "pistes": {
-"total_km": 201.3,
-"facile_km": 65.5,
-"moyen_km": 82.9,
-"difficile_km": 15.6
+"total_km": 203.9,
+"facile_km": 65.9,
+"moyen_km": 83.8,
+"difficile_km": 17.0
 },
 "prix_id": "verbier-4-vallees",
 "source": "OpenSkiMap",
@@ -3371,15 +3371,15 @@
 "id": "fc7f023413af35e2d31ff15d5eeb29a2c518f984",
 "nom": "Biberegg",
 "canton": "SZ",
-"lat": 47.0882,
-"lon": 8.682,
+"lat": 47.0883,
+"lon": 8.6817,
 "alt_min": 954,
-"alt_max": 1321,
+"alt_max": 1322,
 "pistes": {
-"total_km": 5.1,
-"facile_km": 2.2,
-"moyen_km": 1.4,
-"difficile_km": 1.4
+"total_km": 6.3,
+"facile_km": 1.5,
+"moyen_km": 4.0,
+"difficile_km": 0.8
 },
 "prix_id": null,
 "source": "OpenSkiMap",
