@@ -308,6 +308,24 @@
 "nom_affiche": "Grindelwald - Männlichen (Schlittelpiste)"
 },
 {
+"id": "1825ccefe05db9e39217cb2e2bdc8aa4a6aeac94",
+"nom": "Avoriaz",
+"canton": "VS",
+"lat": 46.189,
+"lon": 6.7992,
+"alt_min": 1156,
+"alt_max": 2224,
+"pistes": {
+"total_km": 87.9,
+"facile_km": 65.7,
+"moyen_km": 13.3,
+"difficile_km": 6.2
+},
+"prix_id": "les-crosets",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Crosets – Portes du Soleil"
+},
+{
 "id": "1871bd97633b45248e93e03d11f44d94caae83fc",
 "nom": "Grindelwald First",
 "canton": "BE",
@@ -324,24 +342,6 @@
 "prix_id": "grindelwald-wengen",
 "source": "OpenSkiMap",
 "nom_affiche": "Grindelwald – Wengen"
-},
-{
-"id": "18fc59dac7fcada9451a1b4487a95f2285ac4930",
-"nom": "Avoriaz",
-"canton": "VS",
-"lat": 46.1889,
-"lon": 6.7981,
-"alt_min": 1156,
-"alt_max": 2250,
-"pistes": {
-"total_km": 88.1,
-"facile_km": 64.8,
-"moyen_km": 13.4,
-"difficile_km": 6.2
-},
-"prix_id": "les-crosets",
-"source": "OpenSkiMap",
-"nom_affiche": "Les Crosets – Portes du Soleil"
 },
 {
 "id": "1a0552c150a12e05420e272e4a600cb4e34044ae",
@@ -2024,7 +2024,7 @@
 "lat": 46.403,
 "lon": 7.099,
 "alt_min": 1379,
-"alt_max": 1870,
+"alt_max": 1783,
 "pistes": {
 "total_km": 25.7,
 "facile_km": 13.2,
@@ -2286,24 +2286,6 @@
 "prix_id": null,
 "source": "OpenSkiMap",
 "nom_affiche": "Wolzenalp"
-},
-{
-"id": "b61605e5f50bffc3a0908fbb912a31111b48bf62",
-"nom": "Champéry – Les Crosets – Champoussin – Morgins",
-"canton": "VS",
-"lat": 46.2065,
-"lon": 6.8309,
-"alt_min": 1057,
-"alt_max": 2145,
-"pistes": {
-"total_km": 87.7,
-"facile_km": 52.7,
-"moyen_km": 28.5,
-"difficile_km": 6.5
-},
-"prix_id": "champery",
-"source": "OpenSkiMap",
-"nom_affiche": "Champéry – Portes du Soleil"
 },
 {
 "id": "b63d5d59b7283cde4430ef60dc439bd31b07214d",
@@ -2646,6 +2628,24 @@
 "prix_id": null,
 "source": "OpenSkiMap",
 "nom_affiche": "Gatrisch - Selital"
+},
+{
+"id": "d210749c7adc4fdc852aac0e3b69530791dfbe77",
+"nom": "Champéry – Les Crosets – Champoussin – Morgins",
+"canton": "VS",
+"lat": 46.2057,
+"lon": 6.8301,
+"alt_min": 1057,
+"alt_max": 2249,
+"pistes": {
+"total_km": 87.1,
+"facile_km": 51.4,
+"moyen_km": 29.3,
+"difficile_km": 6.5
+},
+"prix_id": "champery",
+"source": "OpenSkiMap",
+"nom_affiche": "Champéry – Portes du Soleil"
 },
 {
 "id": "d5e7592301c0a122ea8e807a2659d29a7e21beee",
