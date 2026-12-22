@@ -321,9 +321,9 @@
 "moyen_km": 13.3,
 "difficile_km": 6.2
 },
-"prix_id": "les-crosets",
+"prix_id": null,
 "source": "OpenSkiMap",
-"nom_affiche": "Les Crosets – Portes du Soleil"
+"nom_affiche": "Avoriaz"
 },
 {
 "id": "1871bd97633b45248e93e03d11f44d94caae83fc",
@@ -383,8 +383,8 @@
 "id": "1d111e0379650f6a9186eaa3d21dadf973340c88",
 "nom": "Grindelwald - Wengen (Kleine Scheidegg - Männlichen)",
 "canton": "BE",
-"lat": 46.598,
-"lon": 7.9675,
+"lat": 46.5979,
+"lon": 7.9679,
 "alt_min": 938,
 "alt_max": 2394,
 "pistes": {
@@ -1208,6 +1208,24 @@
 "nom_affiche": "Prato Leventina"
 },
 {
+"id": "5ed3489cc303b86ab31ba77bff32699e3d04af70",
+"nom": "Val-d'Illiez - Les Crosets - Champoussin",
+"canton": "VS",
+"lat": 46.1928,
+"lon": 6.8371,
+"alt_min": 1453,
+"alt_max": 2249,
+"pistes": {
+"total_km": 40.9,
+"facile_km": 22.8,
+"moyen_km": 11.9,
+"difficile_km": 6.1
+},
+"prix_id": "les-crosets",
+"source": "OpenSkiMap",
+"nom_affiche": "Les Crosets – Portes du Soleil"
+},
+{
 "id": "60ae6a4bd373c7647711eb17afff52e8ade2ac05",
 "nom": "Engelberg - Ristis-Brunni",
 "canton": "OW",
@@ -2024,7 +2042,7 @@
 "lat": 46.403,
 "lon": 7.099,
 "alt_min": 1379,
-"alt_max": 1783,
+"alt_max": 1870,
 "pistes": {
 "total_km": 25.7,
 "facile_km": 13.2,
@@ -2322,6 +2340,24 @@
 "prix_id": "stoos",
 "source": "OpenSkiMap",
 "nom_affiche": "Stoos"
+},
+{
+"id": "be6153392288be82a646c3a23ca78fa8d5b19247",
+"nom": "Champéry",
+"canton": "VS",
+"lat": 46.1688,
+"lon": 6.8365,
+"alt_min": 1057,
+"alt_max": 2145,
+"pistes": {
+"total_km": 21.5,
+"facile_km": 6.7,
+"moyen_km": 13.1,
+"difficile_km": 1.8
+},
+"prix_id": "champery",
+"source": "OpenSkiMap",
+"nom_affiche": "Champéry – Portes du Soleil"
 },
 {
 "id": "bf17dce5ea10b00f4cc89cb480fe532b7900287d",
@@ -2643,9 +2679,9 @@
 "moyen_km": 29.3,
 "difficile_km": 6.5
 },
-"prix_id": "champery",
+"prix_id": null,
 "source": "OpenSkiMap",
-"nom_affiche": "Champéry – Portes du Soleil"
+"nom_affiche": "Champéry – Les Crosets – Champoussin – Morgins"
 },
 {
 "id": "d5e7592301c0a122ea8e807a2659d29a7e21beee",
@@ -3278,6 +3314,24 @@
 "nom_affiche": "Rinerhorn"
 },
 {
+"id": "f794faefad4dcd252c37e231fc7af5592e13e813",
+"nom": "Morgins",
+"canton": "VS",
+"lat": 46.228,
+"lon": 6.8567,
+"alt_min": 1311,
+"alt_max": 1881,
+"pistes": {
+"total_km": 26.8,
+"facile_km": 22.4,
+"moyen_km": 4.4,
+"difficile_km": 0.0
+},
+"prix_id": "morgins",
+"source": "OpenSkiMap",
+"nom_affiche": "Morgins – Portes du Soleil"
+},
+{
 "id": "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02",
 "nom": "Corviglia",
 "canton": "GR",
@@ -3448,19 +3502,6 @@
 "alt_max": null,
 "pistes": null,
 "prix_id": "thyon",
-"source": "prix.json"
-},
-{
-"id": "morgins",
-"nom": "Morgins – Portes du Soleil",
-"nom_affiche": "Morgins – Portes du Soleil",
-"canton": "VS",
-"lat": 46.238,
-"lon": 6.86,
-"alt_min": null,
-"alt_max": null,
-"pistes": null,
-"prix_id": "morgins",
 "source": "prix.json"
 },
 {
