@@ -308,24 +308,6 @@
 "nom_affiche": "Grindelwald - Männlichen (Schlittelpiste)"
 },
 {
-"id": "1825ccefe05db9e39217cb2e2bdc8aa4a6aeac94",
-"nom": "Avoriaz",
-"canton": "VS",
-"lat": 46.189,
-"lon": 6.7992,
-"alt_min": 1156,
-"alt_max": 2224,
-"pistes": {
-"total_km": 87.9,
-"facile_km": 65.7,
-"moyen_km": 13.3,
-"difficile_km": 6.2
-},
-"prix_id": null,
-"source": "OpenSkiMap",
-"nom_affiche": "Avoriaz"
-},
-{
 "id": "1871bd97633b45248e93e03d11f44d94caae83fc",
 "nom": "Grindelwald First",
 "canton": "BE",
@@ -624,8 +606,8 @@
 "pistes": {
 "total_km": 13.9,
 "facile_km": 6.9,
-"moyen_km": 3.9,
-"difficile_km": 2.8
+"moyen_km": 1.9,
+"difficile_km": 5.2
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -1589,15 +1571,15 @@
 "id": "76fbc6ed10135d6683a91a5b89dbf01fa757b80b",
 "nom": "Lauchernalp",
 "canton": "VS",
-"lat": 46.4211,
-"lon": 7.763,
+"lat": 46.4208,
+"lon": 7.7633,
 "alt_min": 1445,
 "alt_max": 3084,
 "pistes": {
-"total_km": 20.3,
+"total_km": 20.6,
 "facile_km": 10.6,
-"moyen_km": 6.2,
-"difficile_km": 3.5
+"moyen_km": 6.5,
+"difficile_km": 3.6
 },
 "prix_id": null,
 "source": "OpenSkiMap",
@@ -2646,6 +2628,24 @@
 "prix_id": null,
 "source": "OpenSkiMap",
 "nom_affiche": "Gantrisch - Gurnigel"
+},
+{
+"id": "d1126fa13af155535171e95718863bc5f95568dc",
+"nom": "Avoriaz",
+"canton": "VS",
+"lat": 46.1891,
+"lon": 6.7991,
+"alt_min": 1156,
+"alt_max": 2224,
+"pistes": {
+"total_km": 86.7,
+"facile_km": 64.9,
+"moyen_km": 13.1,
+"difficile_km": 6.0
+},
+"prix_id": null,
+"source": "OpenSkiMap",
+"nom_affiche": "Avoriaz"
 },
 {
 "id": "d134dedf981a206dc73049f1efbaa71d98b35cf7",
